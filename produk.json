@@ -19,14 +19,13 @@
     "YouTube": [
       "Famplan 1 Bulan [HOT] - Rp15.000",
       "Famplan 2 Bulan [HOT] - Rp20.000",
-      "Famplan 3 Bulan - Rp30.000",
-      "Famplan 4 Bulan - Rp40.000",
       "Indplan 1 Bulan - Rp30.000",
+      "Indplan 3 Bulan - Rp60.000",
       "Mixplan 1 Bulan - Rp35.000",
       "Mixplan 3 Bulan - Rp40.000",
       "Mixplan 4 Bulan - Rp45.000",
-      "Mixplan 5 Bulan - Rp50.000",
-      "Mixplan 6 Bulan - Rp55.000"
+      "Mixplan 5 Bulan - Rp55.000",
+      "Mixplan 6 Bulan - Rp60.000"
     ],
     "Spotify": [
       "Famplan 1 Bulan - Rp30.000",
@@ -85,7 +84,7 @@
       "Private Std/Ulti 1 Bulan - Rp90.000 / Rp110.000"
     ],
     "Viki": [
-      "Sharing Standar 1 Bulan - Rp18.000",
+      "Sharing Standar 1 Bulan - Rp15.000",
       "Sharing Standar 1 Tahun - Rp30.000",
       "Sharing Plus 1 Bulan - Rp20.000",
       "Private 1 Bulan Standar - Rp30.000",
@@ -168,9 +167,9 @@
       "Private 1 Bulan (Fullgar) - Rp55.000"
     ],
     "Picsart": [
-      "Sharing 1 Bulan - Rp12.000",
-      "Sharing 2 Bulan - Rp15.000",
-      "Sharing 3 Bulan - Rp20.000",
+      "Sharing 1 Bulan - Rp15.000",
+      "Sharing 2 Bulan - Rp18.000",
+      "Sharing 3 Bulan - Rp25.000",
       "Sharing 6 Bulan - Rp35.000",
       "Private 1 Hari - Rp4.000",
       "Private 3 Hari - Rp5.000",
@@ -184,7 +183,7 @@
       "Private 1 Tahun - Rp25.000"
     ],
     "Figma": [
-      "Private 1 Bulan - Rp55.000"
+      "Private 1 Bulan - Rp60.000"
     ],
     "IbisPaint": [
       "Sharing 5 Hari - Rp10.000",
@@ -221,24 +220,29 @@
       "Go Sharing 5U 7 Hari - Rp22.000",
       "Go Sharing 5U 1 Bulan - Rp35.000",
       "Go Private 1 Bulan - Rp85.000",
-      "Sharing Plus 1 Hari - Rp12.000",
-      "Sharing Plus 3 Hari - Rp20.000",
-      "Sharing Plus 7 Hari - Rp30.000",
-      "Sharing Plus 1 Bulan - Rp60.000"
+      "Sharing 8u Plus 1 Hari - Rp10.000",
+      "Sharing 8u Plus 3 Hari - Rp15.000",
+      "Sharing 8u Plus 5 Hari - Rp 20.000",
+      "Sharing 8u Plus 7 Hari - Rp25.000",
+      "Sharing 8u Plus 1 Bulan - Rp40.000",
+      "Sharing 5u Plus 1 Hari - Rp13.000",
+      "Sharing 5u Plus 3 Hari - Rp18.000",
+      "Sharing 5u Plus 7 Hari - Rp35.000",
+      "Sharing 5u Plus 1 Bulan - Rp55.000"
     ],
     "Claude AI": [
-      "3U 1 Hari - Rp30.000",
-      "3U 3 Hari - Rp50.000",
+      "3U 1 Hari - Rp35.000",
+      "3U 3 Hari - Rp55.000",
       "3U 5 Hari - Rp65.000",
-      "3U 7 Hari - Rp70.000",
+      "3U 7 Hari - Rp75.000",
       "3U 1 Bulan - Rp185.000",
-      "2U 1 Hari - Rp40.000",
+      "2U 1 Hari - Rp45.000",
       "2U 3 Hari - Rp65.000",
       "2U 5 Hari - Rp80.000",
       "2U 7 Hari - Rp95.000",
-      "Private 1 Hari - Rp45.000",
-      "Private 3 Hari - Rp85.000",
-      "Private 5 Hari - Rp115.000",
+      "Private 1 Hari - Rp55.000",
+      "Private 3 Hari - Rp90.000",
+      "Private 5 Hari - Rp120.000",
       "Private 7 Hari - Rp180.000"
     ],
     "Gemini": [
@@ -310,7 +314,7 @@
     "DeepL": [
       "Private Fullgar 7 Hari - Rp25.000",
       "Private Fullgar 1 Bulan - Rp45.000",
-      "Translate File 1 File - Rp8.000",
+      "Translate File 1 File - Rp10.000",
       "Sharing 3U 1 Bulan - Rp30.000"
     ],
     "iLovePDF": [
