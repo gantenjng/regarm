@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f0ebe1">
+  <title>WARRANTY TRACKER // REGARM-MART</title>
+  <meta name="description" content="Lacak progres klaim garansi layanan digital REGARM-MART secara instan.">
+  <link rel="icon" type="image/png" href="ava.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-color: #f0ebe1;
+      --card-bg: #fffdf9;
+      --surface: #ffffff;
+      --ink: #121214;
+      --muted: #6c6962;
+      --yellow: #ffc700;
+      --orange: #ff5722;
+      --blue: #245bff;
+      --green: #10b981;
+      --red: #e11d2e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    [hidden] { display: none !important; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 26px 16px 64px;
+      position: relative;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(rgba(18, 18, 20, 0.08) 1.2px, transparent 1.2px),
+        linear-gradient(to right, rgba(18, 18, 20, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(18, 18, 20, 0.035) 1px, transparent 1px);
+      background-size: 16px 16px, 80px 80px, 80px 80px;
+      background-position: 0 0, -1px -1px, -1px -1px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "REGARM // WARRANTY DISPATCH LOG — 2026";
+      position: fixed;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-90deg);
+      transform-origin: left center;
+      font-family: 'Anton', sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: rgba(18, 18, 20, 0.25);
+      pointer-events: none;
+      z-index: 1;
+      white-space: nowrap;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 8px;
+      border: 1px dashed rgba(18, 18, 20, 0.15);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @media (max-width: 760px) {
+      body::before { display: none; }
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* TOP BAR */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 7px 12px;
+      font-family: 'Anton', sans-serif;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .back-btn:hover {
+      background: var(--yellow);
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--orange);
+    }
+
+    .issue-tag {
+      background: var(--ink);
+      color: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+    }
+
+    /* HERO BOX */
+    .editorial-box {
+      position: relative;
+      background: var(--card-bg);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 24px 18px 20px;
+      margin-top: 8px;
+    }
+
+    .editorial-box::before {
+      content: "WARRANTY TRACKER // VOL. 03";
+      position: absolute;
+      top: -13px;
+      left: 16px;
+      padding: 3px 10px;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: 'Anton', sans-serif;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .box-kicker {
+      display: inline-block;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      padding: 3px 8px;
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(32px, 8vw, 42px);
+      line-height: 0.98;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-shadow: 3px 3px 0 var(--yellow);
+      margin-bottom: 8px;
+    }
+
+    .page-desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sample-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .sample-chip {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      box-shadow: 2px 2px 0 var(--ink);
+      padding: 4px 9px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.12s;
+    }
+    .sample-chip:hover {
+      background: var(--yellow);
+      transform: translate(-1px, -1px);
+    }
+
+    /* THERMAL RECEIPT / TICKET RESULT */
+    .ticket-receipt {
+      background: var(--card-bg);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 22px 18px 20px;
+      position: relative;
+      animation: popTicket 0.25s ease both;
+    }
+
+    @keyframes popTicket {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ticket-receipt::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 7px;
+      background: repeating-linear-gradient(-45deg, #121214 0 6px, #ffc700 6px 12px);
+    }
+
+    .ticket-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .ticket-id-wrap small {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+    .ticket-id-wrap b {
+      font-family: 'Anton', sans-serif;
+      font-size: 26px;
+      letter-spacing: 1.5px;
+      color: var(--ink);
+      line-height: 1.05;
+    }
+
+    .stamp-badge {
+      padding: 5px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 3px;
+      box-shadow: 2px 2px 0 var(--ink);
+      font-family: 'Anton', sans-serif;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transform: rotate(-1.5deg);
+    }
+    .st-received { background: var(--blue); color: #ffffff; }
+    .st-process { background: var(--yellow); color: var(--ink); }
+    .st-done { background: var(--green); color: #ffffff; }
+    .st-hold { background: var(--red); color: #ffffff; }
+
+    /* METADATA ROWS */
+    .meta-sheet {
+      background: #ffffff;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      font-size: 12px;
+      border-bottom: 1px dashed #dcd7ca;
+    }
+    .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .meta-row:first-child { padding-top: 0; }
+    .meta-row span:first-child { color: var(--muted); font-weight: 600; }
+    .meta-row span:last-child { color: var(--ink); font-weight: 800; text-align: right; }
+
+    /* TIMELINE PROGRESS */
+    .sec-strip {
+      background: var(--ink);
+      color: var(--yellow);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      padding: 6px 10px;
+      border-radius: 3px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 18px;
+      padding-left: 2px;
+    }
+
+    .tl-step {
+      display: flex;
+      gap: 12px;
+      position: relative;
+      padding-bottom: 16px;
+    }
+    .tl-step:last-child { padding-bottom: 0; }
+
+    .tl-step::before {
+      content: '';
+      position: absolute;
+      left: 14px;
+      top: 30px;
+      bottom: 0;
+      width: 2px;
+      border-left: 2px dashed #b8b3a6;
+    }
+    .tl-step:last-child::before { display: none; }
+    .tl-step.done::before { border-left: 2px solid var(--ink); }
+
+    .tl-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-family: 'Anton', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+    .tl-step.done .tl-num {
+      background: var(--green);
+      color: #ffffff;
+    }
+    .tl-step.active .tl-num {
+      background: var(--yellow);
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--orange);
+    }
+    .tl-step.hold .tl-num {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .tl-info b {
+      display: block;
+      font-family: 'Anton', sans-serif;
+      font-size: 14.5px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .tl-step:not(.done):not(.active):not(.hold) .tl-info b {
+      color: var(--muted);
+    }
+    .tl-info small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #393630;
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+
+    /* ADMIN NOTE BOX */
+    .admin-note-box {
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-left: 6px solid var(--orange);
+      border-radius: 4px;
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .admin-note-box b {
+      display: block;
+      font-family: 'Anton', sans-serif;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+    .admin-note-box p {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .barcode-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 3px;
+      margin: 12px 0 14px;
+    }
+
+    /* ACTION BUTTONS */
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 4px 4px 0 var(--orange);
+      padding: 13px 16px;
+      font-family: 'Anton', sans-serif;
+      font-size: 14.5px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s, color 0.15s;
+    }
+    .btn-primary:hover {
+      background: var(--orange);
+      color: #ffffff;
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .btn-primary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 11px 14px;
+      font-family: 'Anton', sans-serif;
+      font-size: 12.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .btn-secondary:hover {
+      background: var(--yellow);
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--orange);
+    }
+
+    /* ADMIN PANEL (HANYA MUNCUL VIA ?admin=1) */
+    .admin-panel {
+      background: var(--card-bg);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 6px 6px 0 var(--blue);
+      padding: 18px;
+    }
+    .admin-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px dashed var(--ink);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .admin-head h3 {
+      font-family: 'Anton', sans-serif;
+      font-size: 17px;
+      letter-spacing: 1px;
+      color: var(--blue);
+    }
+    .form-group { margin-bottom: 11px; }
+    .form-group label {
+      display: block;
+      font-family: 'Anton', sans-serif;
+      font-size: 11.5px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 2px 2px 0 var(--ink);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      box-shadow: 3px 3px 0 var(--orange);
+    }
+
+    .link-result-box {
+      margin-top: 14px;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      padding: 12px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .link-result-box label {
+      display: block;
+      font-family: 'Anton', sans-serif;
+      font-size: 11.5px;
+      letter-spacing: 0.8px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .link-input-copy {
+      width: 100%;
+      padding: 10px;
+      border-radius: 4px;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    /* LOCAL ADMIN HISTORY */
+    .history-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 2px dashed var(--ink);
+    }
+    .history-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Anton', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+    .hist-card {
+      background: #ffffff;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 2px 2px 0 var(--ink);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .hist-card-info b {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ink);
+    }
+    .hist-card-info small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* FOOTER COLOPHON */
+    footer {
+      margin-top: 10px;
+      padding-top: 18px;
+      border-top: 2px dashed var(--ink);
+      text-align: center;
+    }
+    .footer-colophon {
+      background: #ffffff;
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .footer-colophon-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: var(--muted);
+      border-bottom: 1px dashed #d5d1c8;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .footer-brand {
+      font-family: 'Anton', sans-serif;
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+    .footer-copy {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-60px);
+      background: var(--ink);
+      color: var(--yellow);
+      border: 2px solid var(--yellow);
+      box-shadow: 4px 4px 0 var(--orange);
+      border-radius: 4px;
+      padding: 10px 18px;
+      font-family: 'Anton', sans-serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <div id="toast">✅ LINK BERHASIL DISALIN!</div>
+
+  <main class="app-container">
+    <!-- TOP BAR -->
+    <div class="top-nav">
+      <a href="index.html" class="back-btn">&#10094; KEMBALI KE TOKO</a>
+      <span class="issue-tag">SUPPORT // VOL. 03</span>
+    </div>
+
+    <!-- HERO HEADER (Otomatis sembunyi saat buyer buka link tiketnya) -->
+    <section class="editorial-box" id="hero-box">
+      <span class="box-kicker">⚡ REAL-TIME CLAIM STATUS</span>
+      <h1 class="page-title">CEK PROGRES GARANSI</h1>
+      <p class="page-desc">Buka tautan tiket dari WhatsApp Admin untuk melihat status pergantian atau perbaikan akunmu secara langsung.</p>
+
+      <div class="sample-row">
+        <span>CONTOH TAMPILAN:</span>
+        <button type="button" class="sample-chip" onclick="bukaDemo('process')">⏳ DIPROSES</button>
+        <button type="button" class="sample-chip" onclick="bukaDemo('done')">✅ SELESAI</button>
+        <button type="button" class="sample-chip" onclick="bukaDemo('received')">📥 DITERIMA</button>
+      </div>
+    </section>
+
+    <!-- RESULT TICKET AREA -->
+    <section id="result-area" hidden></section>
+
+    <!-- ADMIN GENERATOR PANEL (Hanya muncul kalau buka garansi.html?admin=1) -->
+    <section id="admin-panel" class="admin-panel" hidden>
+      <div class="admin-head">
+        <h3>🔐 BUAT SMART LINK GARANSI (ADMIN)</h3>
+        <button type="button" class="sample-chip" onclick="tutupAdmin()">TUTUP ✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>Kode Tiket (Otomatis / Bebas Ubah)</label>
+        <input type="text" id="adm-id" placeholder="Misal: GRM-101">
+      </div>
+      <div class="form-group">
+        <label>Nama / Inisial Customer</label>
+        <input type="text" id="adm-nama" placeholder="Misal: Alya / A***">
+      </div>
+      <div class="form-group">
+        <label>Aplikasi &amp; Plan</label>
+        <input type="text" id="adm-produk" placeholder="Misal: Netflix 1P1U 1 Bulan">
+      </div>
+      <div class="form-group">
+        <label>Status Progres</label>
+        <select id="adm-status" onchange="isiCatatanOtomatis()">
+          <option value="received">1. Laporan Diterima (Masuk Antrean)</option>
+          <option value="process" selected>2. Sedang Diproses / Cek Supplier</option>
+          <option value="done">3. Selesai / Akun Pengganti Siap</option>
+          <option value="hold">4. Butuh Konfirmasi / Kendala Data</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Estimasi Penanganan</label>
+        <input type="text" id="adm-estimasi" value="Max 1x24 Jam">
+      </div>
+      <div class="form-group">
+        <label>Catatan Admin untuk Customer</label>
+        <textarea id="adm-catatan" rows="2">Laporan kendala sudah valid & sedang diajukan pergantian ke supplier. Mohon ditunggu sesuai estimasi ya ⚡</textarea>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="buatSmartLink()">⚡ BUAT &amp; SALIN SMART LINK</button>
+
+      <div id="adm-result" class="link-result-box" hidden>
+        <label>✅ LINK SIAP KIRIM KE WHATSAPP CUSTOMER:</label>
+        <input type="text" id="adm-link-out" class="link-input-copy" readonly onclick="this.select(); salinTeks(this.value, '✅ SMART LINK DISALIN!')">
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-secondary" style="flex:1;" onclick="salinTeks(document.getElementById('adm-link-out').value, '✅ SMART LINK DISALIN!')">📋 SALIN LINK</button>
+          <a id="adm-wa-share" href="#" target="_blank" class="btn-primary" style="flex:1; padding:11px; font-size:12.5px;">💬 KIRIM KE WA</a>
+        </div>
+      </div>
+
+      <!-- RIWAYAT TIKET DI HP ADMIN -->
+      <div id="admin-history-wrap" class="history-box" hidden>
+        <div class="history-title">
+          <span>📋 TIKET TERAKHIR DI PERANGKAT INI</span>
+          <button type="button" class="sample-chip" onclick="hapusRiwayatAdmin()">HAPUS</button>
+        </div>
+        <div id="admin-history-list"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER BERSIH TANPA TOMBOL ADMIN -->
+    <footer>
+      <div class="footer-colophon">
+        <div class="footer-colophon-top">
+          <span>REGARM ARCHIVE</span>
+          <span>WARRANTY DISPATCH // 2026</span>
+        </div>
+        <div class="footer-brand">REGARM-MART</div>
+      </div>
+      <p class="footer-copy">&copy; 2026 REGARM-MART · BY ZAY</p>
+    </footer>
+  </main>
+
+  <script>
+    const WA_ADMIN = "62895325627342";
+    const STORAGE_KEY = "regarm_smart_garansi_logs";
+
+    const DEFAULT_NOTES = {
+      received: "Format klaim & bukti screenshot sudah diterima dan masuk antrean pengecekan admin.",
+      process: "Laporan kendala sudah valid & sedang diajukan pergantian ke supplier. Mohon ditunggu sesuai estimasi ya ⚡",
+      done: "Garansi selesai! Akun pengganti / perbaikan sudah dikirimkan ke chat WhatsApp kamu. Silakan dicek & terima kasih sudah menunggu ✨",
+      hold: "Admin membutuhkan konfirmasi tambahan atau pengecekan ulang pada akunmu. Silakan balas chat WhatsApp admin ya."
+    };
+
+    const STATUS_META = {
+      received: { label: "📥 LAPORAN DITERIMA", badgeClass: "st-received", stepIndex: 1 },
+      process:  { label: "⏳ SEDANG DIPROSES",  badgeClass: "st-process",  stepIndex: 2 },
+      done:     { label: "✅ SELESAI / SIAP",    badgeClass: "st-done",     stepIndex: 3 },
+      hold:     { label: "⚠️ BUTUH KONFIRMASI", badgeClass: "st-hold",     stepIndex: 2 }
+    };
+
+    const DEMO_DATA = {
+      received: {
+        i: "GRM-103",
+        n: "Dina / D***",
+        p: "YouTube Famplan 2 Bulan",
+        t: "02 Des 2026, 14:50 WIB",
+        s: "received",
+        e: "1 - 3 Jam",
+        c: DEFAULT_NOTES.received
+      },
+      process: {
+        i: "GRM-101",
+        n: "Alya / A***",
+        p: "Netflix 1P1U 1 Bulan",
+        t: "02 Des 2026, 13:15 WIB",
+        s: "process",
+        e: "Max 1x24 Jam",
+        c: DEFAULT_NOTES.process
+      },
+      done: {
+        i: "GRM-102",
+        n: "Raka / R***",
+        p: "Canva Lifetime Edu",
+        t: "01 Des 2026, 19:40 WIB",
+        s: "done",
+        e: "Selesai",
+        c: DEFAULT_NOTES.done
+      }
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function salinTeks(text, msg) {
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg || "✅ DISALIN!")).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const el = document.createElement("textarea");
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand("copy");
+      document.body.removeChild(el);
+      showToast(msg || "✅ DISALIN!");
+    }
+
+    function encodePayload(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      for (let idx = 0; idx < bytes.length; idx++) {
+        bin += String.fromCharCode(bytes[idx]);
+      }
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodePayload(str) {
+      try {
+        let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let idx = 0; idx < bin.length; idx++) {
+          bytes[idx] = bin.charCodeAt(idx);
+        }
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderTiket(data, isDemo) {
+      const area = document.getElementById("result-area");
+      area.hidden = false;
+
+      const id = String(data.i || "GRM-101").toUpperCase();
+      const nama = data.n || "-";
+      const produk = data.p || "-";
+      const tanggal = data.t || "-";
+      const status = data.s || "process";
+      const estimasi = data.e || "Max 1x24 Jam";
+      const catatan = data.c || DEFAULT_NOTES[status] || DEFAULT_NOTES.process;
+
+      const meta = STATUS_META[status] || STATUS_META.process;
+      const isHold = status === "hold";
+      const s1Class = meta.stepIndex > 1 ? "done" : (meta.stepIndex === 1 ? "active" : "");
+      const s2Class = isHold ? "hold" : (meta.stepIndex > 2 ? "done" : (meta.stepIndex === 2 ? "active" : ""));
+      const s3Class = meta.stepIndex >= 3 ? "done" : "";
+
+      const waMsg = `Halo Admin REGARM-MART, saya konfirmasi tiket garansi *${id}* (${produk}) - Status: ${meta.label}.`;
+
+      area.innerHTML = `
+        <div class="ticket-receipt">
+          <div class="ticket-header">
+            <div class="ticket-id-wrap">
+              <small>${isDemo ? "CONTOH TIKET // DEMO" : "WARRANTY TICKET // ID"}</small>
+              <b>#${escapeHtml(id)}</b>
+            </div>
+            <span class="stamp-badge ${meta.badgeClass}">${meta.label}</span>
+          </div>
+
+          <div class="meta-sheet">
+            <div class="meta-row"><span>Customer</span><span>${escapeHtml(nama)}</span></div>
+            <div class="meta-row"><span>Layanan</span><span>${escapeHtml(produk)}</span></div>
+            <div class="meta-row"><span>Update Terakhir</span><span>${escapeHtml(tanggal)}</span></div>
+            <div class="meta-row"><span>Estimasi</span><span>${escapeHtml(estimasi)}</span></div>
+          </div>
+
+          <div class="sec-strip">
+            <span>PROGRESS LOG</span>
+            <span>STEP 0${meta.stepIndex} / 03</span>
+          </div>
+
+          <div class="timeline">
+            <div class="tl-step ${s1Class}">
+              <div class="tl-num">${meta.stepIndex > 1 ? "✓" : "01"}</div>
+              <div class="tl-info">
+                <b>Laporan Diterima</b>
+                <small>Format klaim &amp; bukti screenshot telah diverifikasi admin.</small>
+              </div>
+            </div>
+
+            <div class="tl-step ${s2Class}">
+              <div class="tl-num">${isHold ? "!" : (meta.stepIndex > 2 ? "✓" : "02")}</div>
+              <div class="tl-info">
+                <b>${isHold ? "Butuh Konfirmasi Customer" : "Sedang Diproses"}</b>
+                <small>${isHold ? "Admin membutuhkan info tambahan / pengecekan ulang dari kamu." : "Pengecekan akun & pengajuan pergantian ke supplier."}</small>
+              </div>
+            </div>
+
+            <div class="tl-step ${s3Class}">
+              <div class="tl-num">${meta.stepIndex >= 3 ? "✓" : "03"}</div>
+              <div class="tl-info">
+                <b>Selesai &amp; Akun Siap</b>
+                <small>Akun pengganti atau perbaikan telah dikirim ke chat WhatsApp kamu.</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-note-box">
+            <b>💬 CATATAN ADMIN:</b>
+            <p>${escapeHtml(catatan)}</p>
+          </div>
+
+          <div class="barcode-line">|||| | ||||| || |||| ||| 2026</div>
+
+          <div class="btn-stack">
+            <a href="https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(waMsg)}" target="_blank" class="btn-primary">
+              💬 HUBUNGI ADMIN VIA WHATSAPP →
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function bukaDemo(type) {
+      renderTiket(DEMO_DATA[type] || DEMO_DATA.process, true);
+    }
+
+    // --- ADMIN MODE ---
+    function bukaAdmin() {
+      const p = document.getElementById("admin-panel");
+      p.hidden = false;
+      if (!document.getElementById("adm-id").value) {
+        document.getElementById("adm-id").value = "GRM-" + Math.floor(100 + Math.random() * 899);
+      }
+      renderAdminHistory();
+    }
+
+    function tutupAdmin() {
+      document.getElementById("admin-panel").hidden = true;
+    }
+
+    function isiCatatanOtomatis() {
+      const st = document.getElementById("adm-status").value;
+      document.getElementById("adm-catatan").value = DEFAULT_NOTES[st] || "";
+      if (st === "done") {
+        document.getElementById("adm-estimasi").value = "Selesai";
+      } else if (st === "received") {
+        document.getElementById("adm-estimasi").value = "1 - 3 Jam";
+      } else {
+        document.getElementById("adm-estimasi").value = "Max 1x24 Jam";
+      }
+    }
+
+    function buatSmartLink() {
+      const id = (document.getElementById("adm-id").value.trim() || ("GRM-" + Math.floor(100 + Math.random() * 899))).toUpperCase();
+      const nama = document.getElementById("adm-nama").value.trim() || "Customer";
+      const produk = document.getElementById("adm-produk").value.trim() || "Aplikasi Premium";
+      const status = document.getElementById("adm-status").value;
+      const estimasi = document.getElementById("adm-estimasi").value.trim() || "Max 1x24 Jam";
+      const catatan = document.getElementById("adm-catatan").value.trim() || DEFAULT_NOTES[status];
+
+      const now = new Date();
+      const tgl = now.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) + ", " +
+                  now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB";
+
+      const payload = { i: id, n: nama, p: produk, t: tgl, s: status, e: estimasi, c: catatan };
+      const encoded = encodePayload(payload);
+
+      const baseUrl = window.location.href.split("?")[0].split("#")[0];
+      const smartUrl = `${baseUrl}?d=${encoded}`;
+
+      document.getElementById("adm-link-out").value = smartUrl;
+      document.getElementById("adm-result").hidden = false;
+
+      const meta = STATUS_META[status] || STATUS_META.process;
+      const waText = `Halo kak ${nama}, berikut link untuk cek progres garansi *${produk}* (Tiket *#${id}*):
+
+Status saat ini: *${meta.label}*
+Cek detailnya di sini:
+${smartUrl}`;
+      document.getElementById("adm-wa-share").href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+
+      simpanRiwayatAdmin(payload);
+      renderAdminHistory();
+      renderTiket(payload, false);
+      salinTeks(smartUrl, "✅ SMART LINK DIBUAT & DISALIN!");
+    }
+
+    function getAdminLogs() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function simpanRiwayatAdmin(item) {
+      let logs = getAdminLogs().filter(x => x.i !== item.i);
+      logs.unshift(item);
+      logs = logs.slice(0, 15);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+      } catch (e) {}
+    }
+
+    function muatKeFormAdmin(idx) {
+      const logs = getAdminLogs();
+      const item = logs[idx];
+      if (!item) return;
+      document.getElementById("adm-id").value = item.i;
+      document.getElementById("adm-nama").value = item.n;
+      document.getElementById("adm-produk").value = item.p;
+      document.getElementById("adm-status").value = item.s;
+      document.getElementById("adm-estimasi").value = item.e;
+      document.getElementById("adm-catatan").value = item.c;
+      document.getElementById("admin-panel").scrollIntoView({ behavior: "smooth" });
+      showToast("✏️ DATA TIKET DIMUAT, SILAKAN UBAH STATUS!");
+    }
+
+    function hapusRiwayatAdmin() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderAdminHistory();
+      showToast("🗑️ RIWAYAT ADMIN DIHAPUS");
+    }
+
+    function renderAdminHistory() {
+      const wrap = document.getElementById("admin-history-wrap");
+      const list = document.getElementById("admin-history-list");
+      const logs = getAdminLogs();
+      if (!logs.length) {
+        wrap.hidden = true;
+        return;
+      }
+      wrap.hidden = false;
+      list.innerHTML = "";
+      logs.forEach((item, idx) => {
+        const meta = STATUS_META[item.s] || STATUS_META.process;
+        const div = document.createElement("div");
+        div.className = "hist-card";
+        div.innerHTML = `
+          <div class="hist-card-info">
+            <b>#${escapeHtml(item.i)} · ${escapeHtml(item.n)}</b>
+            <small>${escapeHtml(item.p)} (${meta.label})</small>
+          </div>
+          <button type="button" class="sample-chip" onclick="muatKeFormAdmin(${idx})">UPDATE ↻</button>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    // --- INIT ---
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const rawData = params.get("d");
+      const isAdmin = params.get("admin") === "1";
+
+      if (isAdmin) {
+        bukaAdmin();
+      }
+      if (rawData) {
+        const parsed = decodePayload(rawData);
+        if (parsed && typeof parsed === "object") {
+          if (!isAdmin) {
+            const hb = document.getElementById("hero-box");
+            if (hb) hb.hidden = true;
+          }
+          renderTiket(parsed, false);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
