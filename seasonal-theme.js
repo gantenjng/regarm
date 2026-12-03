@@ -1,13 +1,13 @@
 /*!
- * REGARM-MART · Seasonal Theme v1.0
+ * REGARM-MART · Seasonal Theme v1.1 (Glassmorphism & Auto-Palette Edition)
  * Nuansa web otomatis berganti saat hari raya, aktif mulai H-14.
  *
- * PASANG: taruh file ini di folder web, lalu tambahkan sebelum </body>:
+ * PASANG: taruh file ini di folder utama web, lalu tambahkan sebelum </body>:
  *   <script src="/seasonal-theme.js" defer></script>
  *
  * UJI TAMPILAN (tanpa menunggu hari raya), tambahkan di URL:
  *   ?tema=natal | ramadan | lebaran | iduladha | hijriyah | tahunbaru | imlek | kemerdekaan
- *   ?tema=off          (matikan)
+ *   ?tema=off           (matikan)
  *   ?tanggal=2027-03-10 (simulasi tanggal hari ini)
  */
 (function (root) {
@@ -23,16 +23,13 @@
 
     // Isi TANGGAL MASEHI hari H setelah pengumuman resmi (sidang isbat).
     // Format 'YYYY-MM-DD'. Yang diisi akan menggantikan hitungan otomatis.
-    // Contoh:
-    //   'ramadan-2027':  '2027-02-09',   // 1 Ramadan
-    //   'lebaran-2027':  '2027-03-10',   // 1 Syawal
-    //   'iduladha-2027': '2027-05-17',   // 10 Dzulhijjah
     overrides: {},
 
-    // Opsional: ubah variabel warna milik webmu mengikuti tema.
-    // Nilai yang boleh: 'accent' | 'accent2' | 'gold'
-    // Contoh: { '--primary': 'accent', '--highlight': 'gold' }
-    siteVars: {},
+    // Otomatis menyelaraskan variabel warna utama web regarmz.shop
+    siteVars: {
+      '--accent-color': 'accent',
+      '--accent-2': 'accent2'
+    },
 
     zIndex: 9990,          // naikkan kalau efek tertutup elemen web
     particlesDesktop: 70,  // jumlah partikel maksimum di layar besar
@@ -40,10 +37,6 @@
   };
 
   /* ================= DAFTAR HARI RAYA ================= */
-  // before = berapa hari sebelum hari H nuansa mulai aktif
-  // after  = berapa hari setelah hari H nuansa masih aktif
-  // prio   = kalau 2 hari raya bertabrakan, yang hari H-nya lebih dekat menang;
-  //          prio hanya jadi pemutus kalau jaraknya sama
   var EVENTS = [
     { id: 'natal',       cal: 'fixed',  m: 12, d: 25, before: 14, after: 1,  prio: 80, theme: 'natal',       label: 'Natal' },
     { id: 'lebaran',     cal: 'hijri',  m: 10, d: 1,  before: 7,  after: 6,  prio: 70, theme: 'lebaran',     label: 'Lebaran' },
@@ -82,7 +75,6 @@
     return ymdToDn(y, m, d);
   }
 
-  // Pindai kalender non-Masehi memakai Intl bawaan browser (tanpa internet/API).
   var scanCache = {};
   function scan(cal, y0, y1) {
     var ck = cal + y0 + '-' + y1;
@@ -90,14 +82,13 @@
     var out = {};
     scanCache[ck] = out;
     var fmt;
-    // Kalender Tionghoa dihitung dengan waktu China (UTC+8), Hijriah dengan zona web.
     var tz = cal === 'chinese' ? 'Asia/Shanghai' : CONFIG.timezone;
-    var sampleMs = (cal === 'chinese' ? 4 : 5) * 3600000; // 12.00 waktu setempat
+    var sampleMs = (cal === 'chinese' ? 4 : 5) * 3600000;
     try {
       fmt = new Intl.DateTimeFormat('en-u-ca-' + cal + '-nu-latn', {
         timeZone: tz, month: 'numeric', day: 'numeric'
       });
-      if (fmt.resolvedOptions().calendar !== cal) return out; // browser tidak mendukung
+      if (fmt.resolvedOptions().calendar !== cal) return out;
     } catch (e) { return out; }
     var start = ymdToDn(y0, 1, 1), end = ymdToDn(y1, 12, 31);
     for (var dn = start; dn <= end; dn++) {
@@ -113,8 +104,6 @@
     return out;
   }
 
-  // Tanggal Imlek (1 Masehi-nya) sudah pasti, jadi pakai tabel agar akurat.
-  // Hitungan kalender bawaan browser hanya cadangan untuk tahun di luar tabel.
   var IMLEK = {
     2026: '2026-02-17', 2027: '2027-02-06', 2028: '2028-01-26', 2029: '2029-02-13',
     2030: '2030-02-03', 2031: '2031-01-23', 2032: '2032-02-11', 2033: '2033-01-31',
@@ -136,7 +125,6 @@
         list.push(arr[i] + (ev.cal === 'hijri' ? CONFIG.hijriOffsetDays : 0));
       }
     }
-    // Terapkan override manual
     for (var k in CONFIG.overrides) {
       if (!Object.prototype.hasOwnProperty.call(CONFIG.overrides, k)) continue;
       if (k.indexOf(ev.id + '-') !== 0) continue;
@@ -160,7 +148,6 @@
         var dn = occ[j];
         if (tdn >= dn - ev.before && tdn <= dn + ev.after) {
           var cand = { ev: ev, dn: dn, diff: tdn - dn };
-          // Yang hari H-nya paling dekat menang; kalau sama dekat, prio yang menentukan.
           if (!best || Math.abs(cand.diff) < Math.abs(best.diff) ||
               (Math.abs(cand.diff) === Math.abs(best.diff) && ev.prio > best.ev.prio)) best = cand;
         }
@@ -186,49 +173,49 @@
   /* ================= TEMA ================= */
   var THEMES = {
     natal: {
-      a: '#b8322a', b: '#1f7a4d', g: '#c9a227',
+      a: '#e11d48', b: '#10b981', g: '#fbbf24',
       pre: '{n} hari lagi Natal', on: 'Selamat Natal 🎄', post: 'Selamat Natal, semoga damai dan sukacita menyertai',
-      fx: { type: 'snow', colors: ['#8fb0cf', '#a9c4dd', '#7da2c4'], density: 1 },
+      fx: { type: 'snow', colors: ['#bae6fd', '#e0f2fe', '#93c5fd'], density: 1 },
       strand: 'bulbs', ground: 'pines'
     },
     ramadan: {
-      a: '#0f6b5c', b: '#c8962b', g: '#c8962b',
+      a: '#10b981', b: '#f59e0b', g: '#fbbf24',
       pre: '{n} hari lagi Ramadan', on: 'Marhaban ya Ramadan', post: 'Hari ke-{k} Ramadan · selamat berpuasa',
-      fx: { type: 'stars', colors: ['#c8962b', '#e0b84d', '#0f6b5c'], density: 0.6 },
+      fx: { type: 'stars', colors: ['#fbbf24', '#fcd34d', '#34d399'], density: 0.6 },
       ground: 'mosque'
     },
     lebaran: {
-      a: '#1f7a4d', b: '#c8962b', g: '#c8962b',
+      a: '#10b981', b: '#eab308', g: '#facc15',
       pre: '{n} hari lagi Lebaran', on: 'Selamat Idul Fitri · mohon maaf lahir dan batin', post: 'Taqabbalallahu minna wa minkum',
-      fx: { type: 'confetti', colors: ['#1f7a4d', '#2e9e6a', '#c8962b', '#e0b84d'], density: 0.8 },
+      fx: { type: 'confetti', colors: ['#10b981', '#34d399', '#facc15', '#fde047'], density: 0.8 },
       ground: 'mosque'
     },
     iduladha: {
-      a: '#2e7d6b', b: '#d4a73a', g: '#d4a73a',
+      a: '#14b8a6', b: '#f59e0b', g: '#fbbf24',
       pre: '{n} hari lagi Idul Adha', on: 'Selamat Idul Adha', post: 'Selamat Idul Adha, semoga berkah',
-      fx: { type: 'stars', colors: ['#d4a73a', '#2e7d6b'], density: 0.55 },
+      fx: { type: 'stars', colors: ['#fbbf24', '#2dd4bf'], density: 0.55 },
       ground: 'mosque'
     },
     hijriyah: {
-      a: '#2c5f8a', b: '#c8962b', g: '#c8962b',
+      a: '#3b82f6', b: '#f59e0b', g: '#fbbf24',
       pre: '{n} hari lagi {label}', on: 'Selamat {label}', post: 'Selamat {label}',
-      fx: { type: 'stars', colors: ['#2c5f8a', '#c8962b'], density: 0.5 },
+      fx: { type: 'stars', colors: ['#60a5fa', '#fbbf24'], density: 0.5 },
       ground: 'mosque'
     },
     tahunbaru: {
-      a: '#5b3fa8', b: '#d4a73a', g: '#d4a73a',
+      a: '#8b5cf6', b: '#f59e0b', g: '#fbbf24',
       pre: '{n} hari lagi tahun baru {y}', on: 'Selamat Tahun Baru {y} 🎆', post: 'Selamat tahun baru {y}, semoga makin lancar',
-      fx: { type: 'fireworks', colors: ['#5b3fa8', '#d4a73a', '#e0457b', '#2a9d8f'], density: 0.35 }
+      fx: { type: 'fireworks', colors: ['#a78bfa', '#fbbf24', '#f472b6', '#34d399'], density: 0.35 }
     },
     imlek: {
-      a: '#c1272d', b: '#d4a73a', g: '#d4a73a',
+      a: '#ef4444', b: '#f59e0b', g: '#fbbf24',
       pre: '{n} hari lagi Imlek', on: 'Gong Xi Fa Cai · Selamat Tahun Baru Imlek', post: 'Gong Xi Fa Cai, semoga rezeki berlimpah',
-      fx: { type: 'coins', colors: ['#c1272d', '#d4a73a', '#e0b84d'], density: 0.7 }
+      fx: { type: 'coins', colors: ['#ef4444', '#fbbf24', '#fde047'], density: 0.7 }
     },
     kemerdekaan: {
-      a: '#d62828', b: '#c9ced6', g: '#8d99a6',
+      a: '#ef4444', b: '#e2e8f0', g: '#94a3b8',
       pre: '{n} hari lagi HUT RI ke-{age}', on: 'Dirgahayu Republik Indonesia ke-{age}', post: 'Dirgahayu Indonesia, merdeka!',
-      fx: { type: 'confetti', colors: ['#d62828', '#ffffff', '#d62828'], density: 0.7 },
+      fx: { type: 'confetti', colors: ['#ef4444', '#ffffff', '#dc2626'], density: 0.7 },
       strand: 'flags'
     }
   };
@@ -238,13 +225,13 @@
     return '<svg width="30" height="30" viewBox="0 0 40 40"><path d="M20 3 L24.5 14.5 L37 15 L27 23 L30.5 35 L20 28 L9.5 35 L13 23 L3 15 L15.5 14.5Z" fill="' + c + '" stroke="rgba(0,0,0,.18)" stroke-width="1"/></svg>';
   }
   function svgBauble(c) {
-    return '<svg width="30" height="42" viewBox="0 0 30 40"><rect x="11" y="0" width="8" height="7" rx="1.5" fill="#c9a227"/><circle cx="15" cy="25" r="13" fill="' + c + '"/><path d="M7 22 Q9 14 17 13" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+    return '<svg width="30" height="42" viewBox="0 0 30 40"><rect x="11" y="0" width="8" height="7" rx="1.5" fill="#fbbf24"/><circle cx="15" cy="25" r="13" fill="' + c + '"/><path d="M7 22 Q9 14 17 13" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
   }
   function svgCrescent(c) {
     return '<svg width="34" height="34" viewBox="0 0 40 40"><path d="M28 6 A16 16 0 1 0 28 34 A15 15 0 0 1 28 6Z" fill="' + c + '"/><path d="M33 15.5 l1.5 3.3 3.6.3-2.7 2.4.9 3.5-3.3-1.9-3.3 1.9.9-3.5-2.7-2.4 3.6-.3z" fill="' + c + '"/></svg>';
   }
   function svgKetupat(c1, c2) {
-    return '<svg width="34" height="52" viewBox="0 0 34 52"><path d="M17 0 V6" stroke="#c8962b" stroke-width="1.2"/><path d="M17 6 L32 21 L17 36 L2 21Z" fill="' + c1 + '"/><path d="M9.5 13.5 L24.5 28.5 M24.5 13.5 L9.5 28.5 M17 6 V36 M2 21 H32" stroke="' + c2 + '" stroke-width="1.4" opacity=".7" fill="none"/><path d="M12 36 V50 M17 36 V52 M22 36 V50" stroke="#c8962b" stroke-width="1.6"/></svg>';
+    return '<svg width="34" height="52" viewBox="0 0 34 52"><path d="M17 0 V6" stroke="#fbbf24" stroke-width="1.2"/><path d="M17 6 L32 21 L17 36 L2 21Z" fill="' + c1 + '"/><path d="M9.5 13.5 L24.5 28.5 M24.5 13.5 L9.5 28.5 M17 6 V36 M2 21 H32" stroke="' + c2 + '" stroke-width="1.4" opacity=".7" fill="none"/><path d="M12 36 V50 M17 36 V52 M22 36 V50" stroke="#fbbf24" stroke-width="1.6"/></svg>';
   }
   function svgFanous(body, gold) {
     return '<svg width="36" height="64" viewBox="0 0 36 64"><path d="M18 0 V6" stroke="' + gold + '" stroke-width="1.2"/><path d="M10 14 Q18 2 26 14Z" fill="' + gold + '"/><path d="M9 14 H27 L31 42 H5Z" fill="' + body + '" opacity=".92"/><path d="M18 14 V42 M13 14 L10 42 M23 14 L26 42" stroke="' + gold + '" stroke-width="1.2" fill="none"/><ellipse class="rz-glow" cx="18" cy="30" rx="5" ry="8" fill="#ffe9a8"/><rect x="4" y="42" width="28" height="4" rx="1" fill="' + gold + '"/><path d="M9 46 H27 L23 58 H13Z" fill="' + gold + '"/><circle cx="18" cy="61" r="2.2" fill="' + gold + '"/></svg>';
@@ -253,32 +240,32 @@
     return '<svg width="40" height="76" viewBox="0 0 40 76"><rect x="15" y="0" width="10" height="6" rx="1" fill="' + gold + '"/><ellipse cx="20" cy="28" rx="18" ry="21" fill="' + red + '"/><path d="M20 7 Q8 28 20 49 M20 7 Q32 28 20 49" fill="none" stroke="' + gold + '" stroke-opacity=".5" stroke-width="1.2"/><rect x="13" y="47" width="14" height="5" rx="1" fill="' + gold + '"/><path d="M20 52 V70 M16 52 V66 M24 52 V66" stroke="' + gold + '" stroke-width="1.8"/><text x="20" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="' + gold + '" font-family="serif">福</text></svg>';
   }
   function svgTag(text) {
-    return '<svg width="58" height="40" viewBox="0 0 58 40"><rect x="2" y="8" width="54" height="30" rx="4" fill="#1c1c1c"/><circle cx="29" cy="8" r="3" fill="#d4a73a"/><text x="29" y="29" text-anchor="middle" font-family="monospace" font-weight="700" font-size="16" fill="#d4a73a">' + text + '</text></svg>';
+    return '<svg width="58" height="40" viewBox="0 0 58 40"><rect x="2" y="8" width="54" height="30" rx="6" fill="rgba(15,16,24,.88)" stroke="#fbbf24" stroke-width="1.5"/><circle cx="29" cy="8" r="3" fill="#fbbf24"/><text x="29" y="29" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="15" fill="#fbbf24">' + text + '</text></svg>';
   }
 
   var HANG = {
-    natal: function (i) { var P = ['#c0392b', '#2f9e66', '#d4a73a', '#3b7dd8']; return i % 3 === 0 ? svgStar('#e0b84d') : svgBauble(P[i % P.length]); },
-    ramadan: function (i) { var B = ['#0f6b5c', '#1d4f7a']; return i % 3 === 1 ? svgCrescent('#c8962b') : svgFanous(B[i % 2], '#c8962b'); },
-    lebaran: function (i) { return i % 3 === 0 ? svgKetupat('#1f7a4d', '#bfe8cf') : i % 3 === 1 ? svgCrescent('#c8962b') : svgStar('#e0b84d'); },
-    iduladha: function (i) { return i % 3 === 0 ? svgCrescent('#d4a73a') : i % 3 === 1 ? svgFanous('#2e7d6b', '#d4a73a') : svgStar('#d4a73a'); },
-    hijriyah: function (i) { return i % 3 === 0 ? svgCrescent('#c8962b') : i % 3 === 1 ? svgFanous('#2c5f8a', '#c8962b') : svgStar('#c8962b'); },
-    tahunbaru: function (i, ctx) { return i === 1 ? svgTag(ctx.year) : svgStar(i % 2 ? '#c9ced6' : '#e0b84d'); },
-    imlek: function (i) { return svgLantern(i % 2 ? '#c1272d' : '#d63a2f', '#e0b84d'); }
+    natal: function (i) { var P = ['#e11d48', '#10b981', '#fbbf24', '#38bdf8']; return i % 3 === 0 ? svgStar('#fbbf24') : svgBauble(P[i % P.length]); },
+    ramadan: function (i) { var B = ['#059669', '#0284c7']; return i % 3 === 1 ? svgCrescent('#fbbf24') : svgFanous(B[i % 2], '#fbbf24'); },
+    lebaran: function (i) { return i % 3 === 0 ? svgKetupat('#10b981', '#a7f3d0') : i % 3 === 1 ? svgCrescent('#fbbf24') : svgStar('#fde047'); },
+    iduladha: function (i) { return i % 3 === 0 ? svgCrescent('#fbbf24') : i % 3 === 1 ? svgFanous('#0d9488', '#fbbf24') : svgStar('#fbbf24'); },
+    hijriyah: function (i) { return i % 3 === 0 ? svgCrescent('#fbbf24') : i % 3 === 1 ? svgFanous('#2563eb', '#fbbf24') : svgStar('#fbbf24'); },
+    tahunbaru: function (i, ctx) { return i === 1 ? svgTag(ctx.year) : svgStar(i % 2 ? '#e2e8f0' : '#fbbf24'); },
+    imlek: function (i) { return svgLantern(i % 2 ? '#ef4444' : '#dc2626', '#fbbf24'); }
   };
 
   function strandSvg(w, kind, mobile) {
     var seg = mobile ? 46 : 60, n = Math.ceil(w / seg), step = w / n, d = 'M0 4', items = '', i;
-    var pal = kind === 'bulbs' ? ['#e04b3a', '#f2c94c', '#2f9e66', '#4a90d9'] : ['#d62828', '#ffffff'];
+    var pal = kind === 'bulbs' ? ['#f43f5e', '#fbbf24', '#10b981', '#38bdf8'] : ['#ef4444', '#ffffff'];
     for (i = 0; i < n; i++) {
       var x1 = (i + 1) * step, mx = i * step + step / 2, c = pal[i % pal.length];
       d += ' Q' + mx + ' 18 ' + x1 + ' 4';
       if (kind === 'bulbs') {
-        items += '<g class="rz-bulb" style="animation-delay:' + ((i % 5) * 0.4) + 's"><rect x="' + (mx - 2) + '" y="9" width="4" height="4" fill="#4a4a4a"/><ellipse cx="' + mx + '" cy="18" rx="4" ry="6" fill="' + c + '"/></g>';
+        items += '<g class="rz-bulb" style="animation-delay:' + ((i % 5) * 0.4) + 's"><rect x="' + (mx - 2) + '" y="9" width="4" height="4" fill="#64748b"/><ellipse cx="' + mx + '" cy="18" rx="4" ry="6" fill="' + c + '"/></g>';
       } else {
         items += '<path d="M' + (mx - 12) + ' 9 L' + (mx + 12) + ' 9 L' + mx + ' 32Z" fill="' + c + '" stroke="rgba(0,0,0,.25)" stroke-width="1"/>';
       }
     }
-    return '<svg class="rz-strand" width="' + w + '" height="40" viewBox="0 0 ' + w + ' 40"><path d="' + d + '" fill="none" stroke="#555" stroke-width="1.2"/>' + items + '</svg>';
+    return '<svg class="rz-strand" width="' + w + '" height="40" viewBox="0 0 ' + w + ' 40"><path d="' + d + '" fill="none" stroke="rgba(148,163,184,0.6)" stroke-width="1.2"/>' + items + '</svg>';
   }
 
   function groundSvg(kind) {
@@ -343,12 +330,12 @@
         p.vy = 0.12 + Math.random() * 0.35; p.sway = 0.25; p.tw = true;
       } else if (t === 'coins' && Math.random() < 0.55) {
         p.kind = 'coin'; p.size = 6 + Math.random() * 4; p.vy = 0.8 + Math.random() * 0.9;
-        p.color = '#d4a73a'; p.dp = 0.03 + Math.random() * 0.04;
+        p.color = '#fbbf24'; p.dp = 0.03 + Math.random() * 0.04;
       } else {
         p.kind = 'confetti'; p.w = 5 + Math.random() * 5; p.h = 8 + Math.random() * 6;
         p.vy = 0.7 + Math.random() * 1.1; p.vx = (Math.random() - 0.5) * 0.3; p.sway = 0.5;
         p.dp = 0.04 + Math.random() * 0.05;
-        if (t === 'fireworks') p.color = '#d4a73a';
+        if (t === 'fireworks') p.color = '#fbbf24';
       }
       return p;
     }
@@ -395,7 +382,7 @@
       } else if (p.kind === 'coin') {
         ctx.scale(Math.max(0.15, Math.abs(Math.cos(p.phase))), 1);
         ctx.beginPath(); ctx.arc(0, 0, p.size, 0, 6.283); ctx.fill();
-        ctx.lineWidth = 1.2; ctx.strokeStyle = '#a77f12'; ctx.stroke();
+        ctx.lineWidth = 1.2; ctx.strokeStyle = '#b45309'; ctx.stroke();
         ctx.strokeRect(-p.size * 0.28, -p.size * 0.28, p.size * 0.56, p.size * 0.56);
       } else {
         ctx.rotate(p.rot); ctx.scale(1, Math.cos(p.phase));
@@ -438,7 +425,7 @@
     };
   }
 
-  /* ================= PEMASANGAN KE HALAMAN ================= */
+  /* ================= PEMASANGAN KE HALAMAN (GLASSMORPHISM UI) ================= */
   function rgba(hex, a) {
     var n = parseInt(hex.slice(1), 16);
     return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
@@ -450,35 +437,47 @@
 
   function css(z) {
     return [
-      '#rz-sz{position:fixed;top:0;left:0;right:0;bottom:0;z-index:' + z + ';pointer-events:none;overflow:hidden;font-family:"Courier New",ui-monospace,monospace}',
-      '#rz-sz .rz-tint{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;transition:opacity 2s ease}',
+      '#rz-sz{position:fixed;inset:0;z-index:' + z + ';pointer-events:none;overflow:hidden;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif}',
+      '#rz-sz .rz-tint{position:absolute;inset:0;opacity:0;transition:opacity 2s ease}',
       '#rz-sz.rz-in .rz-tint{opacity:1}',
-      '#rz-sz .rz-ground{position:absolute;left:0;right:0;bottom:0;height:clamp(70px,10vw,130px);opacity:0;color:var(--a);transition:opacity 2s ease}',
-      '#rz-sz.rz-in .rz-ground{opacity:.13}',
+      '#rz-sz .rz-ground{position:absolute;left:0;right:0;bottom:0;height:clamp(75px,11vw,140px);opacity:0;color:var(--a);transition:opacity 2s ease}',
+      '#rz-sz.rz-in .rz-ground{opacity:.20}',
       '#rz-sz .rz-fx{position:absolute;top:0;left:0}',
       '#rz-sz .rz-garland{position:absolute;top:0;left:0;width:100%;height:0}',
       '#rz-sz .rz-drop{position:absolute;top:0;width:40px;margin-left:-20px;transform:translateY(-115%);transition:transform 1.1s cubic-bezier(.2,.9,.3,1.12);transition-delay:calc(var(--i) * 90ms)}',
       '#rz-sz.rz-in .rz-drop{transform:none}',
       '#rz-sz .rz-hang{transform-origin:50% 0;animation:rz-swing var(--d) ease-in-out infinite alternate;animation-delay:var(--dl)}',
       '#rz-sz .rz-hang i{display:block;width:1px;height:var(--len);background:var(--g);margin:0 auto;opacity:.8}',
-      '#rz-sz .rz-hang svg{display:block;margin:0 auto;overflow:visible}',
+      '#rz-sz .rz-hang svg{display:block;margin:0 auto;overflow:visible;filter:drop-shadow(0 4px 8px rgba(0,0,0,.28))}',
       '#rz-sz .rz-strand{position:absolute;top:0;left:0;transform:translateY(-110%);transition:transform 1s ease}',
       '#rz-sz.rz-in .rz-strand{transform:none}',
       '#rz-sz .rz-bulb{animation:rz-blink 1.8s ease-in-out infinite}',
       '#rz-sz .rz-glow{animation:rz-blink 2.6s ease-in-out infinite}',
       '@keyframes rz-swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}',
       '@keyframes rz-blink{0%,100%{opacity:1}50%{opacity:.4}}',
-      '#rz-sz .rz-badge{position:absolute;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));pointer-events:auto;max-width:calc(100vw - 24px);box-sizing:border-box;background:#fbf6ea;color:#2a2a2a;border:2px solid var(--a);box-shadow:3px 3px 0 var(--a);padding:8px 66px 8px 12px;transform:rotate(-1.5deg) translateY(14px);opacity:0;font-size:12px;line-height:1.4;transition:opacity .5s ease 1.4s,transform .5s ease 1.4s}',
-      '#rz-sz.rz-in .rz-badge{opacity:1;transform:rotate(-1.5deg)}',
-      '#rz-sz .rz-badge-t{font-weight:700;letter-spacing:.14em;color:var(--a);font-size:11px}',
-      '#rz-sz .rz-badge-m{margin-top:2px}',
-      '#rz-sz .rz-btn{position:absolute;top:6px;width:24px;height:24px;border:1px solid var(--a);background:transparent;color:var(--a);cursor:pointer;font:inherit;font-size:13px;line-height:1;padding:0}',
-      '#rz-sz .rz-fx-toggle{right:34px}',
-      '#rz-sz .rz-close{right:6px}',
-      '#rz-sz .rz-fab{display:none;position:absolute;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));pointer-events:auto;width:38px;height:38px;border-radius:50%;border:2px solid var(--a);background:#fbf6ea;color:var(--a);cursor:pointer;font-size:16px;padding:0}',
+      
+      /* GLASSMORPHISM BADGE (Menyesuaikan Dark & Light Mode regarmz.shop) */
+      '#rz-sz .rz-badge{position:absolute;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));pointer-events:auto;max-width:calc(100vw - 32px);box-sizing:border-box;background:rgba(15,16,24,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#efedf5;border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 16px 36px -10px rgba(0,0,0,.65);padding:11px 74px 11px 15px;transform:translateY(16px);opacity:0;font-size:12.5px;line-height:1.45;transition:opacity .5s ease 1.2s,transform .5s ease 1.2s}',
+      '[data-theme="light"] #rz-sz .rz-badge{background:rgba(255,251,246,.86);color:#21170f;border:1px solid rgba(90,50,20,.14);box-shadow:0 16px 36px -10px rgba(120,60,20,.22)}',
+      '#rz-sz.rz-in .rz-badge{opacity:1;transform:none}',
+      '#rz-sz .rz-badge-t{font-weight:800;letter-spacing:.1em;color:var(--a);font-size:10.5px;text-transform:uppercase}',
+      '#rz-sz .rz-badge-m{margin-top:2px;font-weight:500;opacity:.92}',
+      
+      /* TOMBOL KONTROL MODERN */
+      '#rz-sz .rz-btn{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:inherit;cursor:pointer;font:inherit;font-size:13px;display:flex;align-items:center;justify-content:center;transition:background .2s}',
+      '[data-theme="light"] #rz-sz .rz-btn{border-color:rgba(0,0,0,.1);background:rgba(0,0,0,.04)}',
+      '#rz-sz .rz-btn:hover{background:rgba(255,255,255,.16)}',
+      '[data-theme="light"] #rz-sz .rz-btn:hover{background:rgba(0,0,0,.09)}',
+      '#rz-sz .rz-fx-toggle{right:40px}',
+      '#rz-sz .rz-close{right:8px}',
+      
+      /* FLOATING ACTION BUTTON (FAB) */
+      '#rz-sz .rz-fab{display:none;position:absolute;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));pointer-events:auto;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(15,16,24,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--a);cursor:pointer;font-size:17px;box-shadow:0 10px 25px -5px rgba(0,0,0,.5);align-items:center;justify-content:center;transition:transform .2s}',
+      '[data-theme="light"] #rz-sz .rz-fab{background:rgba(255,251,246,.9);border-color:rgba(90,50,20,.15);box-shadow:0 10px 25px -5px rgba(120,60,20,.2)}',
+      '#rz-sz .rz-fab:hover{transform:scale(1.06)}',
       '#rz-sz.rz-badge-hide .rz-badge{display:none}',
-      '#rz-sz.rz-badge-hide .rz-fab{display:block}',
-      '#rz-sz .rz-btn:focus-visible,#rz-sz .rz-fab:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px}',
+      '#rz-sz.rz-badge-hide .rz-fab{display:flex}',
+      
       '#rz-sz.rz-off .rz-tint,#rz-sz.rz-off .rz-ground,#rz-sz.rz-off .rz-garland,#rz-sz.rz-off .rz-fx{display:none}',
       '@media (prefers-reduced-motion:reduce){#rz-sz .rz-hang,#rz-sz .rz-bulb,#rz-sz .rz-glow{animation:none}#rz-sz .rz-drop,#rz-sz .rz-strand,#rz-sz .rz-badge,#rz-sz .rz-tint,#rz-sz .rz-ground{transition:none}}'
     ].join('\n');
@@ -525,14 +524,13 @@
         '<div class="rz-badge-t">' + msg.stamp + '</div>' +
         '<div class="rz-badge-m">' + msg.text + '</div>' +
         '<button type="button" class="rz-btn rz-fx-toggle" aria-label="Matikan efek" title="Matikan / nyalakan efek">✨</button>' +
-        '<button type="button" class="rz-btn rz-close" aria-label="Tutup" title="Tutup">×</button>' +
+        '<button type="button" class="rz-btn rz-close" aria-label="Tutup" title="Tutup">✕</button>' +
       '</div>' +
       '<button type="button" class="rz-fab" aria-label="Tampilkan info edisi spesial" title="Edisi spesial">✨</button>';
     document.body.appendChild(el);
     document.body.setAttribute('data-season', act.ev.theme);
     document.body.classList.add('rz-season-' + act.ev.theme);
 
-    // Variabel warna web (opsional)
     var map = { accent: th.a, accent2: th.b, gold: th.g };
     for (var v in CONFIG.siteVars) {
       if (Object.prototype.hasOwnProperty.call(CONFIG.siteVars, v) && map[CONFIG.siteVars[v]]) {
@@ -544,7 +542,7 @@
     tint.style.background =
       'radial-gradient(ellipse 70% 45% at 0% 0%,' + rgba(th.a, 0.16) + ',transparent 70%),' +
       'radial-gradient(ellipse 70% 45% at 100% 0%,' + rgba(th.b, 0.18) + ',transparent 70%),' +
-      'linear-gradient(to top,' + rgba(th.a, 0.07) + ',transparent 25%)';
+      'linear-gradient(to top,' + rgba(th.a, 0.08) + ',transparent 25%)';
 
     var garland = el.querySelector('.rz-garland');
     var ground = el.querySelector('.rz-ground');
@@ -578,7 +576,7 @@
     function setFx(on) {
       el.classList.toggle('rz-off', !on);
       toggle.setAttribute('aria-label', on ? 'Matikan efek' : 'Nyalakan efek');
-      toggle.style.opacity = on ? '1' : '.5';
+      toggle.style.opacity = on ? '1' : '.45';
       if (engine) { if (on) { engine.resize(); engine.start(); } else engine.stop(); }
       lsSet('rz-sz-off', on ? '0' : '1');
     }
@@ -622,7 +620,6 @@
     };
   }
 
-  // Mode uji (?tema=...): pakai hari H terdekat berikutnya supaya tahun/umur HUT RI benar.
   function fakeActive(themeKey, tdn) {
     var yNow = dnToDate(tdn).getUTCFullYear();
     for (var i = 0; i < EVENTS.length; i++) {
@@ -645,7 +642,6 @@
     if (act) mount(act);
   }
 
-  /* ================= API & INISIALISASI ================= */
   var api = {
     config: CONFIG,
     events: EVENTS,
