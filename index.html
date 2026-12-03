@@ -25,6 +25,22 @@
     if (theme) document.documentElement.classList.add(theme);
   })();
 </script>
+  <script>
+  (function() {
+    const d = new Date();
+    const m = d.getMonth() + 1;
+    const day = d.getDate();
+    
+    // Sengaja disetel "theme-natal" untuk ngetes langsung hari ini
+    let theme = "theme-natal"; 
+    
+    // (Nanti kalau mau dimatikan tesnya, ubah jadi: let theme = "";)
+
+    if (m === 12 && day >= 18 && day <= 25) theme = "theme-natal";
+
+    if (theme) document.documentElement.classList.add(theme);
+  })();
+</script>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -126,7 +142,32 @@ body { transition: background-color 0.4s ease, color 0.4s ease; }
   --ring:rgba(180,83,26,.18);
   --soft:rgba(180,83,26,.08);
 }
-
+/* --- TAMBAHAN TEMA HARI RAYA --- */
+html.theme-natal[data-theme="light"], 
+html.theme-natal {
+  --bg-color: #fbf5f5;
+  --text-color: #1a2e21;
+  --muted: #5c6c62;
+  --accent-color: #d11f2d;
+  --accent-2: #1e7041;
+  --on-accent: #ffffff;
+  --grad: linear-gradient(135deg, #d11f2d 0%, #1e7041 55%, #15502c 100%);
+  --title-grad: linear-gradient(100deg, #1a2e21 0%, #d11f2d 38%, #1e7041 72%, #1a2e21 100%);
+  --card-bg: rgba(255, 255, 255, .72);
+  --card-border: rgba(209, 31, 45, .15);
+  --shadow: 0 24px 50px -26px rgba(209, 31, 45, .25);
+  --blob-1: #ffb3ba; --blob-2: #bae1ff; --blob-3: #baffc9; --blob-op: .45;
+  --ring: rgba(209, 31, 45, .18);
+  --soft: rgba(209, 31, 45, .08);
+}
+html.theme-natal[data-theme="dark"] {
+  --bg-color: #0b110d;
+  --text-color: #f0f5f2;
+  --muted: #8a9c90;
+  --card-bg: rgba(255, 255, 255, .04);
+  --card-border: rgba(255, 255, 255, .08);
+}
+body { transition: background-color 0.4s ease, color 0.4s ease; }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{
