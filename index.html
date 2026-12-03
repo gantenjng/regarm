@@ -2966,6 +2966,150 @@ html body .toast-notification .toast-time{ display:block !important; }
   html body .menu-group{ gap:10px !important; }
 }
 
+  /* =====================================================================
+   REGARM-MART · TAMBAHAN TAMPILAN (nomor 2, 3, 4, 5, 6)
+   TEMPEL di PALING BAWAH blok style berlabel id regarm-responsive-fix yang
+   sudah kamu pasang tadi (setelah baris CSS terakhirnya, sebelum penutup style itu).
+   ===================================================================== */
+
+/* ---------- 2. BANNER HERO (pasangannya: file 2-html-banner-hero.html) ---------- */
+html body .hero-banner{
+  grid-column:1 / -1; position:relative; display:flex; align-items:center; justify-content:space-between; gap:14px;
+  min-height:132px; padding:16px 16px 16px 18px; overflow:hidden;
+  background-color:var(--rm-card);
+  background-image:radial-gradient(rgba(18,18,20,.14) 1.2px,transparent 1.5px);
+  background-size:12px 12px;
+  border:3px solid var(--rm-ink); border-radius:12px; box-shadow:5px 5px 0 var(--rm-ink);
+}
+.hero-banner-text{ min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+.hero-banner-tag{
+  background:var(--rm-ink); color:var(--rm-yellow); border-radius:3px; padding:4px 9px;
+  font-family:'Anton',sans-serif; font-size:11px; letter-spacing:2px;
+}
+.hero-banner-title{
+  font-family:'Anton',sans-serif; font-weight:400; text-transform:uppercase;
+  font-size:clamp(22px,6.4vw,30px); line-height:1.05; letter-spacing:.5px; color:var(--rm-ink);
+}
+.hero-banner-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+.hero-banner-chips span{
+  background:var(--rm-yellow); border:2px solid var(--rm-ink); border-radius:999px;
+  padding:3px 9px; font-size:11.5px; font-weight:800; color:var(--rm-ink); white-space:nowrap;
+}
+.hero-banner-visual{ position:relative; flex:0 0 auto; margin-right:4px; }
+.hero-banner-visual img{
+  display:block; width:88px; height:88px; object-fit:cover; background:#fff;
+  border:3px solid var(--rm-ink); border-radius:12px; box-shadow:4px 4px 0 var(--rm-orange); rotate:3deg;
+}
+.hero-banner-sticker{
+  position:absolute; left:-10px; bottom:-8px; rotate:-6deg;
+  background:var(--rm-ink); color:var(--rm-yellow); border:2px solid var(--rm-yellow); border-radius:3px;
+  padding:2px 7px; font-family:'Anton',sans-serif; font-size:11px; letter-spacing:1px;
+}
+@media (min-width:900px){
+  html body .hero-banner{ min-height:160px; padding:20px 28px; }
+  .hero-banner-title{ font-size:clamp(30px,3vw,40px); }
+  .hero-banner-visual img{ width:124px; height:124px; }
+}
+
+/* ---------- 3. TOMBOL KATALOG: jadi yang paling menonjol ---------- */
+html body .menu-group > .menu-card.featured{
+  grid-column:1 / -1 !important; min-height:150px; padding:22px 96px 22px 22px !important;
+  justify-content:center; gap:10px;
+  background:var(--rm-ink) !important; color:#fff !important; border:3px solid var(--rm-ink) !important;
+  box-shadow:6px 6px 0 var(--rm-orange) !important;
+}
+html body .menu-card.featured .mc-badge-top{ background:var(--rm-yellow); color:var(--rm-ink); padding:3px 8px; font-size:11px; }
+html body .menu-card.featured .mc-text b{ color:var(--rm-yellow) !important; font-size:clamp(26px,6.5vw,38px); line-height:1; }
+html body .menu-card.featured .mc-text small{ color:#ece7d8 !important; opacity:1; font-size:13px; margin-top:8px; }
+html body .menu-group > .menu-card.featured::after{
+  content:"→" !important; display:grid !important; place-items:center;
+  position:absolute !important; inset:auto 20px auto auto !important; top:50% !important;
+  width:56px !important; height:56px !important; transform:none !important; animation:none !important;
+  translate:0 -50%; transition:translate .2s;
+  background:var(--rm-yellow) !important; color:var(--rm-ink); border:3px solid #fff; border-radius:4px;
+  font-family:'Anton',sans-serif; font-size:30px; line-height:1; pointer-events:none;
+}
+html body .menu-group > .menu-card.featured:hover::after{ translate:5px -50%; }
+html body .menu-group > .menu-card.wide{ grid-column:1 / -1 !important; }
+html body .menu-card .mc-text small{ display:block !important; }
+
+/* ---------- 4. MENU BAWAH (pasangannya: file 3-html-menu-bawah-dan-js.html) ---------- */
+html body .float-chat-container,
+html body .cart-fab,
+html body .back-to-top{ display:none !important; }
+html body .rm-nav{
+  position:fixed; left:50%; transform:translateX(-50%);
+  bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  width:min(calc(100vw - 24px),480px); z-index:97;
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; padding:6px;
+  background:var(--rm-card); border:3px solid var(--rm-ink); border-radius:14px; box-shadow:5px 5px 0 var(--rm-ink);
+}
+html body .rm-nav button{
+  position:relative; display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding:8px 2px 7px; background:none; border:0; border-radius:9px; color:var(--rm-ink);
+  font:800 11px/1 'Plus Jakarta Sans',system-ui,sans-serif; cursor:pointer;
+  transition:background .15s,transform .15s;
+}
+html body .rm-nav button svg{ width:22px; height:22px; }
+html body .rm-nav button:hover{ background:rgba(255,199,0,.45); }
+html body .rm-nav button:active{ transform:scale(.94); }
+html body .rm-nav button.on{ background:var(--rm-yellow); box-shadow:inset 0 0 0 2px var(--rm-ink); }
+html body .rm-nav .rm-badge{
+  position:absolute; top:1px; left:calc(50% + 6px); min-width:18px; height:18px; padding:0 4px;
+  background:var(--rm-orange); color:#fff; border:1.5px solid var(--rm-ink); border-radius:9px;
+  font-style:normal; font-weight:800; font-size:11px; line-height:15px; text-align:center;
+}
+/* pop-up info naik sedikit supaya tidak tertutup menu bawah */
+html body .toast-notification{
+  inset:auto auto calc(86px + env(safe-area-inset-bottom,0px)) 12px !important;
+  max-width:min(360px,calc(100vw - 24px)) !important;
+}
+
+/* ---------- 5. UKURAN TEKS & FONT ---------- */
+/* font bergaya spidol dihapus -> cukup Anton (judul) + Plus Jakarta Sans (teks) */
+html body .hot-strip .strip-title > span:first-child{
+  font-family:'Anton',sans-serif; font-weight:400; font-size:clamp(20px,5.6vw,26px); letter-spacing:1px;
+  text-transform:uppercase; white-space:nowrap;
+}
+html body .sec-kicker{
+  font-family:'Anton',sans-serif; font-weight:400; font-size:13px; letter-spacing:2px;
+  text-transform:uppercase; color:var(--rm-orange);
+}
+/* teks kecil dinaikkan ke 11-13px */
+html body .stats-bar .stat span:last-child{ font-size:11.5px; letter-spacing:.3px; }
+html body .menu-card .mc-text small{ font-size:12px; line-height:1.4; }
+html body .menu-card .mc-idx{ font-size:12px; }
+html body .menu-card .mc-badge-top{ font-size:11px; }
+html body .sec-rubrik-tag span{ font-size:11.5px; }
+html body .step span{ font-size:12px; line-height:1.5; }
+html body .step strong{ font-size:14px; }
+html body .testi-card small{ font-size:12px; }
+html body .testi-card p{ font-size:13.5px; }
+html body .disclaimer-box{ font-size:12.5px; }
+html body .footer-colophon-top{ font-size:11px; }
+html body .footer-sub{ font-size:12px; }
+html body .footer-copy{ font-size:11.5px; }
+html body .hint-box{ font-size:12px; }
+html body .chip, html body .sort-select, html body .tier-pill{ font-size:12px; }
+html body .toast-notification .toast-title{ font-size:13px; }
+html body .toast-notification .toast-desc{ font-size:12.5px; }
+html body .toast-notification .toast-time{ font-size:11px; }
+
+/* header atas di HP kecil: tulisan dikecilkan supaya tidak ketabrak tombol (i) */
+@media (max-width:400px){
+  html body::before{ font-size:15px !important; letter-spacing:1px !important; }
+}
+
+/* ---------- 6. KOTAK LOGO: efek "memuat" sebelum gambar muncul ---------- */
+@keyframes rmShimmer{ to{ background-position:-200% 0; } }
+html body .app-chip img:not(.is-loaded),
+html body .app-logo:not(.is-loaded),
+html body #home-res img:not(.is-loaded){
+  background:linear-gradient(100deg,#f1e8d0 30%,#fff8e4 50%,#f1e8d0 70%) 0 0 / 200% 100% !important;
+  animation:rmShimmer 1.3s linear infinite;
+  color:transparent;
+}
+
 </style>
 </head>
 <body>
@@ -2998,6 +3142,31 @@ html body .toast-notification .toast-time{ display:block !important; }
 
   <div class="app-container">
     <div class="editorial-hero">
+      <!-- =====================================================================
+     BANNER HERO (nomor 2)
+     TEMPEL tepat SETELAH baris ini di index.html:
+         <div class="editorial-hero">
+     (jadi banner ini menjadi isi PERTAMA di dalam kartu hero, sebelum <div class="profile-section">)
+
+     Gambar memakai ava.png yang sudah ada di folder webmu. Mau ganti gambar lain
+     (misalnya banner.png), cukup ubah src="ava.png" di bawah ini.
+     Kalau file gambarnya tidak ada, bagian gambar otomatis hilang dan teks tetap rapi.
+     ===================================================================== -->
+<div class="hero-banner">
+  <div class="hero-banner-text">
+    <span class="hero-banner-tag">SINCE 2023</span>
+    <div class="hero-banner-title">Aplikasi premium<br>bergaransi</div>
+    <div class="hero-banner-chips">
+      <span>✓ Garansi</span>
+      <span>⚡ 1–30 menit</span>
+      <span>💬 Order via WA</span>
+    </div>
+  </div>
+  <div class="hero-banner-visual">
+    <img src="ava.png" alt="REGARM-MART" onerror="this.parentNode.style.display='none'">
+    <span class="hero-banner-sticker">VERIFIED</span>
+  </div>
+</div>
     <div class="profile-section">
          <span class="hero-top-badge" id="dynamic-greeting">⚡ PREMIUM APPS ED.</span>
          <h1 class="store-title rise" style="--d:.1s">
@@ -5303,5 +5472,72 @@ function pilihDepartemen(dept) {
   }
 </script>
 <!-- ================= AKHIR LAYAR MASUK ================= -->
+<!-- =====================================================================
+     MENU BAWAH (nomor 4) + EFEK MEMUAT LOGO (nomor 6)
+     TEMPEL SEMUA isi file ini di index.html, tepat SEBELUM tulisan:
+         </body>
+     (paling bawah file, setelah semua <script> yang sudah ada)
+
+     Menu ini hanya memanggil fungsi yang SUDAH ada di webmu:
+     bukaKatalogUtama(), bukaFavoritSaya(), bukaKeranjang(), bukaKontak().
+     Tombol melayang lama (keranjang, chat, ke atas) disembunyikan oleh CSS file 1.
+     ===================================================================== -->
+<nav class="rm-nav" id="rm-nav" aria-label="Menu utama">
+  <button type="button" class="on" data-nav="home" onclick="vibratePhone(); window.scrollTo({top:0,behavior:'smooth'})">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>
+    <span>Beranda</span>
+  </button>
+  <button type="button" onclick="vibratePhone(); bukaKatalogUtama()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+    <span>Katalog</span>
+  </button>
+  <button type="button" onclick="vibratePhone(); bukaFavoritSaya()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
+    <span>Favorit</span>
+  </button>
+  <button type="button" onclick="bukaKeranjang()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h2.2l1.6 9.2h9.6L19.5 8H7"/><circle cx="9.5" cy="18.8" r="1.3"/><circle cx="16.5" cy="18.8" r="1.3"/></svg>
+    <span>Keranjang</span>
+    <i class="rm-badge" id="rm-nav-cart" hidden>0</i>
+  </button>
+  <button type="button" onclick="vibratePhone(); bukaKontak()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4.5 3.5V17.5H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/></svg>
+    <span>Chat</span>
+  </button>
+</nav>
+
+<script>
+(function () {
+  // Beranda menyala saat halaman masih di atas
+  var nav = document.getElementById('rm-nav');
+  if (nav) {
+    var home = nav.querySelector('[data-nav="home"]');
+    var atas = function () { home.classList.toggle('on', (window.scrollY || 0) < 240); };
+    window.addEventListener('scroll', atas, { passive: true });
+    atas();
+
+    // angka keranjang ikut berubah mengikuti keranjang yang sudah ada
+    var badge = document.getElementById('rm-nav-cart');
+    var sumber = document.getElementById('cart-fab-n');
+    var sinkron = function () {
+      var n = parseInt(sumber && sumber.textContent, 10) || 0;
+      badge.textContent = n > 9 ? '9+' : n;
+      badge.hidden = !n;
+    };
+    if (sumber) {
+      new MutationObserver(sinkron).observe(sumber, { childList: true, characterData: true, subtree: true });
+      sinkron();
+    }
+  }
+
+  // tanda "sudah termuat" untuk logo aplikasi (menghentikan efek shimmer)
+  document.addEventListener('load', function (e) {
+    if (e.target && e.target.tagName === 'IMG') e.target.classList.add('is-loaded');
+  }, true);
+  document.querySelectorAll('img').forEach(function (img) {
+    if (img.complete && img.naturalWidth) img.classList.add('is-loaded');
+  });
+})();
+</script>
 </body>
 </html>
