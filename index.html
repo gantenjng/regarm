@@ -1,5 +1,30 @@
 <!DOCTYPE html>
 <html lang="id">
+  <script>
+  (function() {
+    const d = new Date();
+    const m = d.getMonth() + 1;
+    const day = d.getDate();
+    const y = d.getFullYear();
+    let theme = "";
+
+    if (m === 12 && day >= 18 && day <= 25) theme = "theme-natal";
+
+    const isDate = (startM, startD, endM, endD) => {
+      const start = new Date(y, startM - 1, startD);
+      const end = new Date(y, endM - 1, endD);
+      return d >= start && d <= end;
+    };
+
+    if (y === 2026) { if(isDate(2,17,3,18)) theme="theme-puasa"; else if(isDate(3,19,3,25)) theme="theme-lebaran"; }
+    if (y === 2027) { if(isDate(2,7,3,8)) theme="theme-puasa"; else if(isDate(3,9,3,15)) theme="theme-lebaran"; }
+    if (y === 2028) { if(isDate(1,27,2,25)) theme="theme-puasa"; else if(isDate(2,26,3,3)) theme="theme-lebaran"; }
+    if (y === 2029) { if(isDate(1,15,2,13)) theme="theme-puasa"; else if(isDate(2,14,2,20)) theme="theme-lebaran"; }
+    if (y === 2030) { if(isDate(1,5,2,3)) theme="theme-puasa"; else if(isDate(2,4,2,10)) theme="theme-lebaran"; }
+
+    if (theme) document.documentElement.classList.add(theme);
+  })();
+</script>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -45,6 +70,23 @@
   
   <style>
 :root{
+  /* TEMA HARI RAYA OTOMATIS */
+html.theme-natal {
+  --bg-color: #fcf7f7;
+  --ink: #0d1a12;
+  --yellow: #e11d2e;
+}
+html.theme-puasa {
+  --bg-color: #f7f9f5;
+  --ink: #062b1a;
+  --yellow: #fbbf24;
+}
+html.theme-lebaran {
+  --bg-color: #f0f7f4;
+  --ink: #022c22;
+  --yellow: #10b981;
+}
+body { transition: background-color 0.4s ease, color 0.4s ease; }
   color-scheme:dark;
   --bg-color:#07080d;
   --text-color:#efedf5;
