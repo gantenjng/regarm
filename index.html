@@ -6,39 +6,56 @@
     const m = d.getMonth() + 1;
     const day = d.getDate();
     const y = d.getFullYear();
-    let theme = "";
 
-    if (m === 12 && day >= 18 && day <= 25) theme = "theme-natal";
-
-    const isDate = (startM, startD, endM, endD) => {
-      const start = new Date(y, startM - 1, startD);
-      const end = new Date(y, endM - 1, endD);
-      return d >= start && d <= end;
-    };
-
-    if (y === 2026) { if(isDate(2,17,3,18)) theme="theme-puasa"; else if(isDate(3,19,3,25)) theme="theme-lebaran"; }
-    if (y === 2027) { if(isDate(2,7,3,8)) theme="theme-puasa"; else if(isDate(3,9,3,15)) theme="theme-lebaran"; }
-    if (y === 2028) { if(isDate(1,27,2,25)) theme="theme-puasa"; else if(isDate(2,26,3,3)) theme="theme-lebaran"; }
-    if (y === 2029) { if(isDate(1,15,2,13)) theme="theme-puasa"; else if(isDate(2,14,2,20)) theme="theme-lebaran"; }
-    if (y === 2030) { if(isDate(1,5,2,3)) theme="theme-puasa"; else if(isDate(2,4,2,10)) theme="theme-lebaran"; }
-
-    if (theme) document.documentElement.classList.add(theme);
-  })();
-</script>
-  <script>
-  (function() {
-    const d = new Date();
-    const m = d.getMonth() + 1;
-    const day = d.getDate();
-    
-    // Sengaja disetel "theme-natal" untuk ngetes langsung hari ini
+    // Ubah jadi "" kalau sudah selesai ngetes dan mau pakai jadwal otomatis
     let theme = "theme-natal"; 
-    
-    // (Nanti kalau mau dimatikan tesnya, ubah jadi: let theme = "";)
 
-    if (m === 12 && day >= 18 && day <= 25) theme = "theme-natal";
+    if (!theme) {
+      if (m === 12 && day >= 18 && day <= 25) theme = "theme-natal";
 
-    if (theme) document.documentElement.classList.add(theme);
+      const isDate = (startM, startD, endM, endD) => {
+        const start = new Date(y, startM - 1, startD);
+        const end = new Date(y, endM - 1, endD);
+        return d >= start && d <= end;
+      };
+
+      if (y === 2026) { if(isDate(2,17,3,18)) theme="theme-puasa"; else if(isDate(3,19,3,25)) theme="theme-lebaran"; }
+      if (y === 2027) { if(isDate(2,7,3,8)) theme="theme-puasa"; else if(isDate(3,9,3,15)) theme="theme-lebaran"; }
+      if (y === 2028) { if(isDate(1,27,2,25)) theme="theme-puasa"; else if(isDate(2,26,3,3)) theme="theme-lebaran"; }
+      if (y === 2029) { if(isDate(1,15,2,13)) theme="theme-puasa"; else if(isDate(2,14,2,20)) theme="theme-lebaran"; }
+      if (y === 2030) { if(isDate(1,5,2,3)) theme="theme-puasa"; else if(isDate(2,4,2,10)) theme="theme-lebaran"; }
+    }
+
+    if (theme) {
+      document.documentElement.classList.add(theme);
+      
+      // Buat ornamen melayang otomatis setelah halaman dimuat
+      window.addEventListener("DOMContentLoaded", () => {
+        const icons = {
+          "theme-natal": ["❄️", "🎄", "✨"],
+          "theme-puasa": ["🌙", "✨", "🕌"],
+          "theme-lebaran": [" ketupat ", "✨", "🌙"]
+        };
+        // Pakai emoji ketupat asli untuk lebaran
+        icons["theme-lebaran"] = ["💠", "✨", "🌙"]; 
+
+        const list = icons[theme];
+        if (!list) return;
+
+        const container = document.createElement("div");
+        container.className = "festive-ornaments";
+        for (let i = 0; i < 18; i++) {
+          const item = document.createElement("span");
+          item.textContent = list[i % list.length];
+          item.style.left = Math.random() * 100 + "vw";
+          item.style.animationDuration = (Math.random() * 5 + 6) + "s";
+          item.style.animationDelay = (Math.random() * 5) + "s";
+          item.style.fontSize = (Math.random() * 10 + 12) + "px";
+          container.appendChild(item);
+        }
+        document.body.appendChild(container);
+      });
+    }
   })();
 </script>
 <head>
@@ -86,23 +103,92 @@
   
   <style>
 :root{
-  /* TEMA HARI RAYA OTOMATIS */
+ /* =========================================
+   1. KODE TEMA NATAL (Yang sudah kamu tempel sebelumnya)
+========================================= */
+html.theme-natal[data-theme="light"], 
 html.theme-natal {
-  --bg-color: #fcf7f7;
-  --ink: #0d1a12;
-  --yellow: #e11d2e;
+  --bg-color: #fbf5f5;
+  --text-color: #1a2e21;
+  --muted: #5c6c62;
+  --accent-color: #d11f2d;
+  --accent-2: #1e7041;
+  --on-accent: #ffffff;
+  --grad: linear-gradient(135deg, #d11f2d 0%, #1e7041 55%, #15502c 100%);
+  --title-grad: linear-gradient(100deg, #1a2e21 0%, #d11f2d 38%, #1e7041 72%, #1a2e21 100%);
+  --card-bg: rgba(255, 255, 255, .72);
+  --card-border: rgba(209, 31, 45, .15);
+  --shadow: 0 24px 50px -26px rgba(209, 31, 45, .25);
+  --blob-1: #ffb3ba; --blob-2: #bae1ff; --blob-3: #baffc9; --blob-op: .45;
+  --ring: rgba(209, 31, 45, .18);
+  --soft: rgba(209, 31, 45, .08);
 }
-html.theme-puasa {
-  --bg-color: #f7f9f5;
-  --ink: #062b1a;
-  --yellow: #fbbf24;
+
+html.theme-natal[data-theme="dark"] {
+  --bg-color: #0b110d;
+  --text-color: #f0f5f2;
+  --muted: #8a9c90;
+  --card-bg: rgba(255, 255, 255, .04);
+  --card-border: rgba(255, 255, 255, .08);
 }
-html.theme-lebaran {
-  --bg-color: #f0f7f4;
-  --ink: #022c22;
-  --yellow: #10b981;
-}
+
 body { transition: background-color 0.4s ease, color 0.4s ease; }
+
+/* =========================================
+   2. KODE TAMBAHAN BARU (Tempel persis di bawah sini)
+========================================= */
+
+/* TEMA PUASA (Ramadan) */
+html.theme-puasa[data-theme="light"],
+html.theme-puasa {
+  --bg-color: #fbf8f1;
+  --text-color: #1c2822;
+  --accent-color: #d97706;
+  --accent-2: #059669;
+  --grad: linear-gradient(135deg, #d97706 0%, #059669 100%);
+  --title-grad: linear-gradient(100deg, #1c2822 0%, #d97706 45%, #059669 80%, #1c2822 100%);
+  --blob-1: #fde68a; --blob-2: #a7f3d0; --blob-3: #fcd34d;
+}
+html.theme-puasa[data-theme="dark"] {
+  --bg-color: #09120e;
+  --text-color: #f4f1ea;
+}
+
+/* TEMA LEBARAN (Idul Fitri) */
+html.theme-lebaran[data-theme="light"],
+html.theme-lebaran {
+  --bg-color: #f3faf6;
+  --text-color: #064e3b;
+  --accent-color: #059669;
+  --accent-2: #eab308;
+  --grad: linear-gradient(135deg, #059669 0%, #eab308 100%);
+  --title-grad: linear-gradient(100deg, #064e3b 0%, #059669 45%, #eab308 80%, #064e3b 100%);
+  --blob-1: #6ee7b7; --blob-2: #fef08a; --blob-3: #a7f3d0;
+}
+html.theme-lebaran[data-theme="dark"] {
+  --bg-color: #06140f;
+  --text-color: #ecfdf5;
+}
+
+/* ANIMASI ORNAMEN JATUH */
+.festive-ornaments {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+.festive-ornaments span {
+  position: absolute;
+  top: -30px;
+  opacity: 0.75;
+  animation: fallDown linear infinite;
+}
+@keyframes fallDown {
+  0% { transform: translateY(-30px) rotate(0deg); }
+  100% { transform: translateY(105vh) rotate(360deg); }
+}
+  
   color-scheme:dark;
   --bg-color:#07080d;
   --text-color:#efedf5;
