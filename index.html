@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="id">
-  <script>
+<script>
   (function() {
     const d = new Date();
     const m = d.getMonth() + 1;
     const day = d.getDate();
     const y = d.getFullYear();
 
-    // Ubah jadi "" kalau sudah selesai ngetes dan mau pakai jadwal otomatis
+    // Ubah ke "" jika sudah selesai ngetes agar otomatis sesuai tanggal
     let theme = "theme-natal"; 
 
     if (!theme) {
@@ -29,31 +29,52 @@
     if (theme) {
       document.documentElement.classList.add(theme);
       
-      // Buat ornamen melayang otomatis setelah halaman dimuat
       window.addEventListener("DOMContentLoaded", () => {
-        const icons = {
-          "theme-natal": ["❄️", "🎄", "✨"],
-          "theme-puasa": ["🌙", "✨", "🕌"],
-          "theme-lebaran": [" ketupat ", "✨", "🌙"]
+        const decor = {
+          "theme-natal":   { hang: ["🎄", "🔔", "🎁", "⭐", "❄️"], corners: ["🎄", "⛄"] },
+          "theme-puasa":   { hang: ["🏮", "🌙", "✨", "🕌", "⭐"], corners: ["🕌", "🌙"] },
+          "theme-lebaran": { hang: ["💠", "✨", "🌙", "🏮", "⭐"], corners: ["🕌", "💠"] }
         };
-        // Pakai emoji ketupat asli untuk lebaran
-        icons["theme-lebaran"] = ["💠", "✨", "🌙"]; 
 
-        const list = icons[theme];
-        if (!list) return;
+        const cfg = decor[theme];
+        if (!cfg) return;
 
-        const container = document.createElement("div");
-        container.className = "festive-ornaments";
-        for (let i = 0; i < 18; i++) {
-          const item = document.createElement("span");
-          item.textContent = list[i % list.length];
-          item.style.left = Math.random() * 100 + "vw";
-          item.style.animationDuration = (Math.random() * 5 + 6) + "s";
-          item.style.animationDelay = (Math.random() * 5) + "s";
-          item.style.fontSize = (Math.random() * 10 + 12) + "px";
-          container.appendChild(item);
+        // 1. Buat untaian gantungan di bagian atas layar
+        const garland = document.createElement("div");
+        garland.className = "festive-garland";
+        const count = window.innerWidth < 600 ? 7 : 13;
+
+        for (let i = 0; i < count; i++) {
+          const wrap = document.createElement("div");
+          wrap.className = "festive-item";
+          wrap.style.animationDelay = (i * 0.25) + "s";
+
+          const str = document.createElement("div");
+          str.className = "festive-string";
+          // Panjang tali selang-seling agar terlihat estetik
+          str.style.height = (i % 2 === 0 ? 18 : 32) + "px";
+
+          const icon = document.createElement("div");
+          icon.className = "festive-icon";
+          icon.textContent = cfg.hang[i % cfg.hang.length];
+
+          wrap.appendChild(str);
+          wrap.appendChild(icon);
+          garland.appendChild(wrap);
         }
-        document.body.appendChild(container);
+        document.body.appendChild(garland);
+
+        // 2. Buat hiasan di pojok kiri atas & kanan bawah
+        const c1 = document.createElement("div");
+        c1.className = "festive-corner-tl";
+        c1.textContent = cfg.corners[0];
+
+        const c2 = document.createElement("div");
+        c2.className = "festive-corner-br";
+        c2.textContent = cfg.corners[1];
+
+        document.body.appendChild(c1);
+        document.body.appendChild(c2);
       });
     }
   })();
@@ -101,94 +122,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
   
-  <style>
+<style>
 :root{
- /* =========================================
-   1. KODE TEMA NATAL (Yang sudah kamu tempel sebelumnya)
-========================================= */
-html.theme-natal[data-theme="light"], 
-html.theme-natal {
-  --bg-color: #fbf5f5;
-  --text-color: #1a2e21;
-  --muted: #5c6c62;
-  --accent-color: #d11f2d;
-  --accent-2: #1e7041;
-  --on-accent: #ffffff;
-  --grad: linear-gradient(135deg, #d11f2d 0%, #1e7041 55%, #15502c 100%);
-  --title-grad: linear-gradient(100deg, #1a2e21 0%, #d11f2d 38%, #1e7041 72%, #1a2e21 100%);
-  --card-bg: rgba(255, 255, 255, .72);
-  --card-border: rgba(209, 31, 45, .15);
-  --shadow: 0 24px 50px -26px rgba(209, 31, 45, .25);
-  --blob-1: #ffb3ba; --blob-2: #bae1ff; --blob-3: #baffc9; --blob-op: .45;
-  --ring: rgba(209, 31, 45, .18);
-  --soft: rgba(209, 31, 45, .08);
-}
-
-html.theme-natal[data-theme="dark"] {
-  --bg-color: #0b110d;
-  --text-color: #f0f5f2;
-  --muted: #8a9c90;
-  --card-bg: rgba(255, 255, 255, .04);
-  --card-border: rgba(255, 255, 255, .08);
-}
-
-body { transition: background-color 0.4s ease, color 0.4s ease; }
-
-/* =========================================
-   2. KODE TAMBAHAN BARU (Tempel persis di bawah sini)
-========================================= */
-
-/* TEMA PUASA (Ramadan) */
-html.theme-puasa[data-theme="light"],
-html.theme-puasa {
-  --bg-color: #fbf8f1;
-  --text-color: #1c2822;
-  --accent-color: #d97706;
-  --accent-2: #059669;
-  --grad: linear-gradient(135deg, #d97706 0%, #059669 100%);
-  --title-grad: linear-gradient(100deg, #1c2822 0%, #d97706 45%, #059669 80%, #1c2822 100%);
-  --blob-1: #fde68a; --blob-2: #a7f3d0; --blob-3: #fcd34d;
-}
-html.theme-puasa[data-theme="dark"] {
-  --bg-color: #09120e;
-  --text-color: #f4f1ea;
-}
-
-/* TEMA LEBARAN (Idul Fitri) */
-html.theme-lebaran[data-theme="light"],
-html.theme-lebaran {
-  --bg-color: #f3faf6;
-  --text-color: #064e3b;
-  --accent-color: #059669;
-  --accent-2: #eab308;
-  --grad: linear-gradient(135deg, #059669 0%, #eab308 100%);
-  --title-grad: linear-gradient(100deg, #064e3b 0%, #059669 45%, #eab308 80%, #064e3b 100%);
-  --blob-1: #6ee7b7; --blob-2: #fef08a; --blob-3: #a7f3d0;
-}
-html.theme-lebaran[data-theme="dark"] {
-  --bg-color: #06140f;
-  --text-color: #ecfdf5;
-}
-
-/* ANIMASI ORNAMEN JATUH */
-.festive-ornaments {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  overflow: hidden;
-}
-.festive-ornaments span {
-  position: absolute;
-  top: -30px;
-  opacity: 0.75;
-  animation: fallDown linear infinite;
-}
-@keyframes fallDown {
-  0% { transform: translateY(-30px) rotate(0deg); }
-  100% { transform: translateY(105vh) rotate(360deg); }
-}
-  
   color-scheme:dark;
   --bg-color:#07080d;
   --text-color:#efedf5;
@@ -228,32 +163,76 @@ html.theme-lebaran[data-theme="dark"] {
   --ring:rgba(180,83,26,.18);
   --soft:rgba(180,83,26,.08);
 }
-/* --- TAMBAHAN TEMA HARI RAYA --- */
-html.theme-natal[data-theme="light"], 
-html.theme-natal {
-  --bg-color: #fbf5f5;
-  --text-color: #1a2e21;
-  --muted: #5c6c62;
-  --accent-color: #d11f2d;
-  --accent-2: #1e7041;
-  --on-accent: #ffffff;
-  --grad: linear-gradient(135deg, #d11f2d 0%, #1e7041 55%, #15502c 100%);
+
+/* =========================================
+   TEMA HARI RAYA (Di luar blok :root)
+========================================= */
+html.theme-natal[data-theme="light"], html.theme-natal {
+  --bg-color: #fbf5f5; --text-color: #1a2e21; --muted: #5c6c62;
+  --accent-color: #d11f2d; --accent-2: #1e7041; --on-accent: #ffffff;
+  --grad: linear-gradient(135deg, #d11f2d 0%, #1e7041 100%);
   --title-grad: linear-gradient(100deg, #1a2e21 0%, #d11f2d 38%, #1e7041 72%, #1a2e21 100%);
-  --card-bg: rgba(255, 255, 255, .72);
-  --card-border: rgba(209, 31, 45, .15);
-  --shadow: 0 24px 50px -26px rgba(209, 31, 45, .25);
-  --blob-1: #ffb3ba; --blob-2: #bae1ff; --blob-3: #baffc9; --blob-op: .45;
-  --ring: rgba(209, 31, 45, .18);
-  --soft: rgba(209, 31, 45, .08);
+  --card-border: rgba(209, 31, 45, .20);
+  --blob-1: #ffb3ba; --blob-2: #baffc9; --blob-3: #ffd700;
 }
 html.theme-natal[data-theme="dark"] {
-  --bg-color: #0b110d;
-  --text-color: #f0f5f2;
-  --muted: #8a9c90;
-  --card-bg: rgba(255, 255, 255, .04);
-  --card-border: rgba(255, 255, 255, .08);
+  --bg-color: #0b110d; --text-color: #f0f5f2; --muted: #8a9c90;
 }
-body { transition: background-color 0.4s ease, color 0.4s ease; }
+
+html.theme-puasa[data-theme="light"], html.theme-puasa {
+  --bg-color: #fbf8f1; --text-color: #1c2822;
+  --accent-color: #d97706; --accent-2: #059669;
+  --grad: linear-gradient(135deg, #d97706 0%, #059669 100%);
+  --title-grad: linear-gradient(100deg, #1c2822 0%, #d97706 45%, #059669 80%, #1c2822 100%);
+  --blob-1: #fde68a; --blob-2: #a7f3d0; --blob-3: #fcd34d;
+}
+html.theme-puasa[data-theme="dark"] {
+  --bg-color: #09120e; --text-color: #f4f1ea;
+}
+
+html.theme-lebaran[data-theme="light"], html.theme-lebaran {
+  --bg-color: #f3faf6; --text-color: #064e3b;
+  --accent-color: #059669; --accent-2: #eab308;
+  --grad: linear-gradient(135deg, #059669 0%, #eab308 100%);
+  --title-grad: linear-gradient(100deg, #064e3b 0%, #059669 45%, #eab308 80%, #064e3b 100%);
+  --blob-1: #6ee7b7; --blob-2: #fef08a; --blob-3: #a7f3d0;
+}
+html.theme-lebaran[data-theme="dark"] {
+  --bg-color: #06140f; --text-color: #ecfdf5;
+}
+
+/* HIASAN GANTUNG ATAS & BINGKAI SUDUT */
+.festive-garland {
+  position: fixed; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-around; align-items: flex-start;
+  pointer-events: none; z-index: 9999; padding: 0 8px;
+  border-top: 3px dashed var(--accent-color);
+}
+.festive-item {
+  display: flex; flex-direction: column; align-items: center;
+  transform-origin: top center;
+  animation: swingItem 3s ease-in-out infinite alternate;
+}
+.festive-string {
+  width: 1.5px; background: var(--accent-color); opacity: 0.6;
+}
+.festive-icon {
+  font-size: 22px; line-height: 1;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+}
+.festive-corner-tl, .festive-corner-br {
+  position: fixed; pointer-events: none; z-index: 9998;
+  font-size: 36px; opacity: 0.85;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2));
+}
+.festive-corner-tl { top: 48px; left: 14px; transform: rotate(-12deg); }
+.festive-corner-br { bottom: 14px; right: 14px; transform: rotate(10deg); }
+
+@keyframes swingItem {
+  0% { transform: rotate(-6deg); }
+  100% { transform: rotate(6deg); }
+}
+    
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{
