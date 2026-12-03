@@ -7,18 +7,12 @@
     const day = d.getDate();
     const y = d.getFullYear();
 
-    // Ubah ke "" jika sudah selesai ngetes agar otomatis sesuai tanggal
+    // Ubah ke "" setelah selesai ngetes agar otomatis mengikuti tanggal
     let theme = "theme-natal"; 
 
     if (!theme) {
       if (m === 12 && day >= 18 && day <= 25) theme = "theme-natal";
-
-      const isDate = (startM, startD, endM, endD) => {
-        const start = new Date(y, startM - 1, startD);
-        const end = new Date(y, endM - 1, endD);
-        return d >= start && d <= end;
-      };
-
+      const isDate = (sm, sd, em, ed) => d >= new Date(y, sm - 1, sd) && d <= new Date(y, em - 1, ed);
       if (y === 2026) { if(isDate(2,17,3,18)) theme="theme-puasa"; else if(isDate(3,19,3,25)) theme="theme-lebaran"; }
       if (y === 2027) { if(isDate(2,7,3,8)) theme="theme-puasa"; else if(isDate(3,9,3,15)) theme="theme-lebaran"; }
       if (y === 2028) { if(isDate(1,27,2,25)) theme="theme-puasa"; else if(isDate(2,26,3,3)) theme="theme-lebaran"; }
@@ -28,53 +22,79 @@
 
     if (theme) {
       document.documentElement.classList.add(theme);
-      
+
       window.addEventListener("DOMContentLoaded", () => {
-        const decor = {
-          "theme-natal":   { hang: ["🎄", "🔔", "🎁", "⭐", "❄️"], corners: ["🎄", "⛄"] },
-          "theme-puasa":   { hang: ["🏮", "🌙", "✨", "🕌", "⭐"], corners: ["🕌", "🌙"] },
-          "theme-lebaran": { hang: ["💠", "✨", "🌙", "🏮", "⭐"], corners: ["🕌", "💠"] }
+        const svgs = {
+          // Untaian ranting cemara & bola ornamen Natal melengkung halus
+          "theme-natal": `
+            <svg viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M-10 5 Q 110 65 250 -5" stroke="#1f6e43" stroke-width="3" stroke-linecap="round"/>
+              <path d="M-10 12 Q 110 72 250 2" stroke="#c92a37" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <g class="festive-sway">
+                <line x1="55" y1="31" x2="55" y2="75" stroke="#fbbf24" stroke-width="1.5"/>
+                <circle cx="55" cy="86" r="12" fill="#c92a37"/>
+                <circle cx="51" cy="82" r="3" fill="#ffffff" fill-opacity="0.5"/>
+                <rect x="51" y="72" width="8" height="4" rx="1" fill="#fbbf24"/>
+              </g>
+              <g class="festive-sway" style="animation-delay:0.8s">
+                <line x1="125" y1="42" x2="125" y2="95" stroke="#fbbf24" stroke-width="1.5"/>
+                <polygon points="125,95 129,105 140,105 131,112 134,122 125,116 116,122 119,112 110,105 121,105" fill="#fbbf24"/>
+              </g>
+              <g class="festive-sway" style="animation-delay:1.5s">
+                <line x1="190" y1="24" x2="190" y2="62" stroke="#fbbf24" stroke-width="1.5"/>
+                <circle cx="190" cy="71" r="9" fill="#1f6e43"/>
+                <circle cx="187" cy="68" r="2.5" fill="#ffffff" fill-opacity="0.5"/>
+              </g>
+              <text x="88" y="32" fill="#fbbf24" font-size="14">✦</text>
+              <text x="158" y="54" fill="#c92a37" font-size="12">✧</text>
+            </svg>`,
+
+          // Untaian lentera & bulan sabit Ramadan
+          "theme-puasa": `
+            <svg viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M-10 5 Q 110 65 250 -5" stroke="#d97706" stroke-width="2"/>
+              <g class="festive-sway">
+                <line x1="65" y1="34" x2="65" y2="76" stroke="#d97706" stroke-width="1.5"/>
+                <path d="M57 76 H73 L76 84 V100 L65 108 L54 100 V84 Z" fill="#059669" stroke="#fbbf24" stroke-width="1.5"/>
+                <circle cx="65" cy="91" r="4" fill="#fef08a"/>
+              </g>
+              <g class="festive-sway" style="animation-delay:1s">
+                <line x1="145" y1="39" x2="145" y2="85" stroke="#d97706" stroke-width="1.5"/>
+                <path d="M148 85 A14 14 0 1 0 158 108 A11 11 0 1 1 148 85 Z" fill="#fbbf24"/>
+              </g>
+              <text x="105" y="65" fill="#fbbf24" font-size="15">✦</text>
+              <text x="195" y="45" fill="#059669" font-size="13">✧</text>
+            </svg>`,
+
+          // Untaian ketupat & bintang emas Lebaran
+          "theme-lebaran": `
+            <svg viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M-10 5 Q 110 65 250 -5" stroke="#059669" stroke-width="2.5"/>
+              <g class="festive-sway">
+                <line x1="65" y1="34" x2="65" y2="72" stroke="#eab308" stroke-width="1.5"/>
+                <polygon points="65,72 80,87 65,102 50,87" fill="#10b981" stroke="#eab308" stroke-width="2"/>
+                <line x1="57" y1="80" x2="73" y2="94" stroke="#eab308" stroke-width="1.2"/>
+                <line x1="73" y1="80" x2="57" y2="94" stroke="#eab308" stroke-width="1.2"/>
+              </g>
+              <g class="festive-sway" style="animation-delay:0.9s">
+                <line x1="145" y1="39" x2="145" y2="82" stroke="#eab308" stroke-width="1.5"/>
+                <polygon points="145,82 157,94 145,106 133,94" fill="#eab308" stroke="#059669" stroke-width="1.5"/>
+              </g>
+              <text x="105" y="62" fill="#eab308" font-size="16">✦</text>
+              <text x="192" y="45" fill="#10b981" font-size="14">✧</text>
+            </svg>`
         };
 
-        const cfg = decor[theme];
-        if (!cfg) return;
+        const markup = svgs[theme];
+        if (!markup) return;
 
-        // 1. Buat untaian gantungan di bagian atas layar
-        const garland = document.createElement("div");
-        garland.className = "festive-garland";
-        const count = window.innerWidth < 600 ? 7 : 13;
-
-        for (let i = 0; i < count; i++) {
-          const wrap = document.createElement("div");
-          wrap.className = "festive-item";
-          wrap.style.animationDelay = (i * 0.25) + "s";
-
-          const str = document.createElement("div");
-          str.className = "festive-string";
-          // Panjang tali selang-seling agar terlihat estetik
-          str.style.height = (i % 2 === 0 ? 18 : 32) + "px";
-
-          const icon = document.createElement("div");
-          icon.className = "festive-icon";
-          icon.textContent = cfg.hang[i % cfg.hang.length];
-
-          wrap.appendChild(str);
-          wrap.appendChild(icon);
-          garland.appendChild(wrap);
-        }
-        document.body.appendChild(garland);
-
-        // 2. Buat hiasan di pojok kiri atas & kanan bawah
-        const c1 = document.createElement("div");
-        c1.className = "festive-corner-tl";
-        c1.textContent = cfg.corners[0];
-
-        const c2 = document.createElement("div");
-        c2.className = "festive-corner-br";
-        c2.textContent = cfg.corners[1];
-
-        document.body.appendChild(c1);
-        document.body.appendChild(c2);
+        const layer = document.createElement("div");
+        layer.className = "festive-svg-layer";
+        layer.innerHTML = `
+          <div class="festive-svg-left">${markup}</div>
+          <div class="festive-svg-right">${markup}</div>
+        `;
+        document.body.appendChild(layer);
       });
     }
   })();
@@ -165,18 +185,23 @@
 }
 
 /* =========================================
-   TEMA HARI RAYA (Di luar blok :root)
+   TEMA MUSIMAN & DEKORASI VEKTOR SVG HALUS
 ========================================= */
 html.theme-natal[data-theme="light"], html.theme-natal {
-  --bg-color: #fbf5f5; --text-color: #1a2e21; --muted: #5c6c62;
-  --accent-color: #d11f2d; --accent-2: #1e7041; --on-accent: #ffffff;
-  --grad: linear-gradient(135deg, #d11f2d 0%, #1e7041 100%);
-  --title-grad: linear-gradient(100deg, #1a2e21 0%, #d11f2d 38%, #1e7041 72%, #1a2e21 100%);
-  --card-border: rgba(209, 31, 45, .20);
-  --blob-1: #ffb3ba; --blob-2: #baffc9; --blob-3: #ffd700;
+  --bg-color: #fcf6f6; --text-color: #16291e; --muted: #5a6e62;
+  --accent-color: #c92a37; --accent-2: #1f6e43; --on-accent: #ffffff;
+  --grad: linear-gradient(135deg, #c92a37 0%, #1f6e43 100%);
+  --title-grad: linear-gradient(100deg, #16291e 0%, #c92a37 40%, #1f6e43 75%, #16291e 100%);
+  --card-border: rgba(201, 42, 55, .18);
+  --blob-1: #ffccd0; --blob-2: #c2f0d5; --blob-3: #ffe8a3;
+  --ring: rgba(201, 42, 55, .18); --soft: rgba(201, 42, 55, .08);
 }
 html.theme-natal[data-theme="dark"] {
-  --bg-color: #0b110d; --text-color: #f0f5f2; --muted: #8a9c90;
+  --bg-color: #090f0c; --text-color: #f0f5f2; --muted: #8a9c90;
+  --accent-color: #ff6b78; --accent-2: #4ade80;
+  --grad: linear-gradient(135deg, #e11d48 0%, #15803d 100%);
+  --title-grad: linear-gradient(100deg, #ffffff 0%, #fda4af 40%, #86efac 75%, #ffffff 100%);
+  --blob-1: #9f1239; --blob-2: #14532d; --blob-3: #854d0e;
 }
 
 html.theme-puasa[data-theme="light"], html.theme-puasa {
@@ -187,7 +212,9 @@ html.theme-puasa[data-theme="light"], html.theme-puasa {
   --blob-1: #fde68a; --blob-2: #a7f3d0; --blob-3: #fcd34d;
 }
 html.theme-puasa[data-theme="dark"] {
-  --bg-color: #09120e; --text-color: #f4f1ea;
+  --bg-color: #08100c; --text-color: #f4f1ea;
+  --accent-color: #fbbf24; --accent-2: #34d399;
+  --blob-1: #78350f; --blob-2: #064e3b; --blob-3: #92400e;
 }
 
 html.theme-lebaran[data-theme="light"], html.theme-lebaran {
@@ -198,39 +225,32 @@ html.theme-lebaran[data-theme="light"], html.theme-lebaran {
   --blob-1: #6ee7b7; --blob-2: #fef08a; --blob-3: #a7f3d0;
 }
 html.theme-lebaran[data-theme="dark"] {
-  --bg-color: #06140f; --text-color: #ecfdf5;
+  --bg-color: #05120d; --text-color: #ecfdf5;
+  --accent-color: #34d399; --accent-2: #facc15;
+  --blob-1: #065f46; --blob-2: #713f12; --blob-3: #047857;
 }
 
-/* HIASAN GANTUNG ATAS & BINGKAI SUDUT */
-.festive-garland {
-  position: fixed; top: 0; left: 0; right: 0;
-  display: flex; justify-content: space-around; align-items: flex-start;
-  pointer-events: none; z-index: 9999; padding: 0 8px;
-  border-top: 3px dashed var(--accent-color);
+/* WADAH DEKORASI SVG SUDUT ATAS */
+.festive-svg-layer {
+  position: fixed; top: 0; left: 0; right: 0; height: 140px;
+  pointer-events: none; z-index: 50; overflow: hidden;
+  display: flex; justify-content: space-between;
 }
-.festive-item {
-  display: flex; flex-direction: column; align-items: center;
+.festive-svg-layer svg {
+  width: 240px; height: auto; opacity: 0.92;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.22));
+}
+.festive-svg-right { transform: scaleX(-1); }
+.festive-sway {
   transform-origin: top center;
-  animation: swingItem 3s ease-in-out infinite alternate;
+  animation: gentleSway 4s ease-in-out infinite alternate;
 }
-.festive-string {
-  width: 1.5px; background: var(--accent-color); opacity: 0.6;
+@media (max-width: 600px) {
+  .festive-svg-layer svg { width: 145px; }
 }
-.festive-icon {
-  font-size: 22px; line-height: 1;
-  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
-}
-.festive-corner-tl, .festive-corner-br {
-  position: fixed; pointer-events: none; z-index: 9998;
-  font-size: 36px; opacity: 0.85;
-  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2));
-}
-.festive-corner-tl { top: 48px; left: 14px; transform: rotate(-12deg); }
-.festive-corner-br { bottom: 14px; right: 14px; transform: rotate(10deg); }
-
-@keyframes swingItem {
-  0% { transform: rotate(-6deg); }
-  100% { transform: rotate(6deg); }
+@keyframes gentleSway {
+  0% { transform: rotate(-2.5deg); }
+  100% { transform: rotate(2.5deg); }
 }
     
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
