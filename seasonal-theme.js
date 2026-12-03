@@ -1,5 +1,5 @@
 /*!
- * REGARM-MART · Seasonal Theme v1.2 (Full Palette Override & Rich Ornaments)
+ * REGARM-MART · Seasonal Theme v1.3 (Full Total Makeover & Mobile-Lock)
  */
 (function (root) {
   'use strict';
@@ -9,8 +9,8 @@
     hijriOffsetDays: 0,
     overrides: {},
     zIndex: 9990,
-    particlesDesktop: 80,
-    particlesMobile: 35
+    particlesDesktop: 65,
+    particlesMobile: 25
   };
 
   var EVENTS = [
@@ -146,141 +146,157 @@
     return rows.slice(0, n || 8);
   }
 
-  /* ================= TEMA & PALET PENUH ================= */
+  /* ================= PALET WARNA TOTAL PER HARI RAYA ================= */
   var THEMES = {
     natal: {
-      a: '#e11d48', b: '#10b981', g: '#38bdf8',
-      darkBg: '#080e0b', lightBg: '#fdf6f6',
-      grad: 'linear-gradient(135deg, #f43f5e 0%, #e11d48 50%, #10b981 100%)',
-      titleGrad: 'linear-gradient(100deg, #ffffff 0%, #fda4af 38%, #6ee7b7 72%, #ffffff 100%)',
-      lightTitleGrad: 'linear-gradient(100deg, #14261c 0%, #e11d48 38%, #059669 72%, #14261c 100%)',
-      blobs: ['#e11d48', '#10b981', '#0284c7'],
+      a: '#dc2626', b: '#16a34a', g: '#facc15',
+      // Latar merah marun hangat (dark) / putih salju kemerahan (light) — BUKAN HITAM
+      darkBg: '#1c0a0d', darkCard: 'rgba(220, 38, 38, 0.12)', darkBorder: 'rgba(248, 113, 113, 0.25)',
+      lightBg: '#fff5f5', lightCard: 'rgba(255, 255, 255, 0.88)', lightBorder: 'rgba(220, 38, 38, 0.22)',
+      darkText: '#fff1f2', lightText: '#450a0a',
+      grad: 'linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #16a34a 100%)',
+      titleGrad: 'linear-gradient(100deg, #ffffff 0%, #fca5a5 38%, #86efac 72%, #ffffff 100%)',
+      lightTitleGrad: 'linear-gradient(100deg, #7f1d1d 0%, #dc2626 42%, #15803d 75%, #7f1d1d 100%)',
+      blobs: ['#dc2626', '#16a34a', '#ef4444'],
       pre: '{n} hari lagi Natal', on: 'Selamat Natal 🎄', post: 'Selamat Natal, semoga damai dan sukacita menyertai',
-      fx: { type: 'snow', colors: ['#bae6fd', '#ffffff', '#6ee7b7'], density: 1.15 },
+      fx: { type: 'snow', colors: ['#ffffff', '#fecdd3', '#bbf7d0'], density: 1.1 },
       strand: 'bulbs', ground: 'pines'
     },
     ramadan: {
-      a: '#10b981', b: '#d97706', g: '#fbbf24',
-      darkBg: '#060f0c', lightBg: '#f6faf7',
-      grad: 'linear-gradient(135deg, #10b981 0%, #059669 52%, #d97706 100%)',
+      a: '#059669', b: '#d97706', g: '#fbbf24',
+      darkBg: '#061a12', darkCard: 'rgba(16, 185, 129, 0.10)', darkBorder: 'rgba(52, 211, 153, 0.22)',
+      lightBg: '#f3faf6', lightCard: 'rgba(255, 255, 255, 0.88)', lightBorder: 'rgba(5, 150, 105, 0.20)',
+      darkText: '#ecfdf5', lightText: '#064e3b',
+      grad: 'linear-gradient(135deg, #10b981 0%, #059669 55%, #d97706 100%)',
       titleGrad: 'linear-gradient(100deg, #ffffff 0%, #6ee7b7 38%, #fcd34d 72%, #ffffff 100%)',
-      lightTitleGrad: 'linear-gradient(100deg, #062b1a 0%, #059669 38%, #b45309 72%, #062b1a 100%)',
-      blobs: ['#10b981', '#0d9488', '#d97706'],
+      lightTitleGrad: 'linear-gradient(100deg, #064e3b 0%, #059669 42%, #b45309 75%, #064e3b 100%)',
+      blobs: ['#059669', '#10b981', '#d97706'],
       pre: '{n} hari lagi Ramadan', on: 'Marhaban ya Ramadan', post: 'Hari ke-{k} Ramadan · selamat berpuasa',
-      fx: { type: 'stars', colors: ['#fbbf24', '#34d399', '#a7f3d0'], density: 0.8 },
+      fx: { type: 'stars', colors: ['#fbbf24', '#34d399', '#a7f3d0'], density: 0.75 },
       ground: 'mosque'
     },
     lebaran: {
-      a: '#059669', b: '#eab308', g: '#facc15',
-      darkBg: '#05110c', lightBg: '#f2fbf6',
-      grad: 'linear-gradient(135deg, #10b981 0%, #059669 52%, #eab308 100%)',
-      titleGrad: 'linear-gradient(100deg, #ffffff 0%, #6ee7b7 38%, #fde047 72%, #ffffff 100%)',
-      lightTitleGrad: 'linear-gradient(100deg, #022c22 0%, #059669 38%, #ca8a04 72%, #022c22 100%)',
-      blobs: ['#10b981', '#34d399', '#eab308'],
+      a: '#16a34a', b: '#eab308', g: '#facc15',
+      darkBg: '#051c11', darkCard: 'rgba(22, 163, 74, 0.12)', darkBorder: 'rgba(74, 222, 128, 0.25)',
+      lightBg: '#f0fdf4', lightCard: 'rgba(255, 255, 255, 0.90)', lightBorder: 'rgba(22, 163, 74, 0.22)',
+      darkText: '#f0fdf4', lightText: '#052e16',
+      grad: 'linear-gradient(135deg, #22c55e 0%, #16a34a 55%, #eab308 100%)',
+      titleGrad: 'linear-gradient(100deg, #ffffff 0%, #86efac 38%, #fde047 72%, #ffffff 100%)',
+      lightTitleGrad: 'linear-gradient(100deg, #14532d 0%, #16a34a 42%, #ca8a04 75%, #14532d 100%)',
+      blobs: ['#16a34a', '#22c55e', '#eab308'],
       pre: '{n} hari lagi Lebaran', on: 'Selamat Idul Fitri · mohon maaf lahir dan batin', post: 'Taqabbalallahu minna wa minkum',
-      fx: { type: 'confetti', colors: ['#10b981', '#34d399', '#facc15', '#ffffff'], density: 0.95 },
+      fx: { type: 'confetti', colors: ['#22c55e', '#86efac', '#facc15', '#ffffff'], density: 0.9 },
       ground: 'mosque'
     },
     iduladha: {
       a: '#0d9488', b: '#f59e0b', g: '#fbbf24',
-      darkBg: '#060f0f', lightBg: '#f3fafa',
-      grad: 'linear-gradient(135deg, #14b8a6 0%, #0d9488 52%, #f59e0b 100%)',
+      darkBg: '#061a1a', darkCard: 'rgba(20, 184, 166, 0.10)', darkBorder: 'rgba(45, 212, 191, 0.22)',
+      lightBg: '#f0fdfa', lightCard: 'rgba(255, 255, 255, 0.88)', lightBorder: 'rgba(13, 148, 136, 0.20)',
+      darkText: '#f0fdfa', lightText: '#134e4a',
+      grad: 'linear-gradient(135deg, #14b8a6 0%, #0d9488 55%, #f59e0b 100%)',
       titleGrad: 'linear-gradient(100deg, #ffffff 0%, #5eead4 38%, #fcd34d 72%, #ffffff 100%)',
-      lightTitleGrad: 'linear-gradient(100deg, #134e4a 0%, #0d9488 38%, #d97706 72%, #134e4a 100%)',
-      blobs: ['#14b8a6', '#0ea5e9', '#f59e0b'],
+      lightTitleGrad: 'linear-gradient(100deg, #134e4a 0%, #0d9488 42%, #d97706 75%, #134e4a 100%)',
+      blobs: ['#0d9488', '#14b8a6', '#f59e0b'],
       pre: '{n} hari lagi Idul Adha', on: 'Selamat Idul Adha', post: 'Selamat Idul Adha, semoga berkah',
-      fx: { type: 'stars', colors: ['#fbbf24', '#2dd4bf'], density: 0.7 },
+      fx: { type: 'stars', colors: ['#fbbf24', '#2dd4bf'], density: 0.65 },
       ground: 'mosque'
     },
     hijriyah: {
       a: '#2563eb', b: '#10b981', g: '#38bdf8',
-      darkBg: '#070a14', lightBg: '#f4f7fc',
-      grad: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 52%, #10b981 100%)',
+      darkBg: '#081024', darkCard: 'rgba(59, 130, 246, 0.12)', darkBorder: 'rgba(96, 165, 250, 0.24)',
+      lightBg: '#eff6ff', lightCard: 'rgba(255, 255, 255, 0.88)', lightBorder: 'rgba(37, 99, 235, 0.20)',
+      darkText: '#eff6ff', lightText: '#1e3a8a',
+      grad: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 55%, #10b981 100%)',
       titleGrad: 'linear-gradient(100deg, #ffffff 0%, #93c5fd 38%, #6ee7b7 72%, #ffffff 100%)',
-      lightTitleGrad: 'linear-gradient(100deg, #1e3a8a 0%, #2563eb 38%, #059669 72%, #1e3a8a 100%)',
-      blobs: ['#3b82f6', '#6366f1', '#10b981'],
+      lightTitleGrad: 'linear-gradient(100deg, #1e3a8a 0%, #2563eb 42%, #059669 75%, #1e3a8a 100%)',
+      blobs: ['#2563eb', '#3b82f6', '#10b981'],
       pre: '{n} hari lagi {label}', on: 'Selamat {label}', post: 'Selamat {label}',
-      fx: { type: 'stars', colors: ['#60a5fa', '#34d399'], density: 0.65 },
+      fx: { type: 'stars', colors: ['#60a5fa', '#34d399'], density: 0.6 },
       ground: 'mosque'
     },
     tahunbaru: {
-      a: '#8b5cf6', b: '#ec4899', g: '#38bdf8',
-      darkBg: '#090712', lightBg: '#f7f5fc',
+      a: '#7c3aed', b: '#ec4899', g: '#38bdf8',
+      darkBg: '#120824', darkCard: 'rgba(139, 92, 246, 0.12)', darkBorder: 'rgba(167, 139, 250, 0.25)',
+      lightBg: '#f5f3ff', lightCard: 'rgba(255, 255, 255, 0.88)', lightBorder: 'rgba(124, 58, 237, 0.20)',
+      darkText: '#f5f3ff', lightText: '#2e1065',
       grad: 'linear-gradient(135deg, #8b5cf6 0%, #ec4899 55%, #38bdf8 100%)',
       titleGrad: 'linear-gradient(100deg, #ffffff 0%, #c4b5fd 38%, #f472b6 72%, #ffffff 100%)',
-      lightTitleGrad: 'linear-gradient(100deg, #2e1065 0%, #7c3aed 38%, #db2777 72%, #2e1065 100%)',
-      blobs: ['#8b5cf6', '#ec4899', '#3b82f6'],
+      lightTitleGrad: 'linear-gradient(100deg, #2e1065 0%, #7c3aed 42%, #db2777 75%, #2e1065 100%)',
+      blobs: ['#7c3aed', '#ec4899', '#38bdf8'],
       pre: '{n} hari lagi tahun baru {y}', on: 'Selamat Tahun Baru {y} 🎆', post: 'Selamat tahun baru {y}, semoga makin lancar',
       fx: { type: 'fireworks', colors: ['#a78bfa', '#f472b6', '#38bdf8', '#34d399'], density: 0.45 }
     },
     imlek: {
       a: '#dc2626', b: '#f59e0b', g: '#fbbf24',
-      darkBg: '#120708', lightBg: '#fdf5f5',
+      darkBg: '#210709', darkCard: 'rgba(220, 38, 38, 0.14)', darkBorder: 'rgba(248, 113, 113, 0.28)',
+      lightBg: '#fef2f2', lightCard: 'rgba(255, 255, 255, 0.90)', lightBorder: 'rgba(220, 38, 38, 0.24)',
+      darkText: '#fef2f2', lightText: '#450a0a',
       grad: 'linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #f59e0b 100%)',
       titleGrad: 'linear-gradient(100deg, #ffffff 0%, #fca5a5 38%, #fde047 72%, #ffffff 100%)',
-      lightTitleGrad: 'linear-gradient(100deg, #450a0a 0%, #dc2626 38%, #d97706 72%, #450a0a 100%)',
-      blobs: ['#ef4444', '#dc2626', '#f59e0b'],
+      lightTitleGrad: 'linear-gradient(100deg, #7f1d1d 0%, #dc2626 42%, #d97706 75%, #7f1d1d 100%)',
+      blobs: ['#dc2626', '#ef4444', '#f59e0b'],
       pre: '{n} hari lagi Imlek', on: 'Gong Xi Fa Cai · Selamat Tahun Baru Imlek', post: 'Gong Xi Fa Cai, semoga rezeki berlimpah',
       fx: { type: 'coins', colors: ['#ef4444', '#fbbf24', '#fde047'], density: 0.85 }
     },
     kemerdekaan: {
-      a: '#dc2626', b: '#f8fafc', g: '#cbd5e1',
-      darkBg: '#110708', lightBg: '#fdf6f6',
+      a: '#dc2626', b: '#ffffff', g: '#cbd5e1',
+      darkBg: '#1f080a', darkCard: 'rgba(220, 38, 38, 0.14)', darkBorder: 'rgba(248, 113, 113, 0.28)',
+      lightBg: '#fef2f2', lightCard: 'rgba(255, 255, 255, 0.92)', lightBorder: 'rgba(220, 38, 38, 0.24)',
+      darkText: '#ffffff', lightText: '#450a0a',
       grad: 'linear-gradient(135deg, #ef4444 0%, #dc2626 60%, #991b1b 100%)',
       titleGrad: 'linear-gradient(100deg, #ffffff 0%, #fca5a5 40%, #ffffff 75%, #fca5a5 100%)',
-      lightTitleGrad: 'linear-gradient(100deg, #450a0a 0%, #dc2626 45%, #7f1d1d 80%, #450a0a 100%)',
-      blobs: ['#ef4444', '#dc2626', '#94a3b8'],
+      lightTitleGrad: 'linear-gradient(100deg, #7f1d1d 0%, #dc2626 45%, #991b1b 80%, #7f1d1d 100%)',
+      blobs: ['#dc2626', '#ef4444', '#f87171'],
       pre: '{n} hari lagi HUT RI ke-{age}', on: 'Dirgahayu Republik Indonesia ke-{age}', post: 'Dirgahayu Indonesia, merdeka!',
       fx: { type: 'confetti', colors: ['#ef4444', '#ffffff', '#dc2626'], density: 0.85 },
       strand: 'flags'
     }
   };
 
-  /* ================= ORNAMEN SVG LENGKAP ================= */
+  /* ================= ORNAMEN SVG ================= */
   function svgStar(c) {
-    return '<svg width="32" height="32" viewBox="0 0 40 40"><path d="M20 3 L24.5 14.5 L37 15 L27 23 L30.5 35 L20 28 L9.5 35 L13 23 L3 15 L15.5 14.5Z" fill="' + c + '"/></svg>';
+    return '<svg width="30" height="30" viewBox="0 0 40 40"><path d="M20 3 L24.5 14.5 L37 15 L27 23 L30.5 35 L20 28 L9.5 35 L13 23 L3 15 L15.5 14.5Z" fill="' + c + '"/></svg>';
   }
   function svgBauble(c) {
-    return '<svg width="32" height="44" viewBox="0 0 30 40"><rect x="11" y="0" width="8" height="7" rx="1.5" fill="#e2e8f0"/><circle cx="15" cy="25" r="13" fill="' + c + '"/><path d="M7 22 Q9 14 17 13" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+    return '<svg width="30" height="42" viewBox="0 0 30 40"><rect x="11" y="0" width="8" height="7" rx="1.5" fill="#facc15"/><circle cx="15" cy="25" r="13" fill="' + c + '"/><path d="M7 22 Q9 14 17 13" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
   }
   function svgPineTree() {
-    return '<svg width="38" height="48" viewBox="0 0 40 50"><polygon points="20,4 6,24 14,24 4,38 14,38 2,48 38,48 26,38 36,38 26,24 34,24" fill="#10b981"/><circle cx="16" cy="22" r="2" fill="#f43f5e"/><circle cx="24" cy="32" r="2" fill="#38bdf8"/><circle cx="14" cy="42" r="2" fill="#fbbf24"/></svg>';
+    return '<svg width="36" height="46" viewBox="0 0 40 50"><polygon points="20,4 6,24 14,24 4,38 14,38 2,48 38,48 26,38 36,38 26,24 34,24" fill="#16a34a"/><circle cx="16" cy="22" r="2.2" fill="#ef4444"/><circle cx="24" cy="32" r="2.2" fill="#facc15"/><circle cx="14" cy="42" r="2.2" fill="#ffffff"/></svg>';
   }
   function svgCrescent(c) {
-    return '<svg width="36" height="36" viewBox="0 0 40 40"><path d="M28 6 A16 16 0 1 0 28 34 A15 15 0 0 1 28 6Z" fill="' + c + '"/><path d="M33 15.5 l1.5 3.3 3.6.3-2.7 2.4.9 3.5-3.3-1.9-3.3 1.9.9-3.5-2.7-2.4 3.6-.3z" fill="' + c + '"/></svg>';
+    return '<svg width="34" height="34" viewBox="0 0 40 40"><path d="M28 6 A16 16 0 1 0 28 34 A15 15 0 0 1 28 6Z" fill="' + c + '"/><path d="M33 15.5 l1.5 3.3 3.6.3-2.7 2.4.9 3.5-3.3-1.9-3.3 1.9.9-3.5-2.7-2.4 3.6-.3z" fill="' + c + '"/></svg>';
   }
   function svgKetupat(c1, c2) {
-    return '<svg width="38" height="56" viewBox="0 0 34 52"><path d="M17 0 V6" stroke="#34d399" stroke-width="1.4"/><path d="M17 6 L32 21 L17 36 L2 21Z" fill="' + c1 + '"/><path d="M9.5 13.5 L24.5 28.5 M24.5 13.5 L9.5 28.5 M17 6 V36 M2 21 H32" stroke="' + c2 + '" stroke-width="1.5" opacity=".85" fill="none"/><path d="M12 36 V50 M17 36 V52 M22 36 V50" stroke="#34d399" stroke-width="1.8"/></svg>';
+    return '<svg width="36" height="54" viewBox="0 0 34 52"><path d="M17 0 V6" stroke="#facc15" stroke-width="1.4"/><path d="M17 6 L32 21 L17 36 L2 21Z" fill="' + c1 + '"/><path d="M9.5 13.5 L24.5 28.5 M24.5 13.5 L9.5 28.5 M17 6 V36 M2 21 H32" stroke="' + c2 + '" stroke-width="1.5" opacity=".85" fill="none"/><path d="M12 36 V50 M17 36 V52 M22 36 V50" stroke="#facc15" stroke-width="1.8"/></svg>';
   }
   function svgFanous(body, gold) {
-    return '<svg width="38" height="68" viewBox="0 0 36 64"><path d="M18 0 V6" stroke="' + gold + '" stroke-width="1.4"/><path d="M10 14 Q18 2 26 14Z" fill="' + gold + '"/><path d="M9 14 H27 L31 42 H5Z" fill="' + body + '" opacity=".95"/><path d="M18 14 V42 M13 14 L10 42 M23 14 L26 42" stroke="' + gold + '" stroke-width="1.2" fill="none"/><ellipse class="rz-glow" cx="18" cy="30" rx="5.5" ry="9" fill="#fef08a"/><rect x="4" y="42" width="28" height="4" rx="1" fill="' + gold + '"/><path d="M9 46 H27 L23 58 H13Z" fill="' + gold + '"/><circle cx="18" cy="61" r="2.2" fill="' + gold + '"/></svg>';
+    return '<svg width="36" height="64" viewBox="0 0 36 64"><path d="M18 0 V6" stroke="' + gold + '" stroke-width="1.4"/><path d="M10 14 Q18 2 26 14Z" fill="' + gold + '"/><path d="M9 14 H27 L31 42 H5Z" fill="' + body + '" opacity=".95"/><path d="M18 14 V42 M13 14 L10 42 M23 14 L26 42" stroke="' + gold + '" stroke-width="1.2" fill="none"/><ellipse class="rz-glow" cx="18" cy="30" rx="5.5" ry="9" fill="#fef08a"/><rect x="4" y="42" width="28" height="4" rx="1" fill="' + gold + '"/><path d="M9 46 H27 L23 58 H13Z" fill="' + gold + '"/><circle cx="18" cy="61" r="2.2" fill="' + gold + '"/></svg>';
   }
   function svgLantern(red, gold) {
-    return '<svg width="42" height="78" viewBox="0 0 40 76"><rect x="15" y="0" width="10" height="6" rx="1" fill="' + gold + '"/><ellipse cx="20" cy="28" rx="18" ry="21" fill="' + red + '"/><path d="M20 7 Q8 28 20 49 M20 7 Q32 28 20 49" fill="none" stroke="' + gold + '" stroke-opacity=".6" stroke-width="1.2"/><rect x="13" y="47" width="14" height="5" rx="1" fill="' + gold + '"/><path d="M20 52 V70 M16 52 V66 M24 52 V66" stroke="' + gold + '" stroke-width="1.8"/><text x="20" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="' + gold + '" font-family="serif">福</text></svg>';
+    return '<svg width="40" height="76" viewBox="0 0 40 76"><rect x="15" y="0" width="10" height="6" rx="1" fill="' + gold + '"/><ellipse cx="20" cy="28" rx="18" ry="21" fill="' + red + '"/><path d="M20 7 Q8 28 20 49 M20 7 Q32 28 20 49" fill="none" stroke="' + gold + '" stroke-opacity=".6" stroke-width="1.2"/><rect x="13" y="47" width="14" height="5" rx="1" fill="' + gold + '"/><path d="M20 52 V70 M16 52 V66 M24 52 V66" stroke="' + gold + '" stroke-width="1.8"/><text x="20" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="' + gold + '" font-family="serif">福</text></svg>';
   }
   function svgTag(text) {
-    return '<svg width="62" height="42" viewBox="0 0 58 40"><rect x="2" y="8" width="54" height="30" rx="6" fill="rgba(15,16,24,.9)" stroke="#a78bfa" stroke-width="1.5"/><circle cx="29" cy="8" r="3" fill="#a78bfa"/><text x="29" y="29" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="15" fill="#f472b6">' + text + '</text></svg>';
+    return '<svg width="60" height="40" viewBox="0 0 58 40"><rect x="2" y="8" width="54" height="30" rx="6" fill="rgba(18,8,36,.92)" stroke="#a78bfa" stroke-width="1.5"/><circle cx="29" cy="8" r="3" fill="#a78bfa"/><text x="29" y="29" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="15" fill="#f472b6">' + text + '</text></svg>';
   }
 
-  /* Dekorasi Sudut Layar (Pojok Kiri & Kanan Atas) */
   function cornerSvg(theme) {
     if (theme === 'natal') {
-      return '<svg viewBox="0 0 220 220" fill="none"><path d="M0 0 L220 0 Q130 35 85 85 Q35 130 0 220 Z" fill="url(#cg1)" opacity="0.22"/><path d="M0 12 Q95 35 155 0 M0 35 Q70 60 115 0" stroke="#10b981" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="26" r="6" fill="#e11d48"/><circle cx="92" cy="14" r="5" fill="#38bdf8"/><circle cx="24" cy="52" r="5" fill="#fbbf24"/><defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e11d48"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs></svg>';
+      return '<svg viewBox="0 0 180 180" fill="none"><path d="M0 0 L180 0 Q105 30 70 70 Q30 105 0 180 Z" fill="url(#cg1)" opacity="0.28"/><path d="M0 10 Q80 30 130 0 M0 30 Q60 50 95 0" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="22" r="5.5" fill="#ef4444"/><circle cx="78" cy="12" r="4.5" fill="#facc15"/><circle cx="20" cy="44" r="4.5" fill="#ffffff"/><defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#dc2626"/><stop offset="100%" stop-color="#16a34a"/></linearGradient></defs></svg>';
     }
     if (theme === 'ramadan' || theme === 'lebaran' || theme === 'iduladha') {
-      return '<svg viewBox="0 0 220 220" fill="none"><path d="M0 0 L200 0 C140 55 55 140 0 200 Z" fill="url(#cg2)" opacity="0.20"/><path d="M0 20 Q85 20 120 0 M0 55 Q55 55 85 0" stroke="#10b981" stroke-width="2" stroke-dasharray="5 5"/><polygon points="38,38 46,46 38,54 30,46" fill="#10b981"/><polygon points="75,20 81,26 75,32 69,26" fill="#fbbf24"/><defs><linearGradient id="cg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient></defs></svg>';
+      return '<svg viewBox="0 0 180 180" fill="none"><path d="M0 0 L170 0 C115 45 45 115 0 170 Z" fill="url(#cg2)" opacity="0.25"/><path d="M0 18 Q70 18 100 0 M0 46 Q46 46 70 0" stroke="#10b981" stroke-width="2" stroke-dasharray="4 4"/><polygon points="32,32 39,39 32,46 25,39" fill="#10b981"/><polygon points="64,16 69,21 64,26 59,21" fill="#facc15"/><defs><linearGradient id="cg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#facc15"/></linearGradient></defs></svg>';
     }
-    return '<svg viewBox="0 0 220 220" fill="none"><path d="M0 0 L190 0 Q100 45 45 100 Q20 140 0 190 Z" fill="var(--a)" opacity="0.16"/><circle cx="35" cy="35" r="4" fill="var(--a)"/><circle cx="70" cy="18" r="3" fill="var(--b)"/></svg>';
+    return '<svg viewBox="0 0 180 180" fill="none"><path d="M0 0 L160 0 Q85 38 38 85 Q18 115 0 160 Z" fill="var(--a)" opacity="0.22"/></svg>';
   }
 
   var HANG = {
     natal: function (i) {
       if (i % 4 === 0) return svgPineTree();
-      if (i % 4 === 2) return svgStar('#38bdf8');
-      return svgBauble(i % 2 ? '#e11d48' : '#10b981');
+      if (i % 4 === 2) return svgStar('#facc15');
+      return svgBauble(i % 2 ? '#ef4444' : '#16a34a');
     },
     ramadan: function (i) { var B = ['#059669', '#0d9488']; return i % 3 === 1 ? svgCrescent('#fbbf24') : svgFanous(B[i % 2], '#fbbf24'); },
-    lebaran: function (i) { return i % 3 === 0 ? svgKetupat('#10b981', '#a7f3d0') : i % 3 === 1 ? svgCrescent('#fbbf24') : svgStar('#34d399'); },
+    lebaran: function (i) { return i % 3 === 0 ? svgKetupat('#16a34a', '#bbf7d0') : i % 3 === 1 ? svgCrescent('#facc15') : svgStar('#4ade80'); },
     iduladha: function (i) { return i % 3 === 0 ? svgCrescent('#fbbf24') : i % 3 === 1 ? svgFanous('#0d9488', '#fbbf24') : svgStar('#2dd4bf'); },
     hijriyah: function (i) { return i % 3 === 0 ? svgCrescent('#38bdf8') : i % 3 === 1 ? svgFanous('#2563eb', '#38bdf8') : svgStar('#34d399'); },
     tahunbaru: function (i, ctx) { return i === 1 ? svgTag(ctx.year) : svgStar(i % 2 ? '#c4b5fd' : '#f472b6'); },
@@ -288,18 +304,18 @@
   };
 
   function strandSvg(w, kind, mobile) {
-    var seg = mobile ? 42 : 54, n = Math.ceil(w / seg), step = w / n, d = 'M0 4', items = '', i;
-    var pal = kind === 'bulbs' ? ['#f43f5e', '#10b981', '#38bdf8', '#e11d48'] : ['#ef4444', '#ffffff'];
+    var seg = mobile ? 40 : 52, n = Math.ceil(w / seg), step = w / n, d = 'M0 4', items = '', i;
+    var pal = kind === 'bulbs' ? ['#ef4444', '#16a34a', '#facc15', '#ffffff'] : ['#ef4444', '#ffffff'];
     for (i = 0; i < n; i++) {
       var x1 = (i + 1) * step, mx = i * step + step / 2, c = pal[i % pal.length];
-      d += ' Q' + mx + ' 20 ' + x1 + ' 4';
+      d += ' Q' + mx + ' 18 ' + x1 + ' 4';
       if (kind === 'bulbs') {
-        items += '<g class="rz-bulb" style="animation-delay:' + ((i % 5) * 0.35) + 's"><rect x="' + (mx - 2) + '" y="10" width="4" height="4" fill="#64748b"/><ellipse cx="' + mx + '" cy="20" rx="4.5" ry="6.5" fill="' + c + '"/></g>';
+        items += '<g class="rz-bulb" style="animation-delay:' + ((i % 5) * 0.35) + 's"><rect x="' + (mx - 2) + '" y="9" width="4" height="4" fill="#64748b"/><ellipse cx="' + mx + '" cy="19" rx="4" ry="6" fill="' + c + '"/></g>';
       } else {
         items += '<path d="M' + (mx - 12) + ' 9 L' + (mx + 12) + ' 9 L' + mx + ' 32Z" fill="' + c + '" stroke="rgba(0,0,0,.25)" stroke-width="1"/>';
       }
     }
-    return '<svg class="rz-strand" width="' + w + '" height="44" viewBox="0 0 ' + w + ' 44"><path d="' + d + '" fill="none" stroke="rgba(148,163,184,0.65)" stroke-width="1.4"/>' + items + '</svg>';
+    return '<svg class="rz-strand" width="100%" height="42" viewBox="0 0 ' + w + ' 42" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>' + items + '</svg>';
   }
 
   function groundSvg(kind) {
@@ -341,9 +357,10 @@
     }
     function resize() {
       dpr = Math.min(root.devicePixelRatio || 1, 2);
-      W = root.innerWidth; H = root.innerHeight;
+      W = document.documentElement.clientWidth || root.innerWidth;
+      H = root.innerHeight;
       canvas.width = W * dpr; canvas.height = H * dpr;
-      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+      canvas.style.width = '100%'; canvas.style.height = '100%';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var n = target();
       while (parts.length < n) parts.push(spawn(true));
@@ -358,7 +375,7 @@
       p.rot = Math.random() * 6.28; p.vr = (Math.random() - 0.5) * 0.04;
       p.a = 0.65 + Math.random() * 0.35; p.vx = 0; p.sway = 0.35;
       if (t === 'snow') {
-        p.kind = 'flake'; p.size = 3.5 + Math.random() * 7.5; p.vy = 0.45 + p.size * 0.09;
+        p.kind = 'flake'; p.size = 3.5 + Math.random() * 7; p.vy = 0.45 + p.size * 0.09;
       } else if (t === 'stars') {
         p.kind = Math.random() < 0.22 ? 'crescent' : 'star'; p.size = 4.5 + Math.random() * 6.5;
         p.vy = 0.14 + Math.random() * 0.38; p.sway = 0.25; p.tw = true;
@@ -458,7 +475,7 @@
     };
   }
 
-  /* ================= PEMASANGAN KE HALAMAN ================= */
+  /* ================= PEMASANGAN & PENIMPAAN CSS TOTAL ================= */
   function rgba(hex, a) {
     var n = parseInt(hex.slice(1), 16);
     return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
@@ -468,62 +485,85 @@
   function ssGet(k) { try { return root.sessionStorage.getItem(k); } catch (e) { return null; } }
   function ssSet(k, v) { try { root.sessionStorage.setItem(k, v); } catch (e) {} }
 
-  function applyPaletteOverride(th) {
-    var isLight = document.documentElement.getAttribute('data-theme') === 'light' ||
-                  document.body.getAttribute('data-theme') === 'light';
-    var rootStyle = document.documentElement.style;
-    rootStyle.setProperty('--accent-color', th.a);
-    rootStyle.setProperty('--accent-2', th.b);
-    rootStyle.setProperty('--grad', th.grad);
-    rootStyle.setProperty('--title-grad', isLight ? th.lightTitleGrad : th.titleGrad);
-    rootStyle.setProperty('--blob-1', th.blobs[0]);
-    rootStyle.setProperty('--blob-2', th.blobs[1]);
-    rootStyle.setProperty('--blob-3', th.blobs[2]);
-    rootStyle.setProperty('--ring', rgba(th.a, 0.22));
-    rootStyle.setProperty('--soft', rgba(th.a, 0.12));
-    rootStyle.setProperty('--bg-color', isLight ? th.lightBg : th.darkBg);
-  }
-
-  function css(z) {
+  function css(z, th) {
     return [
-      '#rz-sz{position:fixed;inset:0;z-index:' + z + ';pointer-events:none;overflow:hidden;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif}',
+      /* KUNCI LAYAR HP AGAR TIDAK MELEBAR KE MODE DESKTOP */
+      'html, body { max-width: 100vw !important; overflow-x: hidden !important; }',
+
+      /* PAKSA MENIMPA SELURUH PALET WARNA WEB (DARK & LIGHT MODE) */
+      ':root, html, html[data-theme="dark"], body[data-theme="dark"] {',
+      '  --bg-color: ' + th.darkBg + ' !important;',
+      '  --text-color: ' + th.darkText + ' !important;',
+      '  --accent-color: ' + th.a + ' !important;',
+      '  --accent-2: ' + th.b + ' !important;',
+      '  --grad: ' + th.grad + ' !important;',
+      '  --title-grad: ' + th.titleGrad + ' !important;',
+      '  --card-bg: ' + th.darkCard + ' !important;',
+      '  --card-border: ' + th.darkBorder + ' !important;',
+      '  --blob-1: ' + th.blobs[0] + ' !important;',
+      '  --blob-2: ' + th.blobs[1] + ' !important;',
+      '  --blob-3: ' + th.blobs[2] + ' !important;',
+      '  --ring: ' + rgba(th.a, 0.25) + ' !important;',
+      '  --soft: ' + rgba(th.a, 0.14) + ' !important;',
+      '}',
+
+      'html[data-theme="light"], body[data-theme="light"] {',
+      '  --bg-color: ' + th.lightBg + ' !important;',
+      '  --text-color: ' + th.lightText + ' !important;',
+      '  --accent-color: ' + th.a + ' !important;',
+      '  --accent-2: ' + th.b + ' !important;',
+      '  --grad: ' + th.grad + ' !important;',
+      '  --title-grad: ' + th.lightTitleGrad + ' !important;',
+      '  --card-bg: ' + th.lightCard + ' !important;',
+      '  --card-border: ' + th.lightBorder + ' !important;',
+      '  --blob-1: ' + th.blobs[0] + ' !important;',
+      '  --blob-2: ' + th.blobs[1] + ' !important;',
+      '  --blob-3: ' + th.blobs[2] + ' !important;',
+      '  --ring: ' + rgba(th.a, 0.22) + ' !important;',
+      '  --soft: ' + rgba(th.a, 0.12) + ' !important;',
+      '}',
+
+      'body { background-color: var(--bg-color) !important; color: var(--text-color) !important; }',
+
+      /* WADAH DEKORASI (FIXED & ANTI-OVERFLOW) */
+      '#rz-sz{position:fixed;top:0;left:0;width:100%;height:100%;max-width:100vw;z-index:' + z + ';pointer-events:none;overflow:hidden;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif}',
       '#rz-sz .rz-tint{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}',
       '#rz-sz.rz-in .rz-tint{opacity:1}',
-      '#rz-sz .rz-corner{position:absolute;top:0;width:clamp(140px,22vw,240px);height:auto;opacity:0;transition:opacity 1.5s ease}',
+      '#rz-sz .rz-corner{position:absolute;top:0;width:clamp(110px,24vw,210px);height:auto;opacity:0;transition:opacity 1.5s ease}',
       '#rz-sz.rz-in .rz-corner{opacity:1}',
       '#rz-sz .rz-corner-l{left:0}',
       '#rz-sz .rz-corner-r{right:0;transform:scaleX(-1)}',
-      '#rz-sz .rz-ground{position:absolute;left:0;right:0;bottom:0;height:clamp(80px,12vw,150px);opacity:0;color:var(--a);transition:opacity 2s ease}',
-      '#rz-sz.rz-in .rz-ground{opacity:.24}',
-      '#rz-sz .rz-fx{position:absolute;top:0;left:0}',
+      '#rz-sz .rz-ground{position:absolute;left:0;right:0;bottom:0;height:clamp(70px,11vw,140px);opacity:0;color:var(--a);transition:opacity 2s ease}',
+      '#rz-sz.rz-in .rz-ground{opacity:.26}',
+      '#rz-sz .rz-fx{position:absolute;top:0;left:0;width:100%;height:100%}',
       '#rz-sz .rz-garland{position:absolute;top:0;left:0;width:100%;height:0}',
-      '#rz-sz .rz-drop{position:absolute;top:0;width:44px;margin-left:-22px;transform:translateY(-115%);transition:transform 1.1s cubic-bezier(.2,.9,.3,1.12);transition-delay:calc(var(--i) * 75ms)}',
+      '#rz-sz .rz-drop{position:absolute;top:0;width:36px;margin-left:-18px;transform:translateY(-115%);transition:transform 1.1s cubic-bezier(.2,.9,.3,1.12);transition-delay:calc(var(--i) * 75ms)}',
       '#rz-sz.rz-in .rz-drop{transform:none}',
       '#rz-sz .rz-hang{transform-origin:50% 0;animation:rz-swing var(--d) ease-in-out infinite alternate;animation-delay:var(--dl)}',
       '#rz-sz .rz-hang i{display:block;width:1.5px;height:var(--len);background:var(--g);margin:0 auto;opacity:.85}',
-      '#rz-sz .rz-hang svg{display:block;margin:0 auto;overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}',
-      '#rz-sz .rz-strand{position:absolute;top:0;left:0;transform:translateY(-110%);transition:transform 1s ease}',
+      '#rz-sz .rz-hang svg{display:block;margin:0 auto;overflow:visible;filter:drop-shadow(0 5px 8px rgba(0,0,0,.35))}',
+      '#rz-sz .rz-strand{position:absolute;top:0;left:0;width:100%;transform:translateY(-110%);transition:transform 1s ease}',
       '#rz-sz.rz-in .rz-strand{transform:none}',
       '#rz-sz .rz-bulb{animation:rz-blink 1.6s ease-in-out infinite}',
       '#rz-sz .rz-glow{animation:rz-blink 2.4s ease-in-out infinite}',
-      '@keyframes rz-swing{from{transform:rotate(-4.5deg)}to{transform:rotate(4.5deg)}}',
+      '@keyframes rz-swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}',
       '@keyframes rz-blink{0%,100%{opacity:1}50%{opacity:.45}}',
       
-      '#rz-sz .rz-badge{position:absolute;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));pointer-events:auto;max-width:calc(100vw - 32px);box-sizing:border-box;background:rgba(15,16,24,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#efedf5;border:1px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:0 16px 36px -10px rgba(0,0,0,.65);padding:11px 74px 11px 15px;transform:translateY(16px);opacity:0;font-size:12.5px;line-height:1.45;transition:opacity .5s ease 1.2s,transform .5s ease 1.2s}',
-      '[data-theme="light"] #rz-sz .rz-badge{background:rgba(255,251,246,.88);color:#21170f;border:1px solid rgba(90,50,20,.15);box-shadow:0 16px 36px -10px rgba(120,60,20,.22)}',
+      '#rz-sz .rz-badge{position:absolute;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));pointer-events:auto;max-width:calc(100vw - 28px);box-sizing:border-box;background:rgba(15,16,24,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#ffffff;border:1px solid ' + rgba(th.a, 0.4) + ';border-radius:14px;box-shadow:0 16px 36px -10px rgba(0,0,0,.65);padding:10px 72px 10px 14px;transform:translateY(16px);opacity:0;font-size:12px;line-height:1.45;transition:opacity .5s ease 1.2s,transform .5s ease 1.2s}',
+      '[data-theme="light"] #rz-sz .rz-badge{background:rgba(255,255,255,.92);color:#1a1a1a;border:1px solid ' + rgba(th.a, 0.35) + ';box-shadow:0 16px 36px -10px rgba(0,0,0,.18)}',
       '#rz-sz.rz-in .rz-badge{opacity:1;transform:none}',
-      '#rz-sz .rz-badge-t{font-weight:800;letter-spacing:.1em;color:var(--a);font-size:10.5px;text-transform:uppercase}',
-      '#rz-sz .rz-badge-m{margin-top:2px;font-weight:500;opacity:.92}',
+      '#rz-sz .rz-badge-t{font-weight:800;letter-spacing:.1em;color:var(--a);font-size:10px;text-transform:uppercase}',
+      '#rz-sz .rz-badge-m{margin-top:2px;font-weight:600;opacity:.95}',
       
-      '#rz-sz .rz-btn{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:inherit;cursor:pointer;font:inherit;font-size:13px;display:flex;align-items:center;justify-content:center;transition:background .2s}',
-      '[data-theme="light"] #rz-sz .rz-btn{border-color:rgba(0,0,0,.1);background:rgba(0,0,0,.04)}',
-      '#rz-sz .rz-btn:hover{background:rgba(255,255,255,.18)}',
-      '[data-theme="light"] #rz-sz .rz-btn:hover{background:rgba(0,0,0,.09)}',
-      '#rz-sz .rz-fx-toggle{right:40px}',
+      '#rz-sz .rz-btn{position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:inherit;cursor:pointer;font:inherit;font-size:12px;display:flex;align-items:center;justify-content:center;transition:background .2s}',
+      '[data-theme="light"] #rz-sz .rz-btn{border-color:rgba(0,0,0,.12);background:rgba(0,0,0,.05)}',
+      '#rz-sz .rz-btn:hover{background:rgba(255,255,255,.2)}',
+      '[data-theme="light"] #rz-sz .rz-btn:hover{background:rgba(0,0,0,.1)}',
+      '#rz-sz .rz-fx-toggle{right:38px}',
       '#rz-sz .rz-close{right:8px}',
       
-      '#rz-sz .rz-fab{display:none;position:absolute;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));pointer-events:auto;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(15,16,24,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--a);cursor:pointer;font-size:17px;box-shadow:0 10px 25px -5px rgba(0,0,0,.5);align-items:center;justify-content:center;transition:transform .2s}',
-      '[data-theme="light"] #rz-sz .rz-fab{background:rgba(255,251,246,.92);border-color:rgba(90,50,20,.15);box-shadow:0 10px 25px -5px rgba(120,60,20,.2)}',
+      '#rz-sz .rz-fab{display:none;position:absolute;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));pointer-events:auto;width:40px;height:40px;border-radius:50%;border:1.5px solid ' + th.a + ';background:rgba(15,16,24,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:' + th.a + ';cursor:pointer;font-size:16px;box-shadow:0 10px 25px -5px rgba(0,0,0,.5);align-items:center;justify-content:center;transition:transform .2s}',
+      '[data-theme="light"] #rz-sz .rz-fab{background:rgba(255,255,255,.95);box-shadow:0 10px 25px -5px rgba(0,0,0,.2)}',
       '#rz-sz .rz-fab:hover{transform:scale(1.06)}',
       '#rz-sz.rz-badge-hide .rz-badge{display:none}',
       '#rz-sz.rz-badge-hide .rz-fab{display:flex}',
@@ -558,7 +598,7 @@
 
     var style = document.createElement('style');
     style.id = 'rz-sz-style';
-    style.textContent = css(CONFIG.zIndex);
+    style.textContent = css(CONFIG.zIndex, th);
     document.head.appendChild(style);
 
     var el = document.createElement('div');
@@ -582,18 +622,11 @@
     document.body.setAttribute('data-season', act.ev.theme);
     document.body.classList.add('rz-season-' + act.ev.theme);
 
-    applyPaletteOverride(th);
-
-    // Pantau jika user menekan tombol ganti Dark / Light Mode di web
-    var obs = new MutationObserver(function () { applyPaletteOverride(th); });
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    obs.observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
-
     var tint = el.querySelector('.rz-tint');
     tint.style.background =
-      'radial-gradient(ellipse 75% 50% at 0% 0%,' + rgba(th.a, 0.22) + ',transparent 70%),' +
-      'radial-gradient(ellipse 75% 50% at 100% 0%,' + rgba(th.b, 0.22) + ',transparent 70%),' +
-      'linear-gradient(to top,' + rgba(th.a, 0.12) + ',transparent 30%)';
+      'radial-gradient(ellipse 80% 55% at 0% 0%,' + rgba(th.a, 0.28) + ',transparent 70%),' +
+      'radial-gradient(ellipse 80% 55% at 100% 0%,' + rgba(th.b, 0.25) + ',transparent 70%),' +
+      'linear-gradient(to top,' + rgba(th.a, 0.16) + ',transparent 35%)';
 
     var garland = el.querySelector('.rz-garland');
     var ground = el.querySelector('.rz-ground');
@@ -604,15 +637,15 @@
     var lastW = 0;
 
     function buildStatic() {
-      var w = root.innerWidth, mobile = w < 640, html = '', i;
+      var w = document.documentElement.clientWidth || root.innerWidth;
+      var mobile = w < 640, html = '', i;
       if (th.strand) html += strandSvg(w, th.strand, mobile);
       var hang = HANG[act.ev.theme];
       if (hang) {
-        // Kerapatan ornamen ditingkatkan (lebih banyak gantungan)
-        var count = Math.max(5, Math.round(w / (mobile ? 85 : 125))), step = w / count;
-        var minLen = act.ev.theme === 'natal' ? 32 : 16;
+        var count = Math.max(5, Math.round(w / (mobile ? 75 : 120))), step = w / count;
+        var minLen = act.ev.theme === 'natal' ? 28 : 14;
         for (i = 0; i < count; i++) {
-          var len = minLen + ((i * 53 + 7) % 6) * 10;
+          var len = minLen + ((i * 53 + 7) % 6) * 9;
           html += '<div class="rz-drop" style="left:' + (step * (i + 0.5)) + 'px;--i:' + i + '">' +
                   '<div class="rz-hang" style="--len:' + len + 'px;--d:' + (2.8 + (i % 3) * 0.5) + 's;--dl:-' + ((i % 4) * 0.6) + 's"><i></i>' +
                   hang(i, { year: msg.year }) + '</div></div>';
@@ -644,7 +677,8 @@
     function onResize() {
       clearTimeout(timer);
       timer = setTimeout(function () {
-        if (Math.abs(root.innerWidth - lastW) > 40) buildStatic();
+        var cw = document.documentElement.clientWidth || root.innerWidth;
+        if (Math.abs(cw - lastW) > 30) buildStatic();
         if (engine && fxOn()) engine.resize();
       }, 200);
     }
@@ -660,7 +694,6 @@
     mounted = {
       el: el, style: style,
       destroy: function () {
-        obs.disconnect();
         if (engine) engine.stop();
         root.removeEventListener('resize', onResize);
         document.removeEventListener('visibilitychange', onVis);
