@@ -684,28 +684,64 @@ svg{display:block}
   box-shadow: 3px 3px 0 var(--accent-color, #ff5722) !important;
   color: #121214 !important;
 }
-  /* Otomatis sembunyikan ornamen pinggiran jika layar lebih kecil dari 1150px (HP & Mode Desktop HP) */
-@media (max-width: 1150px) {
-  .side-decor, .decor-left, .decor-right { /* Ganti dengan nama class ornamen kiri-kanan punyamu */
-    display: none !important;
-  }
 </style>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&display=swap"></noscript>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
 <style>
-/* ========================================================
-   FULL-BLEED EDITORIAL WALLPAPER (MENGISI PENUH SISI KOSONG)
-   ======================================================== */
+/* 1. DEFAULT (HP Normal & Mode Desktop HP di bawah 1200px): Ornamen samping disembunyikan */
 .desktop-side-left,
 .desktop-side-right {
-  display: none;
+  display: none !important;
 }
 
-@media (min-width: 960px) {
+/* 2. KHUSUS MODE DESKTOP HP (Lebar 768px - 1199px): Kotak tengah diperlebar agar tidak kosong melompong */
+@media (min-width: 768px) and (max-width: 1199px) {
+  /* Ganti .container atau main dengan class pembungkus kotak kuning utamamu jika berbeda */
+  main, .container, .wrapper, body > div:not(.desktop-side-left):not(.desktop-side-right) {
+    max-width: 760px !important;
+    width: 90% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+/* 3. KHUSUS LAPTOP & PC ASLI (Lebar 1200px ke atas): Munculkan penuh ornamen ARCHIVE & EDITION */
+@media (min-width: 1200px) {
   body {
     position: relative !important;
     min-height: 100vh !important;
   }
+
+  .desktop-side-left {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    position: fixed;
+    top: 24px;
+    bottom: 24px;
+    left: 24px;
+    right: calc(50% + 260px);
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+    box-sizing: border-box;
+  }
+
+  .desktop-side-right {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    position: fixed;
+    top: 24px;
+    bottom: 24px;
+    left: calc(50% + 260px);
+    right: 24px;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+    box-sizing: border-box;
+  }
+}
 
   /* SAYAP KIRI: MENGISI PENUH DARI TEPI LAYAR SAMPAI KARTU TENGAH */
   .desktop-side-left {
