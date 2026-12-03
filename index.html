@@ -688,40 +688,158 @@ svg{display:block}
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&display=swap"></noscript>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
 <style>
-/* ========================================================
-   FLUID RESPONSIVE LAYOUT (AUTO-FIT HP, DESKTOP HP & LAPTOP)
-   ======================================================== */
+/* ==========================================================================
+   REGARM-MART · MASTER RESPONSIVE OVERRIDE (HP, DESKTOP HP & LAPTOP)
+   ========================================================================== */
+
+/* 1. LATAR BELAKANG EDITORIAL GRID (Bersih & bebas bayangan sisa) */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   background-color: #efe9dc !important;
   background-image: 
     linear-gradient(to right, rgba(18, 18, 20, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(18, 18, 20, 0.06) 1px, transparent 1px) !important;
-  background-size: 26px 26px !important;
+  background-size: 24px 24px !important;
+  padding: 20px 14px 100px !important;
 }
 
-/* Buka kunci lebar wadah utama agar melar halus mengikuti layar */
-@media (min-width: 768px) {
-  main, .container, .wrapper, body > div:not([class*="modal"]):not([class*="float"]):not([class*="toast"]):not([class*="fab"]) {
-    max-width: 1120px !important;
-    width: 92% !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    transition: max-width 0.35s ease, width 0.35s ease;
+/* Hapus sisa elemen ornamen/bayangan samping jika masih tersisa di HTML */
+.desktop-side-left,
+.desktop-side-right {
+  display: none !important;
+}
+
+/* 2. KUNCI POSISI TOMBOL INFO (i), KERANJANG, CHAT & TOAST POP-UP */
+/* Tombol Info (i) selalu rapi di pojok kanan atas layar */
+button[aria-label*="Info" i],
+button[title*="Info" i],
+.info-btn,
+.header-info-btn {
+  position: fixed !important;
+  top: 16px !important;
+  right: 16px !important;
+  left: auto !important;
+  z-index: 990 !important;
+  background: #ffffff !important;
+  border: 2px solid #121214 !important;
+  box-shadow: 3px 3px 0 #121214 !important;
+  border-radius: 8px !important;
+}
+
+/* Tombol mengambang di pojok kanan bawah (tidak menutupi katalog) */
+.back-to-top {
+  position: fixed !important;
+  right: 16px !important;
+  bottom: 148px !important;
+  z-index: 950 !important;
+}
+.cart-fab {
+  position: fixed !important;
+  right: 16px !important;
+  bottom: 84px !important;
+  z-index: 950 !important;
+}
+.float-chat-container {
+  position: fixed !important;
+  right: 16px !important;
+  bottom: 20px !important;
+  z-index: 950 !important;
+}
+
+/* Kartu Pop-up / Toast Notifikasi di pojok kiri bawah agar tidak menimpa ikon aplikasi */
+[class*="toast"],
+[class*="notif"],
+.promo-toast {
+  position: fixed !important;
+  left: 16px !important;
+  bottom: 20px !important;
+  top: auto !important;
+  right: auto !important;
+  max-width: calc(100vw - 92px) !important;
+  width: max-content !important;
+  z-index: 940 !important;
+  box-shadow: 4px 4px 0 #121214 !important;
+}
+
+/* 3. TAMPILAN KHUSUS HP MODE BIASA (< 768px) */
+@media (max-width: 767px) {
+  .container, main, .app-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
   }
 
-  /* Kembalikan posisi tombol mengambang (Keranjang, Chat, Back to Top) ke pojok kanan bawah layar */
-  .back-to-top {
-    right: 24px !important;
-    bottom: 156px !important;
+  /* Kembalikan warna kuning khas pada Hero Card HP */
+  .hero-card, .main-card, header.hero, section:first-of-type > div:first-child {
+    background-color: #ffc700 !important;
+    border: 2.5px solid #121214 !important;
+    box-shadow: 5px 5px 0 #121214 !important;
+    border-radius: 12px !important;
+    padding: 18px 14px !important;
   }
-  .cart-fab {
-    right: 24px !important;
-    bottom: 92px !important;
+
+  /* Judul utama REGARM-MART di HP */
+  h1 {
+    font-size: 34px !important;
+    line-height: 1.05 !important;
+    letter-spacing: 0.5px !important;
   }
-  .float-chat-container {
-    right: 24px !important;
-    bottom: 24px !important;
+}
+
+/* 4. TAMPILAN DESKTOP HP & LAPTOP (>= 768px) — FLUID & PROPORSIONAL */
+@media (min-width: 768px) {
+  body {
+    padding: 32px 24px 90px !important;
   }
+
+  /* Wadah utama melar halus memenuhi layar hingga 1120px */
+  .container, main, .app-wrapper {
+    max-width: 1120px !important;
+    width: 94% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Kartu Kuning Utama REGARM-MART */
+  .hero-card, .main-card, header.hero, section:first-of-type > div:first-child {
+    background-color: #ffc700 !important;
+    border: 3px solid #121214 !important;
+    box-shadow: 8px 8px 0 #121214 !important;
+    border-radius: 14px !important;
+    padding: 28px 32px !important;
+  }
+
+  /* Perbesar judul REGARM-MART & slogan agar gagah di layar lebar */
+  h1 {
+    font-size: clamp(44px, 4.5vw, 62px) !important;
+    line-height: 1 !important;
+    margin-bottom: 8px !important;
+  }
+
+  /* Baris Running Text / Ticker kuning */
+  marquee, [class*="ticker"], [class*="marquee"] {
+    border: 2.5px solid #121214 !important;
+    box-shadow: 4px 4px 0 #121214 !important;
+    border-radius: 6px !important;
+    padding: 8px 0 !important;
+    font-size: 13px !important;
+  }
+
+  /* Pastikan kartu full-width di Directory (seperti Ketentuan Order) melebar penuh */
+  [class*="directory"] > div:last-child,
+  [class*="grid"] > a:last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Tombol melayang di layar lebar diberi ruang nyaman di tepi kanan */
+  .back-to-top { right: 28px !important; bottom: 164px !important; }
+  .cart-fab { right: 28px !important; bottom: 96px !important; }
+  .float-chat-container { right: 28px !important; bottom: 28px !important; }
 }
 
 /* =====================================================
