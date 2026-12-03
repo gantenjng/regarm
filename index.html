@@ -1361,134 +1361,99 @@ body::after{
 #bouncing-container{opacity:.08}
 .aurora{display:none}
 
-/* KUNCI FIT SCREEN: Rata tengah & tegak lurus di semua HP/Laptop */
-.app-container {
-  width: 100% !important;
-  max-width: 480px !important;
-  margin: 0 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: stretch !important;
-  gap: 16px !important;
-  position: relative !important;
-  z-index: 2 !important;
-  box-sizing: border-box !important;
+/* ==========================================================================
+   REGARM-MART · STABILIZED EDITORIAL FIX (AMAN DI GITHUB & SEMUA LAYAR)
+   ========================================================================== */
+
+/* 1. KONTROL DASAR LAYAR */
+html, body {
+  max-width: 100% !important;
   overflow-x: hidden !important;
 }
 
-/* HERO HEADER: 1 kolom lurus ke bawah, tidak membelah ke samping */
-.editorial-hero {
-  display: flex !important;
-  flex-direction: column !important;
-  width: 100% !important;
-  gap: 16px !important;
-  position: relative !important;
-  margin: 10px 0 12px !important;
-  padding: 20px 16px !important;
-  background: var(--card-bg) !important;
-  border: 2px solid var(--card-border) !important;
-  box-shadow: 5px 5px 0 var(--hard) !important;
-  box-sizing: border-box !important;
+body {
+  background-color: #efe9dc !important;
+  background-image: 
+    linear-gradient(to right, rgba(18, 18, 20, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 18, 20, 0.05) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+  padding: 16px 12px 90px !important;
+  margin: 0 !important;
 }
-.editorial-hero::before {
-  content: "ISSUE VOL. 03 // DIGITAL APPS CATALOG";
-  position: absolute;
-  top: -12px;
-  left: 18px;
-  padding: 3px 10px;
-  background: var(--yellow);
-  color: #121214;
-  border: 2px solid var(--card-border);
-  font-family: 'Anton', sans-serif;
-  font-size: 11px;
-  letter-spacing: 1px;
-  box-shadow: 2px 2px 0 var(--hard);
+
+/* Hapus sisa ornamen lama agar tidak bikin layout geser */
+.desktop-side-left,
+.desktop-side-right {
+  display: none !important;
 }
-.profile-section {
-  align-items: flex-start;
-  text-align: left;
-  margin: 0;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
+
+/* 2. MENGEMBALIKAN POSISI ELEMEN MELAYANG (TIDAK MENUTUP KONTEN) */
+/* Tombol Info (i) di pojok kanan atas */
+button[aria-label*="Info" i],
+button[title*="Info" i],
+.info-btn,
+.header-info-btn {
+  position: absolute !important;
+  top: 16px !important;
+  right: 16px !important;
+  z-index: 90 !important;
 }
-.hero-top-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--card-border);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  padding: 4px 8px;
-  margin-bottom: 12px;
+
+/* Tombol WA & Keranjang di pojok kanan bawah */
+.back-to-top {
+  position: fixed !important;
+  right: 14px !important;
+  bottom: 140px !important;
+  z-index: 100 !important;
 }
-.store-title {
-  font-family: 'Anton', sans-serif;
-  font-size: clamp(34px, 6vw, 54px);
-  line-height: 0.95;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--text-color);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
+.cart-fab {
+  position: fixed !important;
+  right: 14px !important;
+  bottom: 78px !important;
+  z-index: 100 !important;
 }
-.store-name {
-  text-shadow: 3px 3px 0 var(--yellow) !important;
+.float-chat-container {
+  position: fixed !important;
+  right: 14px !important;
+  bottom: 16px !important;
+  z-index: 100 !important;
 }
-.store-bio {
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--muted);
-  max-width: 380px;
-  margin-bottom: 14px;
+
+/* 3. NOTIFIKASI / TOAST KIRI BAWAH KEMBALI MUNCUL */
+[class*="toast"],
+[class*="notif"],
+.promo-toast {
+  position: fixed !important;
+  left: 14px !important;
+  bottom: 16px !important;
+  top: auto !important;
+  right: auto !important;
+  max-width: calc(100vw - 85px) !important;
+  z-index: 95 !important;
+  display: block !important;
 }
-.store-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: 4px;
-  border: 1.5px solid var(--card-border);
-  background: #fff;
-  box-shadow: 2px 2px 0 var(--hard);
-  font-size: 11.5px;
-  font-weight: 800;
-  margin-bottom: 14px;
-  cursor: pointer;
+
+/* 4. ATURAN LAYAR HP BIASA (< 768px) */
+@media (max-width: 767px) {
+  body {
+    padding: 12px 10px 85px !important;
+  }
 }
-.stats-bar {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  width: 100%;
-  margin-top: auto;
+
+/* 5. ATURAN LAYAR LAPTOP / DESKTOP (>= 768px) */
+@media (min-width: 768px) {
+  body {
+    padding: 28px 20px 80px !important;
+  }
+  
+  /* Batasi lebar maksimal wadah utama agar tidak terlalu renggang tapi juga tidak kekunci di tengah sempit */
+  main, .container, .app-wrapper {
+    max-width: 720px !important;
+    width: 92% !important;
+    margin: 0 auto !important;
+  }
 }
-.stat {
-  border: 1.5px solid var(--card-border) !important;
-  background: #fff;
-  box-shadow: 2px 2px 0 var(--hard);
-  padding: 8px 6px;
-  border-radius: 4px !important;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-.stat b {
-  font-family: 'Anton', sans-serif;
-  font-size: 15px;
-  letter-spacing: 0.5px;
-}
-.stat span:last-child {
-  font-size: 9.5px;
-  font-weight: 700;
-  color: var(--muted);
-  text-transform: uppercase;
-}
+  
 .hot-strip{width:100%;min-width:0;margin:0;align-self:stretch;padding:20px;background:#245bff;color:#fff;border:2px solid #171717;box-shadow:7px 7px 0 #ff6b2f;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .hot-strip .strip-title{font-size:25px;line-height:1.1;color:#fff;margin-bottom:18px;display:flex;align-items:flex-end;gap:12px}
 .hot-strip .strip-title::before{content:"★";display:grid;place-items:center;width:38px;height:38px;background:#ffb52e;color:#171717;border:2px solid #171717;rotate:-9deg;font-family:Arial,sans-serif;font-size:23px}
@@ -2791,6 +2756,217 @@ html[data-lite] .store-title {
      "contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+62895325627342","availableLanguage":"Indonesian"}}
   ]}
   </script>
+<style id="regarm-responsive-fix">
+/* =====================================================================
+   REGARM-MART · FINAL RESPONSIVE FIX
+   Taruh di PALING BAWAH <head> (setelah semua <style> lain).
+   Cakupan: HP biasa, desktop-mode di HP, laptop/monitor.
+   Ubah warna hero: ganti --rm-hero-bg (kuning #ffc700 / putih #fffdf9).
+   ===================================================================== */
+:root{
+  --rm-ink:#121214; --rm-paper:#efe9dc; --rm-card:#fffdf9;
+  --rm-yellow:#ffc700; --rm-orange:#ff5722; --rm-blue:#245bff;
+  --rm-hero-bg:#ffc700;
+  --rm-head:58px;      /* tinggi header atas */
+  --rm-edge:12px;      /* jarak kiri-kanan halaman */
+  --rm-wrap:560px;     /* lebar maksimum konten */
+  --rm-fab:12px;       /* jarak tombol melayang dari tepi kanan */
+  --rm-inset:max(var(--rm-edge),calc((100vw - var(--rm-wrap)) / 2));
+}
+@media (min-width:768px){ :root{ --rm-edge:24px; --rm-wrap:720px; --rm-fab:20px; } }
+@media (min-width:900px){ :root{ --rm-wrap:1120px; } }
+
+/* ---------- 1. DASAR: latar penuh, tanpa blok abu-abu ---------- */
+html{
+  background:var(--rm-paper) !important;
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+  scroll-padding-top:72px;
+}
+html body{
+  display:flex !important; justify-content:center !important; align-items:flex-start !important;
+  min-height:100vh !important; margin:0 !important;
+  padding:calc(var(--rm-head) + 18px) var(--rm-edge) 130px !important;
+  background-color:var(--rm-paper) !important;
+  background-image:
+    linear-gradient(to right,rgba(18,18,20,.05) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(18,18,20,.05) 1px,transparent 1px) !important;
+  background-size:24px 24px !important;
+  overflow-x:hidden !important;
+}
+/* body::before dulu dipakai teks vertikal + vignette (itulah blok abu-abu di kiri). Sekarang jadi header. */
+html body::before{
+  content:"★ REGARM-MART  //  PREMIUM APPS" !important;
+  position:fixed !important; top:0 !important; left:0 !important; right:0 !important; bottom:auto !important;
+  width:auto !important; height:var(--rm-head) !important; transform:none !important;
+  display:flex !important; align-items:center !important;
+  padding:0 0 0 var(--rm-inset) !important;
+  background:var(--rm-card) !important;
+  border-bottom:2px solid var(--rm-ink) !important;
+  box-shadow:0 4px 0 var(--rm-yellow) !important;
+  font-family:'Anton',sans-serif !important; font-size:18px !important; letter-spacing:2px !important;
+  color:var(--rm-ink) !important; white-space:nowrap !important;
+  z-index:80 !important; pointer-events:none !important; opacity:1 !important;
+}
+html body::after{ display:none !important; }
+.zm,.zm-grey,.zay-wall,#flash,#lightning,#cursor-glow,#skin-fx,.decor,.aurora{ display:none !important; }
+
+/* tombol info (i) duduk rapi di dalam header */
+html body .top-utils{
+  position:fixed !important; top:calc((var(--rm-head) - 40px) / 2) !important;
+  right:var(--rm-inset) !important; left:auto !important; z-index:90 !important;
+}
+html body .util-btn{ width:40px !important; height:40px !important; }
+
+/* ---------- 2. WADAH UTAMA ---------- */
+html body .app-container{
+  width:100% !important; max-width:var(--rm-wrap) !important; margin:0 auto !important;
+  display:flex !important; flex-direction:column !important; align-items:stretch !important; gap:20px !important;
+}
+html body .app-container > *{ margin-top:0 !important; margin-bottom:0 !important; }
+html body .proof-strip{ order:0; }
+
+/* ---------- 3. HERO ---------- */
+html body .editorial-hero{
+  display:grid; grid-template-columns:minmax(0,1fr); gap:20px; align-items:stretch;
+  width:100%; margin:0 !important; padding:20px 16px 22px; position:relative;
+  background:var(--rm-hero-bg) !important;
+  border:3px solid var(--rm-ink); border-radius:14px; box-shadow:6px 6px 0 var(--rm-ink);
+}
+html body .profile-section{
+  align-items:flex-start !important; text-align:left !important; width:100%; margin:0 !important; min-width:0;
+}
+.hero-top-badge{
+  display:inline-block; background:var(--rm-ink); color:var(--rm-yellow);
+  font-family:'Anton',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase;
+  padding:5px 10px; margin-bottom:12px; border-radius:3px;
+}
+html body .app-container .store-title{
+  justify-content:flex-start; font-size:clamp(34px,10vw,48px) !important; line-height:1 !important;
+}
+html body .store-name::before, html body .store-name::after{ display:none !important; }
+html body .store-name{ text-shadow:none !important; }
+html body .verified-icon{ background:var(--rm-ink) !important; color:var(--rm-yellow) !important; box-shadow:none !important; }
+html body .store-bio{ max-width:none; margin:10px 0 16px; text-align:left; color:#2b2927; }
+html body .home-search{ width:100%; max-width:100%; margin:0 0 14px; }
+html body .store-badge{ margin:0 0 12px; background:var(--rm-card); }
+html body .status-admin{ margin:0 0 12px; max-width:none; justify-content:flex-start; }
+html body .stats-bar{ width:100%; gap:10px; }
+html body .stats-bar .stat{
+  background:var(--rm-card) !important; rotate:0deg; border:2px solid var(--rm-ink); border-radius:6px;
+}
+
+/* strip "Lagi Laris": mobile = geser, layar lebar = grid rapi tanpa geser */
+html body .hot-strip{
+  margin:0 !important; padding:18px 16px !important; min-width:0; overflow:hidden;
+  background:var(--rm-blue) !important; border:3px solid var(--rm-ink) !important;
+  border-radius:10px; box-shadow:5px 5px 0 var(--rm-orange) !important;
+  justify-content:flex-start !important;
+}
+@media (min-width:768px){
+  html body .hot-strip .strip-title > span:last-child{ display:none; }  /* label GESER */
+  html body .hot-strip .strip-row{
+    display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px 10px;
+    overflow:visible; padding:4px 0 6px; margin:0;
+  }
+  html body .hot-strip .app-chip{ width:100%; flex:none; min-width:0; }
+  html body .hot-strip .app-chip img{ width:min(72px,100%); height:auto; aspect-ratio:1; }
+}
+
+/* ---------- 4. TICKER ---------- */
+html body .promo-marquee{
+  margin:0 !important; width:100% !important; rotate:-1deg; overflow:hidden;
+  background:var(--rm-yellow); border:2.5px solid var(--rm-ink) !important; border-radius:6px !important;
+  box-shadow:4px 4px 0 var(--rm-ink) !important; padding:9px 0 !important;
+  -webkit-mask:none; mask:none;
+}
+html body .marquee-track{ border:0 !important; box-shadow:none !important; border-radius:0 !important; padding:0 !important; }
+html body .marquee-text{
+  border:0 !important; box-shadow:none !important; border-radius:0 !important;
+  padding:0 48px 0 0 !important; font-size:13px !important;
+}
+
+/* ---------- 5. MENU ---------- */
+html body .menu-group{
+  display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  grid-auto-flow:row dense; gap:14px !important; width:100%; margin:0 !important;
+}
+html body .menu-group > .menu-card:nth-child(n){ rotate:0deg; }
+@media (min-width:768px){
+  html body .menu-group{ grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:16px !important; }
+}
+
+/* kicker "Gampang banget" sempat ikut kena aturan section:first-of-type (jadi kotak kuning) */
+html body .steps > .sec-kicker{
+  background:none !important; border:0 !important; box-shadow:none !important;
+  padding:0 !important; border-radius:0 !important;
+}
+html body .steps, html body .testi{ width:100% !important; max-width:none !important; margin:0 !important; }
+html body .testi-card{ flex-basis:min(78%,300px); }
+html body .share-web-btn{ width:min(100%,420px) !important; align-self:center !important; margin:0 !important; }
+html body .disclaimer-box{ width:100%; max-width:none; }
+
+/* ---------- 6. TOMBOL MELAYANG (tumpukan rapi di kanan bawah) ---------- */
+html body .float-chat-container{
+  right:var(--rm-fab) !important; bottom:calc(16px + env(safe-area-inset-bottom,0px)) !important; z-index:100 !important;
+}
+html body .cart-fab{
+  right:var(--rm-fab) !important; bottom:calc(76px + env(safe-area-inset-bottom,0px)) !important;
+  width:48px !important; height:48px !important; z-index:96 !important;
+}
+html body .back-to-top{
+  right:var(--rm-fab) !important; bottom:calc(136px + env(safe-area-inset-bottom,0px)) !important;
+  width:48px !important; height:48px !important; z-index:95 !important;
+}
+html body .main-chat-btn{ width:48px !important; height:48px !important; }
+
+/* ---------- 7. TOAST INFO (aturan lama [class*="toast"] membuat anak-anaknya ikut position:fixed) ---------- */
+html body .toast-notification{
+  position:fixed !important; inset:auto auto calc(16px + env(safe-area-inset-bottom,0px)) 12px !important;
+  width:auto !important; max-width:min(360px,calc(100vw - 96px)) !important;
+  display:flex !important; align-items:center !important; gap:10px !important;
+  padding:8px 12px 8px 8px !important; z-index:90 !important;
+  background:#fffaf0 !important; border:2px solid var(--rm-ink) !important; border-radius:8px !important;
+  box-shadow:3px 3px 0 var(--rm-blue) !important;
+  opacity:0; transform:translateY(24px); transition:opacity .35s ease,transform .35s ease !important;
+}
+html body .toast-notification.show{ opacity:1; transform:none; }
+html body .toast-notification > *, html body .toast-notification .toast-text > *{
+  position:static !important; inset:auto !important; width:auto !important; max-width:none !important; box-shadow:none !important;
+}
+html body .toast-notification .toast-icon{
+  display:grid !important; place-items:center; width:34px !important; height:34px !important; min-width:34px !important;
+  background:var(--rm-yellow) !important; border-radius:6px !important;
+}
+html body .toast-notification .toast-text{ display:flex !important; flex-direction:column !important; min-width:0; }
+html body .toast-notification .toast-title,
+html body .toast-notification .toast-desc,
+html body .toast-notification .toast-time{ display:block !important; }
+
+/* ---------- 8. LAPTOP / DESKTOP-MODE (>= 900px) ---------- */
+@media (min-width:900px){
+  html body .app-container{ gap:24px !important; }
+  html body .editorial-hero{
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:28px; padding:30px 32px;
+    box-shadow:8px 8px 0 var(--rm-ink);
+  }
+  html body .app-container .store-title{ font-size:clamp(44px,4.6vw,64px) !important; }
+  html body .hot-strip .strip-row{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  html body .profile-section{ justify-content:center !important; }
+  html body .menu-card{ min-height:135px; }
+  html body .steps h2, html body .testi-head h2{ font-size:28px; }
+  html body .drawer-content{
+    max-width:560px !important; border-radius:8px !important;
+    border-bottom:2px solid var(--rm-ink) !important; box-shadow:8px 8px 0 var(--rm-ink) !important;
+  }
+}
+
+/* ---------- 9. HP KECIL ---------- */
+@media (max-width:380px){
+  html body .editorial-hero{ padding:16px 12px 18px; }
+  html body .menu-group{ gap:10px !important; }
+}
+
+</style>
 </head>
 <body>
   <!-- CUSTOM TOAST NOTIFICATION -->
