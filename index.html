@@ -688,155 +688,38 @@ svg{display:block}
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&display=swap"></noscript>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
 <style>
-/* 1. DEFAULT (HP Normal & Mode Desktop HP di bawah 1200px): Ornamen samping disembunyikan */
-.desktop-side-left,
-.desktop-side-right {
-  display: none !important;
+/* ========================================================
+   FLUID RESPONSIVE LAYOUT (AUTO-FIT HP, DESKTOP HP & LAPTOP)
+   ======================================================== */
+body {
+  background-color: #efe9dc !important;
+  background-image: 
+    linear-gradient(to right, rgba(18, 18, 20, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 18, 20, 0.06) 1px, transparent 1px) !important;
+  background-size: 26px 26px !important;
 }
 
-/* 2. KHUSUS MODE DESKTOP HP (Lebar 768px - 1199px): Kotak tengah diperlebar agar tidak kosong melompong */
-@media (min-width: 768px) and (max-width: 1199px) {
-  /* Ganti .container atau main dengan class pembungkus kotak kuning utamamu jika berbeda */
-  main, .container, .wrapper, body > div:not(.desktop-side-left):not(.desktop-side-right) {
-    max-width: 760px !important;
-    width: 90% !important;
+/* Buka kunci lebar wadah utama agar melar halus mengikuti layar */
+@media (min-width: 768px) {
+  main, .container, .wrapper, body > div:not([class*="modal"]):not([class*="float"]):not([class*="toast"]):not([class*="fab"]) {
+    max-width: 1120px !important;
+    width: 92% !important;
     margin-left: auto !important;
     margin-right: auto !important;
-  }
-}
-
-/* 3. KHUSUS LAPTOP & PC ASLI (Lebar 1200px ke atas): Munculkan penuh ornamen ARCHIVE & EDITION */
-@media (min-width: 1200px) {
-  body {
-    position: relative !important;
-    min-height: 100vh !important;
+    transition: max-width 0.35s ease, width 0.35s ease;
   }
 
-  .desktop-side-left {
-    display: flex !important;
-    flex-direction: column;
-    justify-content: space-between;
-    position: fixed;
-    top: 24px;
-    bottom: 24px;
-    left: 24px;
-    right: calc(50% + 260px);
-    z-index: 1;
-    pointer-events: none;
-    user-select: none;
-    box-sizing: border-box;
-  }
-
-  .desktop-side-right {
-    display: flex !important;
-    flex-direction: column;
-    justify-content: space-between;
-    position: fixed;
-    top: 24px;
-    bottom: 24px;
-    left: calc(50% + 260px);
-    right: 24px;
-    z-index: 1;
-    pointer-events: none;
-    user-select: none;
-    box-sizing: border-box;
-  }
-}
-
-  /* SAYAP KIRI: MENGISI PENUH DARI TEPI LAYAR SAMPAI KARTU TENGAH */
-  .desktop-side-left {
-    display: flex !important;
-    flex-direction: column;
-    justify-content: space-between;
-    position: fixed;
-    top: 24px;
-    bottom: 24px;
-    left: 24px;
-    right: calc(50% + 260px); /* Melebar penuh sampai batas kartu tengah */
-    z-index: 1;
-    pointer-events: none;
-    user-select: none;
-    box-sizing: border-box;
-  }
-
-  /* SAYAP KANAN: MENGISI PENUH DARI KARTU TENGAH SAMPAI TEPI LAYAR */
-  .desktop-side-right {
-    display: flex !important;
-    flex-direction: column;
-    justify-content: space-between;
-    position: fixed;
-    top: 24px;
-    bottom: 24px;
-    left: calc(50% + 260px); /* Melebar penuh dari batas kartu tengah */
-    right: 24px;
-    z-index: 1;
-    pointer-events: none;
-    user-select: none;
-    box-sizing: border-box;
-  }
-
-  /* TIPOGRAFI POSTER BESAR & RESPONSIVE */
-  .side-big-outline {
-    font-family: 'Anton', sans-serif;
-    font-size: clamp(48px, 5.5vw, 92px);
-    line-height: 0.85;
-    letter-spacing: 2px;
-    color: transparent;
-    -webkit-text-stroke: 2px rgba(18, 18, 20, 0.22);
-    text-transform: uppercase;
-    margin: 6px 0;
-  }
-
-  /* KARTU STIKER ARSIP PADAT */
-  .side-card-dense {
-    background: #fffdf9;
-    border: 2px solid #121214;
-    border-radius: 4px;
-    box-shadow: 5px 5px 0 #121214;
-    padding: 12px 14px;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  /* PITA LAKBAN KUNING / HITAM */
-  .side-tape-strip {
-    background: #ffc700;
-    color: #121214;
-    border: 2px solid #121214;
-    box-shadow: 3px 3px 0 #121214;
-    padding: 5px 12px;
-    font-family: 'Anton', sans-serif;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    display: inline-block;
-    width: fit-content;
-  }
-  .side-tape-strip.black {
-    background: #121214;
-    color: #ffc700;
-  }
-
-  /* GARIS STRIP HAZARD / CAUTION INDUSTRIAL */
-  .side-hazard-bar {
-    width: 100%;
-    height: 10px;
-    border: 1.5px solid #121214;
-    background: repeating-linear-gradient(-45deg, #121214 0 8px, #ffc700 8px 16px);
-    margin: 8px 0;
-  }
-
-  /* POSISI TOMBOL MENGAMBANG DIKUNCI RAPIS DI SEBELAH KARTU TENGAH */
+  /* Kembalikan posisi tombol mengambang (Keranjang, Chat, Back to Top) ke pojok kanan bawah layar */
   .back-to-top {
-    right: calc(50% - 240px - 65px) !important;
-    bottom: 160px !important;
+    right: 24px !important;
+    bottom: 156px !important;
   }
   .cart-fab {
-    right: calc(50% - 240px - 65px) !important;
-    bottom: 95px !important;
+    right: 24px !important;
+    bottom: 92px !important;
   }
   .float-chat-container {
-    right: calc(50% - 240px - 65px) !important;
+    right: 24px !important;
     bottom: 24px !important;
   }
 }
@@ -2792,69 +2675,6 @@ html[data-lite] .store-title {
   </script>
 </head>
 <body>
-<!-- ===== SAYAP DESKTOP (ZINE COLLAGE) — kiri ===== -->
-<aside class="zm zm-l" aria-hidden="true">
-  <div class="zm-grey"></div>
-  <div class="zm-tape zm-a1">// ISSUE VOL. 03 — 2026</div>
-  <div class="zm-postage"><i>★</i><small>ID · 2026</small></div>
-  <div class="zm-vtag zm-a2"><span>03 / ISSUE</span></div>
-  <div class="zm-big zm-a3">ARCHIVE</div>
-  <div class="zm-hazard zm-a4"></div>
-  <div class="zm-card zm-a5">
-    <div class="zm-cardh">ARCHIVE SPECIFICATION // 01</div>
-    <div class="zm-lines"><div>• ITEM: PREMIUM GOODS</div><div>• DISPATCH: FAST RESPONSE</div><div>• ORIGIN: INDONESIA // YK</div></div>
-    <div class="zm-ticks">|||| | | | |</div>
-  </div>
-
-  <div class="zm-vbar zm-b1"></div>
-  <div class="zm-vtag zm-b2"><span>03 / ISSUE</span></div>
-  <div class="zm-box zm-b3">★</div>
-  <div class="zm-box zm-bcode zm-b4"><div class="zm-bar"></div><small>350054 163890213</small></div>
-  <p class="zm-text zm-b5">VERIFIED SINCE 2023<br>INDONESIA // YK<br>SPEC: DIGITAL GOODS<br>SYSTEM FAIL-SAFE</p>
-  <div class="zm-box zm-b6">★</div>
-
-  <div class="zm-tape zm-black zm-c1">AUTHENTIC CATALOGUE</div>
-  <div class="zm-news zm-n1"></div>
-  <div class="zm-news zm-n2"></div>
-  <div class="zm-news zm-n3"></div>
-  <div class="zm-stamp zm-red zm-s1">FRAGILE</div>
-  <div class="zm-stamp zm-red zm-s2">FRAGILE</div>
-  <div class="zm-grid zm-g1">F R A . L<br>T Y S I A M<br>U O G R E<br>Y X P . N</div>
-</aside>
-
-<!-- ===== SAYAP DESKTOP (ZINE COLLAGE) — kanan ===== -->
-<aside class="zm zm-r" aria-hidden="true">
-  <div class="zm-tape zm-black zm-d1">OFFICIAL DISPATCH</div>
-  <div class="zm-stamp zm-dark zm-d2">CONFIDENTIAL</div>
-  <div class="zm-stamp zm-green zm-d3">ACCEPTED</div>
-  <div class="zm-big zm-d4">EDITION</div>
-  <div class="zm-hazard zm-d5"></div>
-  <div class="zm-card zm-d6">
-    <div class="zm-cardh zm-blue">SERVICE INSPECTION // 02</div>
-    <div class="zm-lines"><div>• OUTLET STATUS: ACTIVE</div><div>• SHIFT: DAILY SERVICE</div><div>• SER: #2026-RM-SEC02</div></div>
-    <div class="zm-ticks">| || | | |</div>
-  </div>
-  <div class="zm-box zm-d7">★</div>
-
-  <div class="zm-pill zm-e1">ACTIVE // ACTIVE</div>
-  <div class="zm-ghost zm-e2">// DAILY SERVICE</div>
-  <div class="zm-box zm-cart zm-e3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 11.5a2 2 0 0 0 2 1.5h8.2a2 2 0 0 0 2-1.5L21 7H6"/></svg><b></b></div>
-  <div class="zm-stamp zm-dark zm-e4">WARRANTY</div>
-  <svg class="zm-plane zm-e5" viewBox="0 0 64 40"><path d="M62 19c0-2-4-3-8-3H40L26 2h-6l7 14H12L7 10H3l3 9-3 9h4l5-6h15l-7 14h6l14-14h14c4 0 8-1 8-3z" fill="#121214"/></svg>
-  <div class="zm-box zm-bcode zm-e6"><div class="zm-bar"></div><small>0 826000 838265</small></div>
-  <div class="zm-stars zm-e7">★ ★ ★ ★ ★ ★</div>
-  <div class="zm-box zm-bcode zm-e8"><div class="zm-bar"></div><small>0 979096 56</small></div>
-  <div class="zm-vtext zm-e9">// 8.30.X 4 L 0 9 7 5</div>
-  <div class="zm-vbar zm-e10"></div>
-
-  <div class="zm-tape zm-f1">LIMITED GOODS EDITION</div>
-  <div class="zm-big zm-f2">STORE</div>
-  <div class="zm-small zm-f3">ALL SYSTEMS VERIFIED &amp; ENCRYPTED</div>
-  <div class="zm-box zm-tbl zm-f4"><span>ALL SYSTEMS V</span><i></i></div>
-  <div class="zm-bar zm-f5"></div>
-</aside>
-
-
   <!-- CUSTOM TOAST NOTIFICATION -->
   <div id="custom-toast">✅ Berhasil disalin ke clipboard!</div>
 
