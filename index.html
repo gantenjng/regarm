@@ -2757,6 +2757,72 @@ html[data-lite] .store-title {
   ]}
   </script>
 <style id="regarm-responsive-fix">
+  /* =====================================================================
+   REGARM-MART · DAFTAR PAKET, FORM ORDER, TAMPILAN KOSONG (nomor 3 dan 4)
+   TEMPEL di PALING BAWAH blok style berlabel id regarm-responsive-fix
+   (setelah file 4b). Pasangannya: file 8-html-kosong-js.html
+   ===================================================================== */
+
+/* ---------- DAFTAR PAKET ---------- */
+html body .product-item{
+  min-height:56px; padding:10px 12px; gap:10px; position:relative;
+  transition:translate .12s ease, box-shadow .12s ease, background .15s;
+}
+html body .product-item .item-left{ min-width:0; gap:10px; font-weight:700; font-size:14.5px; line-height:1.3; }
+/* harga: lebih tegas, dalam kotak kecil, tidak pernah turun baris */
+html body .product-item .prod-price{
+  flex:none; white-space:nowrap; padding:5px 9px; border-radius:6px;
+  background:var(--rm-ink); color:var(--rm-yellow);
+  font-family:'Anton',sans-serif; font-weight:400; font-size:15px; letter-spacing:.5px;
+}
+@media (hover:hover){ html body .product-item:hover{ translate:-2px -2px; background:#fff7d6; } }
+html body .product-item:active{ translate:3px 3px; box-shadow:1px 1px 0 var(--rm-ink) !important; }
+/* paket habis: jelas tidak bisa dipilih */
+html body .product-item.soldout{ opacity:.55; filter:grayscale(1); }
+html body .product-item.soldout .prod-price{ text-decoration:line-through; background:#6b6b6b; color:#fff; }
+html body .product-item.soldout:hover, html body .product-item.soldout:active{ translate:0 0; box-shadow:inherit !important; }
+html body .product-item .hot-label{ font-size:11px; padding:2px 6px; }
+@media (max-width:380px){
+  html body .product-item .item-left{ font-size:13.5px; }
+  html body .product-item .prod-price{ font-size:14px; padding:4px 7px; }
+}
+
+/* ---------- FORM PEMESANAN ---------- */
+html body #view-form label, html body .form-label{
+  font-size:11.5px; letter-spacing:1.2px; font-weight:800;
+}
+html body #input-item{
+  background:#fff7d6 !important; border-left:6px solid var(--rm-yellow) !important; font-weight:800;
+}
+html body #view-form input:focus, html body #view-form select:focus{
+  outline:none; border-color:var(--rm-ink) !important; box-shadow:4px 4px 0 var(--rm-yellow) !important;
+}
+html body #view-form input, html body #view-form select{ min-height:50px; font-size:15px; }
+html body #view-form button:active{ translate:3px 3px; }
+
+/* ---------- TAMPILAN KOSONG (Favorit, Keranjang, Riwayat, hasil cari) ---------- */
+html body .cart-empty, html body .rm-empty{
+  display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center;
+  margin:14px 4px; padding:28px 20px 24px;
+  background:var(--rm-card); border:2.5px dashed var(--rm-ink); border-radius:12px;
+  color:#4a4743; font-size:14px; line-height:1.55; font-weight:600;
+}
+html body .cart-empty::before, html body .rm-empty .rm-empty-ico{
+  content:"🛒"; display:grid; place-items:center; width:68px; height:68px; font-size:34px;
+  background:var(--rm-yellow); border:3px solid var(--rm-ink); border-radius:14px;
+  box-shadow:4px 4px 0 var(--rm-orange); rotate:-4deg; font-style:normal;
+}
+html body #hist-list .cart-empty::before{ content:"🧾"; }
+html body .rm-empty b{ font-family:'Anton',sans-serif; font-weight:400; font-size:21px; letter-spacing:1px; color:var(--rm-ink); text-transform:uppercase; }
+html body .rm-empty p, html body .cart-empty{ margin-bottom:0; }
+html body .rm-empty-btn{
+  margin-top:6px; padding:12px 20px; cursor:pointer;
+  background:var(--rm-yellow); color:var(--rm-ink); border:2.5px solid var(--rm-ink); border-radius:8px;
+  box-shadow:4px 4px 0 var(--rm-ink); font:800 13.5px/1 'Plus Jakarta Sans',system-ui,sans-serif;
+  transition:translate .12s, box-shadow .12s;
+}
+html body .rm-empty-btn:active{ translate:3px 3px; box-shadow:0 0 0 var(--rm-ink); }
+
   /* TAMBAHAN KECIL: tombol footer tunggal (Kebijakan Privasi) satu kolom di tengah + header kotak hitam tidak patah di HP.
    TEMPEL di paling bawah blok regarm-responsive-fix, setelah file 4. */
 html body .rm-foot-links{ grid-template-columns:minmax(0,1fr) !important; max-width:320px !important; }
@@ -5796,6 +5862,56 @@ function pilihDepartemen(dept) {
   document.querySelectorAll('img').forEach(function (img) {
     if (img.complete && img.naturalWidth) img.classList.add('is-loaded');
   });
+})();
+</script>
+    <!-- =====================================================================
+     TAMPILAN KOSONG: Favorit, Keranjang, hasil cari (pasangan file 7)
+     TEMPEL SEMUA isi file ini di index.html tepat SEBELUM tulisan:
+         </body>
+     (setelah menu bawah dan semua script yang sudah ada)
+     Hanya mengubah tampilan teks kosong, tidak menyentuh data atau harga.
+     ===================================================================== -->
+<script>
+(function () {
+  function bukaKatalog() {
+    try { vibratePhone(); } catch (e) {}
+    try { isModeFavorit = false; } catch (e) {}
+    try { tutupSemua(); } catch (e) {}
+    setTimeout(function () { try { bukaKatalogUtama(); } catch (e) {} }, 60);
+  }
+  function blok(ikon, judul, teks, tombol) {
+    var d = document.createElement('div'); d.className = 'rm-empty';
+    var i = document.createElement('span'); i.className = 'rm-empty-ico'; i.textContent = ikon;
+    var b = document.createElement('b'); b.textContent = judul;
+    var p = document.createElement('p'); p.textContent = teks;
+    d.append(i, b, p);
+    if (tombol) {
+      var t = document.createElement('button'); t.type = 'button'; t.className = 'rm-empty-btn';
+      t.textContent = tombol; t.onclick = bukaKatalog; d.appendChild(t);
+    }
+    return d;
+  }
+  var apps = document.getElementById('box-all-apps');
+  if (apps) {
+    new MutationObserver(function () {
+      if (apps.querySelector('.rm-empty')) return;
+      var k = apps.firstElementChild;
+      if (!k || apps.children.length !== 1 || !/Tidak ada aplikasi ditemukan/.test(k.textContent)) return;
+      var fav = (typeof isModeFavorit !== 'undefined') && isModeFavorit;
+      apps.replaceChildren(fav
+        ? blok('🐺', 'Belum ada favorit', 'Ketuk ikon serigala di daftar paket untuk menyimpan paket andalanmu di sini.', 'Buka Katalog')
+        : blok('🔍', 'Tidak ketemu', 'Coba kata kunci lain atau pilih kategori Semua.', ''));
+    }).observe(apps, { childList: true });
+  }
+  var cart = document.getElementById('cart-list');
+  if (cart) {
+    new MutationObserver(function () {
+      var k = cart.querySelector('.cart-empty');
+      if (!k || k.querySelector('.rm-empty-btn')) return;
+      var t = document.createElement('button'); t.type = 'button'; t.className = 'rm-empty-btn';
+      t.textContent = 'Lihat Katalog'; t.onclick = bukaKatalog; k.appendChild(t);
+    }).observe(cart, { childList: true });
+  }
 })();
 </script>
 </body>
