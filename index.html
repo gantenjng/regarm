@@ -2757,6 +2757,13 @@ html[data-lite] .store-title {
   ]}
   </script>
 <style id="regarm-responsive-fix">
+  /* TAMBAHAN KECIL: tombol footer tunggal (Kebijakan Privasi) satu kolom di tengah + header kotak hitam tidak patah di HP.
+   TEMPEL di paling bawah blok regarm-responsive-fix, setelah file 4. */
+html body .rm-foot-links{ grid-template-columns:minmax(0,1fr) !important; max-width:320px !important; }
+@media (max-width:420px){
+  html body .footer-colophon-top{ font-size:10px !important; letter-spacing:1px !important; gap:6px !important; white-space:nowrap; }
+}
+
   /* =====================================================================
    REGARM-MART · TAMBAHAN TAMPILAN BAGIAN 2 (nomor 4, 5, 6)
    TEMPEL di PALING BAWAH blok style berlabel id regarm-responsive-fix
@@ -3574,40 +3581,35 @@ html body #home-res img:not(.is-loaded){
       ⚠️ <b>Informasi:</b> Website ini merupakan <b>Katalog Pintar</b> untuk mempermudah pelanggan mengecek harga dan detail paket favorit, <b>bukan</b> sistem auto-order otomatis. Seluruh proses pembayaran dan transaksi tetap dilakukan dengan aman melalui WhatsApp Admin.
     </div>
 
+<!-- =====================================================================
+     FOOTER BARU (pengganti file 5 yang lama)
+     CARA: di index.html cari blok footer lama, yang diawali komentar bertulisan
+     FOOTER EDITORIAL COLOPHON dan diakhiri penutup footer.
+     HAPUS seluruh blok itu dari awal komentar sampai penutup footer, lalu TEMPEL
+     semua yang ada di bawah garis ini di tempat yang sama.
+     (Kalau file 5 yang lama sudah kamu tempel, ikut terhapus di langkah ini.)
+     CSS-nya tetap file 4 yang sudah dipasang.
+     ===================================================================== -->
 <!-- FOOTER EDITORIAL COLOPHON -->
 <footer class="copyright reveal">
-<!-- =====================================================================
-     TOMBOL PINTAS FOOTER (nomor 6)
-     TEMPEL tepat SETELAH penutup </div> dari kotak footer, yaitu setelah baris:
-         <span class="footer-barcode-tag">|||| | ||||| || |||| |||</span>
-       </div>
-     dan SEBELUM baris:  <p class="footer-copy">
-     (jadi berada di dalam <footer class="copyright"> di antara kotak hitam dan tulisan ©)
+  <div class="footer-colophon-box">
+    <div class="footer-colophon-top">
+      <span>REGARM ARCHIVE</span>
+      <span>EDISI 2026 // VOL. 03</span>
+    </div>
+    <div class="footer-brand-title">REGARM-MART</div>
+    <p class="footer-sub">Premium Digital Goods &amp; Streaming Accounts · Fast Response &amp; Bergaransi Resmi</p>
+    <span class="footer-barcode-tag">|||| | ||||| || |||| |||</span>
+  </div>
 
-     Hanya memanggil fungsi yang sudah ada: bukaKontak(), bukaFaq(), bukaSnK(), bukaPrivasi().
-     ===================================================================== -->
-<div class="rm-foot-links">
-  <button type="button" class="rm-foot-btn utama" onclick="vibratePhone(); bukaKontak()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4.5 3.5V17.5H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/></svg>
-    Chat Admin
-  </button>
-  <button type="button" class="rm-foot-btn" onclick="vibratePhone(); bukaFaq()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>
-    FAQ
-  </button>
-  <button type="button" class="rm-foot-btn" onclick="vibratePhone(); bukaSnK()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.2 2.8 7.4 7 9.5 4.2-2.1 7-5.3 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>
-    Syarat
-  </button>
-  <button type="button" class="rm-foot-btn" onclick="vibratePhone(); bukaPrivasi()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-    Privasi
-  </button>
-</div>
-  <p class="footer-copy">
-    &copy; 2026 REGARM-MART · BY ZAY · 
-    <a href="#" onclick="bukaPrivasi();return false;" style="color:var(--text-color);text-decoration:underline;font-weight:800;">Kebijakan Privasi</a>
-  </p>
+  <div class="rm-foot-links">
+    <button type="button" class="rm-foot-btn" onclick="vibratePhone(); bukaPrivasi()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      Kebijakan Privasi
+    </button>
+  </div>
+
+  <p class="footer-copy">&copy; 2026 REGARM-MART · BY ZAY</p>
 </footer>
 
   <!-- FORM TESTIMONI -->
