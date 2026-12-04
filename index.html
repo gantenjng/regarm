@@ -5914,5 +5914,62 @@ function pilihDepartemen(dept) {
   }
 })();
 </script>
+    <!-- =====================================================================
+     ANIMASI MUNCUL SAAT SCROLL (nomor 1)
+     TEMPEL SEMUA isi file ini di index.html tepat SEBELUM tulisan:
+         </body>
+     (setelah file 8 dan semua script yang sudah ada). Satu kali tempel, CSS sudah ikut di sini.
+     Mau dimatikan? Hapus seluruh isi file ini dari index.html.
+     Aman: kalau browser tidak mendukung atau pengguna mematikan animasi,
+     semua isi tampil biasa tanpa efek.
+     ===================================================================== -->
+<style>
+@keyframes rmMuncul{ from{ opacity:0; translate:0 26px; } to{ opacity:1; translate:0 0; } }
+html.rm-anim .rm-pre{ opacity:0; }
+html.rm-anim .rm-in{ animation:rmMuncul .55s cubic-bezier(.16,1,.3,1) both; animation-delay:var(--rm-d,0ms); }
+@media (prefers-reduced-motion:reduce){
+  html.rm-anim .rm-pre{ opacity:1; }
+  html.rm-anim .rm-in{ animation:none; }
+}
+</style>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var daftar = document.querySelectorAll(
+    '.hot-strip, .promo-marquee, .menu-group > .menu-card, .menu-group > *, .steps, .step, .testi, .testi-card, .share-web-btn, .disclaimer-box, footer.copyright, .rm-foot-links'
+  );
+  var unik = [], sudah = new Set();
+  daftar.forEach(function (el) { if (!sudah.has(el)) { sudah.add(el); unik.push(el); } });
+  if (!unik.length) return;
+
+  var tinggi = window.innerHeight || 800;
+  var io = new IntersectionObserver(function (items) {
+    items.forEach(function (it) {
+      if (!it.isIntersecting) return;
+      var el = it.target; io.unobserve(el);
+      el.classList.remove('rm-pre'); el.classList.add('rm-in');
+      var selesai = function () { el.classList.remove('rm-in'); el.style.removeProperty('--rm-d'); };
+      el.addEventListener('animationend', selesai, { once: true });
+      setTimeout(selesai, 1400);   // pengaman
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+  document.documentElement.classList.add('rm-anim');
+  unik.forEach(function (el, i) {
+    var r = el.getBoundingClientRect();
+    if (r.top < tinggi * 0.9 && r.bottom > 0) return;   // yang sudah kelihatan saat dibuka: biarkan
+    var urut = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+    el.style.setProperty('--rm-d', (urut % 4) * 70 + 'ms');
+    el.classList.add('rm-pre'); io.observe(el);
+  });
+
+  // pengaman terakhir: apa pun yang masih tersembunyi setelah 6 detik dimunculkan
+  setTimeout(function () {
+    document.querySelectorAll('.rm-pre').forEach(function (el) { el.classList.remove('rm-pre'); });
+  }, 6000);
+})();
+</script>
 </body>
 </html>
