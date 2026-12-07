@@ -298,15 +298,17 @@ textarea {
   overflow: hidden;
 }
 
-/* Gerigi Atas Kasir */
-.visual-receipt::before {
-  content: '';
+/* Garis kuning-hitam di atas nota: dibuat dari gambar SVG (bukan gradasi CSS) supaya ikut tergambar saat download PNG */
+.vr-stripe {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 7px;
-  background: repeating-linear-gradient(-45deg, #121214 0 6px, var(--yellow) 6px 12px);
+  background-color: #ffc700;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='7' viewBox='0 0 14 7'><rect width='14' height='7' fill='%23ffc700'/><polygon points='7,0 14,0 7,7 0,7' fill='%23121214'/></svg>");
+  background-repeat: repeat-x;
+  background-size: 14px 7px;
 }
 
 .vr-header {
@@ -569,6 +571,7 @@ input, select, textarea { min-width: 0; width: 100%; }
 
     <!-- WRAPPER NOTA YANG AKAN DI-DOWNLOAD -->
     <div id="visualCard" class="visual-receipt">
+      <div class="vr-stripe"></div>
       <div class="vr-header">
         <div class="vr-logo">REGARM-MART</div>
         <div class="vr-sub">AUTHENTIC DIGITAL GOODS STORE</div>
@@ -600,9 +603,9 @@ input, select, textarea { min-width: 0; width: 100%; }
 
         <div class="vr-rules">
           <b>ATURAN PAKAI:</b>
-          1. Jangan ubah email/password akun.<br>
-          2. Gunakan dengan bijak dan selalu taati rules yang ada.<br>
-          3. Klaim garansi estimasi 3x24 jam ya.
+          1. Jangan ubah atau otak-atik detail akun.<br>
+          2. Gunakan dengan bijak dan selalu patuhi snk yang ada.<br>
+          3. Klaim garansi estimasi 3x24 jam ya, tidak bisa buru-buru.
         </div>
       </div>
 
@@ -733,8 +736,8 @@ ${creds}
 \`\`\`
 
 📌 *Catatan Garansi:*
-- Garansi berlaku penuh sesuai durasi pesanan dengan SnK.
-- Dilarang mengotak-atik setelan akun.
+- Garansi berlaku penuh sesuai durasi pesanan dengan syarat taat S&K.
+- Dilarang mengotak-atik setelan akun di luar profil milikmu.
 - Ada kendala login? Segera kabari admin ya kak!
 
 Terima kasih sudah order di REGARM-MART! Ditunggu orderan berikutnya ya kak 🙏⚡`;
