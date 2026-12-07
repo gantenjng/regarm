@@ -285,563 +285,6 @@ textarea {
 
 /* MODEL B: STRUK KASIR TERMAL ZINE (AUTHENTIC RECEIPT) */
 .visual-receipt {
-  background: #fffdf9;
-  border: 2px solid #121214;
-  border-radius: 4px;
-  padding: 24px 20px 20px;
-  color: #121214;
-  box-shadow: 6px 6px 0 var(--hard);
-  position: relative;
-  overflow: hidden;
-}
-
-/* Gerigi Atas Kasir */
-.visual-receipt::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 7px;
-  background: repeating-linear-gradient(-45deg, #121214 0 6px, var(--yellow) 6px 12px);
-}
-
-.vr-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  border-bottom: 2px dashed #121214;
-  padding-bottom: 12px;
-  margin-bottom: 14px;
-}
-.vr-logo {
-  font-family: 'Anton', sans-serif;
-  font-size: 26px;
-  letter-spacing: 2px;
-  line-height: 1;
-  color: #121214;
-}
-.vr-sub {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9.5px;
-  color: var(--muted);
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  margin-top: 3px;
-}
-.vr-inv {
-  text-align: right;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  color: var(--orange);
-  font-weight: 800;
-}
-
-.vr-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 12px;
-  margin-bottom: 14px;
-}
-.vr-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-  border-bottom: 1px dashed #e8e2d4;
-  padding-bottom: 5px;
-}
-.vr-row span:first-child {
-  color: var(--muted);
-  font-weight: 700;
-}
-.vr-row span:last-child {
-  font-weight: 800;
-  text-align: right;
-  color: #121214;
-}
-.vr-creds {
-  background: #ffffff;
-  border: 1.5px dashed #121214;
-  border-radius: 4px;
-  padding: 10px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: #121214;
-  line-height: 1.6;
-  word-break: break-all;
-  white-space: pre-wrap;
-}
-
-.vr-footer {
-  text-align: center;
-  border-top: 2px dashed #121214;
-  padding-top: 12px;
-  font-family: 'Anton', sans-serif;
-  font-size: 12px;
-  letter-spacing: 1.5px;
-  color: #121214;
-}
-
-.foot {
-  text-align: center;
-  font-size: 11px;
-  color: var(--muted);
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin-top: 10px;
-}
-
-/* TOAST */
-#toast {
-  position: fixed;
-  left: 50%;
-  bottom: 24px;
-  transform: translate(-50%, 20px);
-  z-index: 60;
-  max-width: 90%;
-  padding: 10px 18px;
-  border-radius: 4px;
-  background: var(--yellow);
-  color: #121214;
-  border: 2px solid #121214;
-  box-shadow: 4px 4px 0 #121214;
-  font-family: 'Anton', sans-serif;
-  font-size: 12px;
-  letter-spacing: 1px;
-  opacity: 0;
-  pointer-events: none;
-  transition: all .25s ease;
-}
-#toast.s {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-</style>
-</head>
-<body>
-
-<div class="wrap">
-  <div class="hd">
-    <div class="ttl"><span>REGARM-MART</span><small>// INVOICE DESK</small></div>
-  </div>
-
-  <nav class="navs" aria-label="Web admin">
-  </nav>
-
-  <!-- FORM INPUT ADMIN -->
-  <div class="card">
-    <div class="section-title">
-      <span>📝 1. Detail Transaksi Pelanggan</span>
-      <span style="font-family:'JetBrains Mono',monospace; font-size:9px; background:var(--yellow); padding:2px 6px; border:1px solid #121214;">MULTI-ITEM</span>
-    </div>
-    
-    <div class="form-grid">
-      <div class="field">
-        <label for="buyerName">Nama Pembeli</label>
-        <input type="text" id="buyerName" placeholder="Contoh: Kak Budi" oninput="generateOutput()">
-      </div>
-      <div class="field">
-        <label for="invId">No. Invoice / Order ID</label>
-        <input type="text" id="invId" placeholder="Auto / Ketik manual" oninput="generateOutput()">
-      </div>
-
-      <!-- DAFTAR ITEM DINAMIS -->
-      <div class="field full">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px">
-          <label>Daftar Layanan / Aplikasi</label>
-          <button class="btn sm pri" type="button" onclick="addItemRow()">➕ Tambah Item</button>
-        </div>
-        <div class="items-container" id="itemsContainer">
-          <!-- Diisi via JS -->
-        </div>
-      </div>
-
-      <div class="field full">
-        <label for="accDetails">Detail Akun / Kredensial Akses</label>
-        <textarea id="accDetails" placeholder="Email: xxx@gmail.com&#10;Password: xxx&#10;Profile / PIN: User 1 / 1234" oninput="generateOutput()"></textarea>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODEL A: WHATSAPP TEXT -->
-  <div class="card">
-    <div class="section-title">💬 Model A: Struk Teks Chat WhatsApp</div>
-    <p class="hint">Format siap kirim via WhatsApp ke pembeli.</p>
-    <div class="preview-box" id="textOutput">Lengkapi formulir di atas terlebih dahulu...</div>
-    <div style="margin-top:12px; display:flex; justify-content:flex-end">
-      <button class="btn pri" type="button" onclick="copyTextOutput()">📋 Salin Teks Struk</button>
-    </div>
-  </div>
-
-  <!-- MODEL B: NOTA FISIK DIGITAL (GAMBAR) -->
-  <div class="card">
-    <div class="section-title">🖼️ Model B: Nota Struk Kasir Termal (PNG)</div>
-    <p class="hint">Format struk thermal autentik khas edisi cetak REGARM-MART.</p>
-
-    <!-- WRAPPER NOTA YANG AKAN DI-DOWNLOAD -->
-    <div id="visualCard" class="visual-receipt">
-      <div class="vr-header">
-        <div>
-          <div class="vr-logo">REGARM-MART</div>
-          <div class="vr-sub">AUTHENTIC DIGITAL GOODS STORE</div>
-        </div>
-        <div class="vr-inv">
-          <div id="vInvNo">#INV-20261028</div>
-          <div id="vDate" style="color:var(--text); font-weight:700">28 Okt 2026</div>
-        </div>
-      </div>
-
-      <div class="vr-body">
-        <div class="vr-row"><span>Pembeli:</span> <span id="vBuyer">-</span></div>
-        <div class="vr-row"><span>Item Pesanan:</span> <span id="vProdList">-</span></div>
-        <div class="vr-row" style="border-top:1.5px dashed #121214; padding-top:6px; margin-top:4px;">
-          <span style="font-family:'Anton',sans-serif; letter-spacing:1px; color:#121214; font-size:13px;">TOTAL HARGA:</span> 
-          <span id="vPrice" style="color:var(--orange); font-family:'Anton',sans-serif; font-size:16px;">-</span>
-        </div>
-        
-        <div style="margin-top:8px">
-          <div style="font-family:'Anton',sans-serif; font-size:10.5px; letter-spacing:1px; margin-bottom:5px; color:#121214;">DETAIL AKSES / KREDENSIAL:</div>
-          <div class="vr-creds" id="vCreds">-</div>
-        </div>
-      </div>
-
-      <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:3px; color:#121214; text-align:center; margin:10px 0 6px;">
-        |||| | ||||| || |||| ||| 2026
-      </div>
-      <div class="vr-footer">✦ TERIMA KASIH TELAH ORDER DI REGARM-MART ✦</div>
-    </div>
-
-    <div style="margin-top:14px; display:flex; justify-content:flex-end">
-      <button class="btn pri" id="btnDl" type="button" onclick="downloadReceiptImage()">📥 Download Nota Struk (PNG)</button>
-    </div>
-  </div>
-
-  <div class="foot">REGARM-MART &bull; DISPATCH DESK &bull; ISSUE 2026</div>
-</div>
-
-<div id="toast"></div>
-
-<script>
-const $ = id => document.getElementById(id);
-let tt;
-const toast = m => {
-  const e = $('toast');
-  e.textContent = m;
-  e.classList.add('s');
-  clearTimeout(tt);
-  tt = setTimeout(() => e.classList.remove('s'), 2200);
-};
-
-/* ===== GENERASI NOMOR INVOICE & TANGGAL ===== */
-const today = new Date();
-const dateCode = today.getFullYear().toString() + String(today.getMonth() + 1).padStart(2, '0') + String(today.getDate()).padStart(2, '0');
-$('invId').value = '#INV-' + dateCode + '-01';
-$('vInvNo').innerText = '#INV-' + dateCode + '-01';
-$('vDate').innerText = today.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
-
-/* ===== BARIS ITEM PESANAN ===== */
-function addItemRow(name = '', price = '') {
-  const container = $('itemsContainer');
-  const row = document.createElement('div');
-  row.className = 'item-row';
-  row.innerHTML = `
-    <input type="text" class="item-name" placeholder="Nama Produk (Cth: Netflix 1 Bulan)" value="${name}" oninput="generateOutput()">
-    <input type="text" class="item-price" placeholder="Harga (Cth: 35.000)" value="${price}" oninput="generateOutput()">
-    <button class="btn danger sm" type="button" onclick="removeItemRow(this)" title="Hapus">✕</button>
-  `;
-  container.appendChild(row);
-  generateOutput();
-}
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#f0ebe1">
-<title>Admin Invoice Generator | REGARM-MART</title>
-<link rel="icon" href="../ava.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
-<style>
-:root {
-  --bg: #f0ebe1;
-  --text: #121214;
-  --muted: #6c6962;
-  --card: #fffdf9;
-  --line: #121214;
-  --inp: #ffffff;
-  --yellow: #ffc700;
-  --orange: #ff5722;
-  --blue: #2563eb;
-  --hard: #121214;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-
-body {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  background-color: var(--bg);
-  color: var(--text);
-  padding: 24px 16px 80px;
-  min-height: 100vh;
-  position: relative;
-  overflow-x: hidden;
-  background-image: 
-    radial-gradient(rgba(18, 18, 20, 0.08) 1.2px, transparent 1.2px),
-    linear-gradient(to right, rgba(18, 18, 20, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(18, 18, 20, 0.035) 1px, transparent 1px);
-  background-size: 16px 16px, 80px 80px, 80px 80px;
-}
-
-button, input, select, textarea {
-  font-family: inherit;
-  color: inherit;
-}
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.wrap {
-  position: relative;
-  z-index: 2;
-  max-width: 680px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-}
-
-/* HEADER EDITORIAL */
-.hd {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.ttl {
-  font-family: 'Anton', sans-serif;
-  font-size: clamp(28px, 7vw, 42px);
-  line-height: 0.95;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--text);
-}
-.ttl span {
-  text-shadow: 3px 3px 0 var(--yellow);
-}
-.ttl small {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  background: var(--line);
-  color: #fff;
-  padding: 3px 8px;
-  margin-left: 8px;
-  vertical-align: middle;
-  letter-spacing: 1.5px;
-}
-
-/* NAVIGASI ADMIN */
-.navs {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-  scrollbar-width: none;
-}
-.navs::-webkit-scrollbar { display: none; }
-.navs a {
-  flex: none;
-  padding: 8px 14px;
-  border: 2px solid var(--line);
-  border-radius: 4px;
-  background: #ffffff;
-  font-family: 'Anton', sans-serif;
-  font-size: 12px;
-  letter-spacing: 1px;
-  box-shadow: 2px 2px 0 var(--hard);
-  transition: transform .15s, box-shadow .15s;
-}
-.navs a:hover {
-  background: var(--yellow);
-  transform: translate(-1px, -1px);
-}
-.navs a.on {
-  background: var(--yellow);
-  box-shadow: 3px 3px 0 var(--orange);
-}
-
-/* KARTU FORMULIR */
-.card {
-  background: var(--card);
-  border: 2px solid var(--line);
-  border-radius: 4px;
-  padding: 18px 16px;
-  box-shadow: 5px 5px 0 var(--hard);
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.section-title {
-  font-family: 'Anton', sans-serif;
-  font-size: 15px;
-  letter-spacing: 1px;
-  color: var(--text);
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 2px dashed var(--line);
-  padding-bottom: 8px;
-  text-transform: uppercase;
-}
-
-.hint {
-  font-size: 11.5px;
-  color: var(--muted);
-  font-weight: 600;
-  line-height: 1.5;
-  margin-bottom: 12px;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-@media(min-width: 520px) {
-  .form-grid { grid-template-columns: 1fr 1fr; }
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.field.full { grid-column: 1 / -1; }
-
-label {
-  font-family: 'Anton', sans-serif;
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: var(--text);
-  text-transform: uppercase;
-}
-
-input, textarea {
-  background: var(--inp);
-  border: 2px solid var(--line);
-  border-radius: 4px;
-  padding: 11px 12px;
-  font-size: 13.5px;
-  font-weight: 600;
-  outline: none;
-  box-shadow: 3px 3px 0 var(--hard);
-  box-sizing: border-box;
-}
-input:focus, textarea:focus {
-  border-color: var(--line);
-  box-shadow: 4px 4px 0 var(--orange);
-}
-textarea {
-  resize: vertical;
-  min-height: 80px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-}
-
-/* ROW ITEM DINAMIS */
-.items-container {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  grid-column: 1 / -1;
-}
-.item-row {
-  display: grid;
-  grid-template-columns: 1fr 130px 40px;
-  gap: 8px;
-  align-items: center;
-}
-@media(max-width: 480px) {
-  .item-row { grid-template-columns: 1fr 100px 36px; }
-}
-
-/* TOMBOL EDITORIAL */
-.btn {
-  background: #ffffff;
-  border: 2px solid var(--line);
-  border-radius: 4px;
-  padding: 10px 14px;
-  font-family: 'Anton', sans-serif;
-  font-size: 12.5px;
-  letter-spacing: 1px;
-  cursor: pointer;
-  box-shadow: 3px 3px 0 var(--hard);
-  transition: transform .15s, box-shadow .15s;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  text-transform: uppercase;
-}
-.btn:hover {
-  background: var(--yellow);
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 var(--orange);
-}
-.btn:active {
-  transform: translate(1px, 1px);
-  box-shadow: 0 0 0 var(--hard);
-}
-.btn.pri {
-  background: var(--yellow);
-  color: var(--text);
-  box-shadow: 4px 4px 0 var(--orange);
-}
-.btn.sm {
-  padding: 6px 10px;
-  font-size: 11px;
-}
-.btn.danger {
-  background: #ffebee;
-  border-color: var(--line);
-  color: #e11d2e;
-}
-
-/* KOTAK PREVIEW MODEL A (TEKS WA) */
-.preview-box {
-  background: #ffffff;
-  border: 2px solid var(--line);
-  border-radius: 4px;
-  padding: 12px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11.5px;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  color: var(--text);
-  max-height: 220px;
-  overflow-y: auto;
-  box-shadow: 3px 3px 0 var(--hard);
-}
-
-/* MODEL B: STRUK KASIR TERMAL ZINE (AUTHENTIC RECEIPT) */
-.visual-receipt {
   width: 100%;
   max-width: 400px;
   margin: 0 auto;
@@ -1157,9 +600,9 @@ input, select, textarea { min-width: 0; width: 100%; }
 
         <div class="vr-rules">
           <b>ATURAN PAKAI:</b>
-          1. Jangan ubah detail akun.<br>
-          2. Garansi berlaku jika mematuhi SnK yang ada.<br>
-          3. Claim garansi max 3x24 jam.
+          1. Jangan ubah email/password akun.<br>
+          2. Gunakan dengan bijak dan selalu taati rules yang ada.<br>
+          3. Klaim garansi estimasi 3x24 jam ya.
         </div>
       </div>
 
@@ -1265,4 +708,93 @@ function generateOutput() {
   if (dur > 0 && sv) {
     const start = new Date(sv + 'T00:00:00');
     const end = new Date(start); end.setDate(end.getDate() + dur);
-    activeText = fmtTgl(start) + ' - ' + fmtT
+    activeText = fmtTgl(start) + ' - ' + fmtTgl(end);
+    activeLong = activeText + ' (' + dur + ' hari)';
+    warrText = 'Sampai ' + fmtTgl(end);
+  }
+  const jam = $('vDate').innerText;
+
+  // Teks WhatsApp
+  const itemsTextWA = itemsList.map(i => `• ${i.name} (${i.price})`).join('\n');
+  const textFormat = `🐺 *REGARM-MART INVOICE* 🐺
+📜 *No:* ${inv}
+🕒 *Waktu:* ${jam}
+👤 *To:* ${buyer}
+📦 *Items:*
+${itemsTextWA}
+💰 *Total:* ${formattedTotal}
+💳 *Bayar:* ${pay} (LUNAS)${activeText ? `
+📅 *Masa Aktif:* ${activeLong}
+🛡️ *Garansi:* ${warrText}` : ''}
+
+🔐 *DETAIL AKUN / AKSES:*
+\`\`\`
+${creds}
+\`\`\`
+
+📌 *Catatan Garansi:*
+- Garansi berlaku penuh sesuai durasi pesanan dengan SnK.
+- Dilarang mengotak-atik setelan akun.
+- Ada kendala login? Segera kabari admin ya kak!
+
+Terima kasih sudah order di REGARM-MART! Ditunggu orderan berikutnya ya kak 🙏⚡`;
+  $('textOutput').innerText = textFormat;
+
+  // Kartu visual
+  $('vBuyer').innerText = buyer;
+  $('vInvNo').innerText = inv;
+  $('vCreds').innerText = creds;
+  $('vPrice').innerText = formattedTotal;
+  $('vPay').innerText = pay;
+  $('vWa').innerText = wa;
+  $('vWaRow').style.display = wa ? 'flex' : 'none';
+  $('vActive').innerText = activeText;
+  $('vActiveRow').style.display = activeText ? 'flex' : 'none';
+  $('vWarr').innerText = warrText;
+  $('vWarrRow').style.display = warrText ? 'flex' : 'none';
+  $('vProdList').innerHTML = itemsList.map(i => `<div class="vr-item"><span>${esc(i.name)}</span><span>${esc(i.price)}</span></div>`).join('');
+}
+
+function copyTextOutput() {
+  const text = $('textOutput').innerText;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => toast('✅ Teks struk berhasil disalin!'));
+  } else {
+    toast('Gagal menyalin otomatis');
+  }
+}
+
+async function downloadReceiptImage() {
+  const btn = $('btnDl'), label = '📥 Download Nota Struk (PNG)';
+  if (typeof html2canvas === 'undefined') {
+    toast('Pustaka gambar belum selesai termuat.');
+    return;
+  }
+  btn.innerText = '⏳ Memproses Gambar...';
+  try {
+    // pastikan font sudah termuat supaya huruf di gambar tajam & tidak berubah
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const card = $('visualCard');
+    // target lebar hasil minimal ~1600px (HD), dibatasi supaya aman di HP
+    const scale = Math.min(6, Math.max(3, 1600 / card.offsetWidth));
+    const canvas = await html2canvas(card, {
+      scale: scale,
+      backgroundColor: '#fffdf9',
+      useCORS: true,
+      logging: false,
+      scrollX: 0,
+      scrollY: -window.scrollY
+    });
+    const link = document.createElement('a');
+    link.download = 'Nota-REGARM-MART-' + ($('invId').value.replace('#', '') || 'Order') + '.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    toast('✅ Nota HD tersimpan');
+  } catch (e) {
+    toast('Gagal mengunduh gambar nota.');
+  }
+  btn.innerText = label;
+}
+</script>
+</body>
+</html>
