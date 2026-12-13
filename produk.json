@@ -364,5 +364,47 @@
       "Private 14 Hari - Rp15.000",
       "Private 1 Bulan - Rp25.000"
     ]
-  }
-}
+  },
+  "Sosmed Needs": {
+        "IG Followers Indo (No Refill)": ["100 Followers - Rp15.000", "200 Followers - Rp25.000", "300 Followers - Rp30.000", "400 Followers - Rp35.000", "500 Followers - Rp45.000", "600 Followers - Rp40.000", "700 Followers - Rp55.000", "800 Followers - Rp60.000", "900 Followers - Rp70.000", "1000 Followers - Rp75.000"],
+        "IG Followers Indo (Garansi 25 Hari)": ["100 Followers - Rp20.000", "200 Followers - Rp28.000", "300 Followers - Rp35.000", "400 Followers - Rp45.000", "500 Followers - Rp53.000", "600 Followers - Rp63.000", "700 Followers - Rp73.000", "800 Followers - Rp83.000", "900 Followers - Rp95.000", "1000 Followers - Rp100.000"],
+        "IG Followers Mix (Bule Campur Indo, No Refill)": ["100 Followers - Rp12.000", "200 Followers - Rp17.000", "300 Followers - Rp24.000", "400 Followers - Rp29.000", "500 Followers - Rp36.000", "600 Followers - Rp46.000", "700 Followers - Rp48.000", "800 Followers - Rp55.000", "900 Followers - Rp60.000", "1000 Followers - Rp65.000"],
+        "IG Followers Bule (Garansi 20 Hari)": ["100 Followers - Rp8.000", "200 Followers - Rp15.000", "300 Followers - Rp25.000", "400 Followers - Rp35.000", "500 Followers - Rp45.000", "1000 Followers - Rp60.000"],
+        "IG Like Indonesia": ["100 Like - Rp7.000", "200 Like - Rp10.000", "300 Like - Rp12.000", "400 Like - Rp15.000", "500 Like - Rp20.000", "1000 Like - Rp25.000"],
+        "IG Like Non Indo": ["100 Like - Rp5.000", "200 Like - Rp8.000", "300 Like - Rp11.000", "400 Like - Rp13.000", "500 Like - Rp15.000", "1000 Like - Rp20.000"],
+        "IG View Story / Reels / Video / IGTV": ["100v - 1000v - Rp5.000", "1.100v - 5.000v - Rp10.000", "5.100v - 15.000v - Rp20.000", "15.100v - 25.000v - Rp30.000", "25.100v - 35.000v - Rp40.000", "35.100v - 55.000v - Rp50.000", "55.100v - 100.000v - Rp65.000"],
+        "TikTok Followers Bule (Refill 20 Hari)": ["100 Followers - Rp12.000", "200 Followers - Rp18.000", "300 Followers - Rp25.000", "400 Followers - Rp30.000", "500 Followers - Rp35.000", "600 Followers - Rp40.000", "700 Followers - Rp45.000", "800 Followers - Rp50.000", "900 Followers - Rp55.000", "1000 Followers - Rp60.000"],
+        "TikTok Followers Indo (Refill 20 Hari)": ["100 Followers - Rp25.000", "200 Followers - Rp35.000", "300 Followers - Rp50.000", "400 Followers - Rp60.000", "500 Followers - Rp70.000", "1.000 Followers - Rp125.000"],
+        "TikTok Like Bule": ["100 Like - Rp2.000", "200 Like - Rp4.000", "300 Like - Rp6.000", "400 Like - Rp8.000", "500 Like - Rp10.000", "1000 Like - Rp12.000", "2000 Like - Rp14.000", "3000 Like - Rp16.000", "4000 Like - Rp18.000", "5000 Like - Rp20.000", "6000 Like - Rp22.000", "7000 Like - Rp25.000", "8000 Like - Rp28.000", "9000 Like - Rp32.000", "10.000 Like - Rp35.000", "15.000 Like - Rp37.000", "20.000 Like - Rp40.000"],
+        "TikTok Like Mix (Refill 20 Hari)": ["100 Like - Rp5.000", "200 Like - Rp7.000", "300 Like - Rp10.000", "400 Like - Rp12.000", "500 Like - Rp15.000", "1000 Like - Rp20.000", "1500 Like - Rp23.000", "2000 Like - Rp26.000"],
+        "TikTok Like Story": ["100 Like - Rp5.000", "200 Like - Rp7.000", "300 Like - Rp9.000", "400 Like - Rp11.000", "500 Like - Rp13.000", "1000 Like - Rp15.000"],
+        "TikTok Views Bule": ["100 Views - Rp1.000", "200 Views - Rp1.500", "300 Views - Rp2.000", "400 Views - Rp2.500", "500 Views - Rp3.000", "1000 Views - Rp3.500", "2000 Views - Rp4.000", "3000 Views - Rp4.500", "4000 Views - Rp5.000", "5000 Views - Rp6.000", "6000 Views - Rp7.000", "7000 Views - Rp8.000", "8000 Views - Rp10.000", "9000 Views - Rp12.000", "10000 Views - Rp15.000"],
+        "TikTok Views Mix Indo & Bule": ["1000 Views - Rp5.000", "2000 Views - Rp7.000", "3000 Views - Rp9.000", "4000 Views - Rp12.000", "5000 Views - Rp14.000", "6000 Views - Rp16.000", "7000 Views - Rp18.000", "8000 Views - Rp20.000", "9000 Views - Rp23.000", "10000 Views - Rp25.000"],
+        "TikTok Save": ["100 Save - Rp4.000", "200 Save - Rp6.000", "300 Save - Rp8.000", "400 Save - Rp10.000", "500 Save - Rp12.000", "1000 Save - Rp14.000"],
+        "TikTok Share": ["100 Share - Rp5.000", "200 Share - Rp7.000", "300 Share - Rp9.000", "400 Share - Rp11.000", "500 Share - Rp13.000", "1000 Share - Rp15.000"],
+        "TikTok Live Streaming": ["15 Menit - Rp23.000", "30 Menit - Rp33.000", "60 Menit - Rp53.000"],
+        "YouTube Likes (R20)": ["100 Likes - Rp8.000", "200 Likes - Rp14.000", "300 Likes - Rp16.000", "400 Likes - Rp18.000", "500 Likes - Rp20.000", "1000 Likes - Rp30.000"],
+        "YouTube Likes Indo (R20)": ["100 Likes - Rp9.000", "200 Likes - Rp14.000", "300 Likes - Rp18.000", "400 Likes - Rp22.000", "500 Likes - Rp27.000", "1000 Likes - Rp35.000"],
+        "YouTube Subscriber Non Indo (R20)": ["100 Subscriber - Rp15.000", "200 Subscriber - Rp25.000", "300 Subscriber - Rp32.000", "400 Subscriber - Rp40.000", "500 Subscriber - Rp52.000", "1000 Subscriber - Rp90.000"],
+        "YouTube Subscriber Indo (R20)": ["100 Subscriber - Rp25.000", "200 Subscriber - Rp40.000", "300 Subscriber - Rp57.000", "400 Subscriber - Rp72.000", "500 Subscriber - Rp92.000", "1000 Subscriber - Rp170.000"],
+        "YouTube Views (R20)": ["100 Views - Rp8.000", "200 Views - Rp10.000", "300 Views - Rp13.000", "400 Views - Rp17.000", "500 Views - Rp23.000", "600 Views - Rp25.000", "700 Views - Rp28.000", "800 Views - Rp31.000", "900 Views - Rp35.000", "1000 Views - Rp40.000"],
+        "Twitter Followers (R20)": ["100 Followers - Rp10.000", "200 Followers - Rp15.000", "300 Followers - Rp20.000", "400 Followers - Rp25.000", "500 Followers - Rp30.000", "1000 Followers - Rp35.000"],
+        "Twitter Retweet": ["100 Retweet - Rp7.000", "200 Retweet - Rp10.000", "300 Retweet - Rp13.000", "400 Retweet - Rp16.000", "500 Retweet - Rp20.000", "1000 Retweet - Rp30.000"],
+        "Twitter Likes": ["100 Likes - Rp8.000", "200 Likes - Rp13.000", "300 Likes - Rp15.000", "400 Likes - Rp18.000", "500 Likes - Rp20.000", "1000 Likes - Rp25.000"],
+        "Telegram Member Channel (Akun Luar, R20, Non Drop)": ["100 Member - Rp9.000", "200 Member - Rp15.000", "300 Member - Rp19.000", "400 Member - Rp22.000", "500 Member - Rp25.000", "1000 Member - Rp42.000"],
+        "Telegram Views Postingan": ["100 Views - Rp5.000", "200 Views - Rp8.000", "300 Views - Rp10.000", "400 Views - Rp12.000", "500 Views - Rp14.000", "1000 Views - Rp22.000"],
+        "Telegram Views Story": ["100 Views - Rp7.000", "200 Views - Rp9.000", "300 Views - Rp12.000", "400 Views - Rp15.000", "500 Views - Rp18.000", "1000 Views - Rp23.000"],
+        "Facebook Followers Fanpage (R20)": ["100 Followers - Rp8.000", "200 Followers - Rp12.000", "300 Followers - Rp15.000", "400 Followers - Rp18.000", "500 Followers - Rp20.000", "1000 Followers - Rp30.000"],
+        "Facebook Followers Profil (R20)": ["100 Followers - Rp9.000", "200 Followers - Rp13.000", "300 Followers - Rp18.000", "400 Followers - Rp20.000", "500 Followers - Rp25.000", "1000 Followers - Rp37.000"],
+        "Facebook Likes Page (R20)": ["100 Likes - Rp8.000", "200 Likes - Rp12.000", "300 Likes - Rp16.000", "400 Likes - Rp20.000", "500 Likes - Rp24.000", "1000 Likes - Rp38.000"],
+        "Facebook Likes Postingan (R20)": ["100 Likes - Rp7.000", "200 Likes - Rp10.000", "300 Likes - Rp13.000", "400 Likes - Rp16.000", "500 Likes - Rp20.000", "1000 Likes - Rp30.000"],
+        "Facebook Jam Tayang": ["100 Jam - Rp14.000", "200 Jam - Rp20.000", "300 Jam - Rp26.000", "400 Jam - Rp28.000", "500 Jam - Rp34.000", "1000 Jam - Rp43.000"],
+        "Facebook Live Streaming": ["15 Menit - Rp35.000", "30 Menit - Rp55.000", "60 Menit - Rp96.000"],
+        "Shopee Followers Indo": ["100 Followers - Rp8.000", "200 Followers - Rp12.000", "300 Followers - Rp15.000", "400 Followers - Rp18.000", "500 Followers - Rp20.000", "1000 Followers - Rp25.000"],
+        "Shopee View Indo": ["100 Views - Rp8.000", "200 Views - Rp10.000", "300 Views - Rp12.000", "400 Views - Rp15.000", "500 Views - Rp20.000", "1000 Views - Rp25.000"],
+        "Spotify Followers (Folls Luar, Garansi 20 Hari)": ["100 Followers - Rp9.000", "200 Followers - Rp12.000", "300 Followers - Rp14.000", "400 Followers - Rp16.000", "500 Followers - Rp18.000", "1000 Followers - Rp23.000"]
+      },
+      "Nokos & OTP": {
+        "Nokos Non Garansi": ["Gojek/Gopay - Rp3.000", "Gojek + Pin - Rp4.000", "Gojek + Pin + Gopay - Rp4.500", "Shopee - Rp3.000", "Shopeepay - Rp3.000", "Shopee + Spay - Rp4.000", "Dana - Rp3.000", "WhatsApp - Rp10.000", "X (Twitter) (No luar) - Rp5.000", "Gmail - Rp3.500", "Instagram - Rp2.500", "Twitch - Rp2.000", "Blibli - Rp2.000", "TikTok - Rp2.000", "Netflix - Rp3.000", "Lazada - Rp3.000", "Tomoro Coffee - Rp3.000", "Kopi Kenangan - Rp3.000"]
+      }
+};
