@@ -4745,7 +4745,7 @@ function pilihDepartemen(dept) {
       let matchedApps = [];
 
       for (const [katName, apps] of Object.entries(DATABASE)) {
-        if (!isModeFavorit && activeFilterKat !== "Semua" && activeFilterKat !== katName) continue;
+        if (!isModeFavorit && activeFilterKat === "Semua" && (katName === "Sosmed Needs" || katName === "Nokos & OTP")) continue;
         for (const [appName, pakets] of Object.entries(apps)) {
           
           if (isModeFavorit) {
