@@ -4669,7 +4669,14 @@ html body #home-res img:not(.is-loaded){
   }
 }
     function tutupSemua() { document.getElementById("drawer-modal").style.display = "none"; }
-    function tutupLuar(e) { if (e.target.id === "drawer-modal") tutupSemua(); }
+        function tutupLuar(e) { if (e.target.id === "drawer-modal") tutupSemua(); }
+
+    // Tombol kembali dari daftar aplikasi -> balik ke menu pilih layanan
+    function kembaliDariKatalog() {
+      vibratePhone();
+      if (isModeFavorit) { isModeFavorit = false; tutupSemua(); return; }
+      gantiView("view-katalog-hub");
+    }
     
     function bukaKontak() { vibratePhone(); document.getElementById("drawer-modal").style.display = "flex"; gantiView("view-contact"); }
     function bukaAbout() { vibratePhone(); document.getElementById("drawer-modal").style.display = "flex"; gantiView("view-about"); }
@@ -5097,7 +5104,7 @@ function pilihDepartemen(dept) {
   (function () {
     window.POPULER = ["Netflix","YouTube","Spotify","Canva","Capcut","ChatGPT","Claude AI","Disney","Gemini","Zoom","Viu","Vidio Platinum"];
     const allApps = () => { const r = []; for (const k in DATABASE) for (const a in DATABASE[k]) r.push(a); return r; };
-    const bukaApp = n => { vibratePhone(); bukaKatalogUtama(); pilihPaket(n); };
+    const bukaApp = n => { vibratePhone(); document.getElementById("drawer-modal").style.display = "flex"; pilihDepartemen("apprem"); pilihPaket(n); };
     const logo = (img, n) => { img.loading = "lazy"; img.decoding = "async"; img.src = getLogoUrl(n); img.onerror = () => { img.onerror = null; img.src = "https://api.dicebear.com/7.x/identicon/svg?seed=" + encodeURIComponent(n); }; };
 
     function refresh() {
