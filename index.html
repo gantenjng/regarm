@@ -3818,9 +3818,12 @@ html body #home-res img:not(.is-loaded){
 
         <!-- WADAH PILLS BERTINGKAT (TAMBAHKAN INI) -->
         <div class="tier-pills" id="tier-filter-pills"></div>
-        <div class="filter-tools" style="margin-bottom: 12px;">
+            <div class="filter-tools" style="margin-bottom: 12px;">
           <button class="chip chip-accent" onclick="bukaInfoAplikasi()">
             ℹ️ Info Aplikasi
+          </button>
+          <button class="chip chip-accent" onclick="bagikanDaftarHarga()">
+            📋 Bagikan Harga
           </button>
           <select class="sort-select" id="sort-select-paket" onchange="renderDaftarPaket()">
             <option value="default">Urutkan Paket</option>
@@ -4569,6 +4572,25 @@ html body #home-res img:not(.is-loaded){
       document.getElementById("title-app-info").innerText = "INFO " + pApp.toUpperCase();
       document.getElementById("desc-app-info").innerText = APP_INFO[pApp] || APP_INFO["DEFAULT"];
       gantiView("view-app-info");
+    }
+        function bagikanDaftarHarga() {
+      vibratePhone();
+      if (!pApp || !currentAppPakets || !currentAppPakets.length) {
+        showToast("⚠️ Daftar harga belum siap.");
+        return;
+      }
+      const bersih = s => String(s).replace(/\[(HOT|PROMO|BARU|HABIS)\]/gi, "").replace(/\s+/g, " ").trim();
+      const baris = currentAppPakets.map(p => {
+        const parts = p.split(" - ");
+        const nama = bersih(parts[0]);
+        const harga = parts.length > 1 ? parts.slice(1).join(" - ").trim() : "";
+        return harga ? "• " + nama + " — " + harga : "• " + nama;
+      });
+      const teks = "*" + pApp.toUpperCase() + " — REGARM-MART*\n" + baris.join("\n") +
+        "\n\nOrder & info: wa.me/" + NO_WA;
+      navigator.clipboard.writeText(teks)
+        .then(() => showToast("✅ Daftar harga " + pApp + " disalin!"))
+        .catch(() => showToast("⚠️ Gagal menyalin, coba lagi."));
     }
 
     function salinFormatGaransi() {
