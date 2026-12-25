@@ -4752,7 +4752,13 @@ function pilihDepartemen(dept) {
       let matchedApps = [];
 
       for (const [katName, apps] of Object.entries(DATABASE)) {
-        if (!isModeFavorit && activeFilterKat === "Semua" && (katName === "Sosmed Needs" || katName === "Nokos & OTP")) continue;
+                if (!isModeFavorit) {
+          if (activeFilterKat === "Semua") {
+            if (katName === "Sosmed Needs" || katName === "Nokos & OTP") continue;
+          } else if (katName !== activeFilterKat) {
+            continue;
+          }
+        }
         for (const [appName, pakets] of Object.entries(apps)) {
           
           if (isModeFavorit) {
