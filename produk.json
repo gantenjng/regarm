@@ -101,7 +101,7 @@
       "Sharing Standar 1 Tahun - Rp30.000",
       "Sharing Plus 1 Bulan - Rp20.000",
       "Private 1 Bulan Standar - Rp30.000",
-      "Private 1 Bulan Plus - Rp35.000"
+      "Private 1 Bulan Plus - Rp40.000"
     ],
     "Vidio Platinum": [
       "Private Mobile 1 Hari - Rp10.000",
@@ -242,7 +242,7 @@
       "Sharing 5u Plus 3 Hari - Rp20.000",
       "Sharing 5u Plus 7 Hari - Rp35.000",
       "Sharing 5u Plus 1 Bulan - Rp65.000",
-      "Bisnis/Team via invite 1 bulan - Rp80.000"
+      "Private Plus 1 bulan - Rp245.000"
     ],
     "Claude AI": [
       "3U 1 Hari - Rp35.000",
@@ -419,6 +419,6 @@
         "Spotify Followers (Folls Luar, Garansi 20 Hari)": ["100 Followers - Rp9.000", "200 Followers - Rp12.000", "300 Followers - Rp14.000", "400 Followers - Rp16.000", "500 Followers - Rp18.000", "1000 Followers - Rp23.000"]
       },
       "Nokos & OTP": {
-        "Nokos Non Garansi": ["Gojek/Gopay - Rp3.000", "Gojek + Pin - Rp4.000", "Gojek + Pin + Gopay - Rp4.500", "Shopee - Rp3.000", "Shopeepay - Rp3.000", "Shopee + Spay - Rp4.000", "Dana - Rp3.000", "WhatsApp - Rp10.000", "X (Twitter) (No luar) - Rp5.000", "Gmail - Rp3.500", "Instagram - Rp2.500", "Twitch - Rp2.000", "Blibli - Rp2.000", "TikTok - Rp2.000", "Netflix - Rp3.000", "Lazada - Rp3.000", "Tomoro Coffee - Rp3.000", "Kopi Kenangan - Rp3.000"]
+        "Nokos Non Garansi": ["Gojek/Gopay - Rp5.000", "Gojek + Pin - Rp7.000", "Gojek + Pin + Gopay - Rp9.000", "Shopee - Rp5.000", "Shopeepay - Rp7.000", "Shopee + Spay - Rp9.000", "Dana - Rp5.000", "WhatsApp - Rp12.000", "X (Twitter) (No luar) - Rp8.000", "Gmail - Rp10.000", "Instagram - Rp5.000", "Twitch - Rp2.000", "Blibli - Rp2.000", "TikTok - Rp2.000", "Netflix - Rp3.000", "Lazada - Rp3.000", "Tomoro Coffee - Rp3.000", "Kopi Kenangan - Rp3.000"]
       }
 }
